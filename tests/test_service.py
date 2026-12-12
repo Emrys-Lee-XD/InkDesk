@@ -1,0 +1,94 @@
+"""Regression tests for service lock safety (ID-02) and previous-frame consistency (ID-05)."""
+
+from __future__ import annotations
+
+import concurrent.futures
+import json
+from pathlib import Path
+
+from PIL import Image
+
+from inkdesk.catalog import Catalog
+from inkdesk.config import InkDeskPaths
+from inkdesk.ingest import import_local_image
+from inkdesk.service import InkDeskService
+
+
+def _run_with_timeout(fn, timeout_sec: float = 3.0):
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+        fut = pool.submit(fn)
+        return fut.result(timeout=timeout_sec)
+
+
+def test_unpin_without_current_frame_does_not_deadlock(tmp_path: Path) -> None:
+    # 1. Empty workspace
+    paths = InkDeskPaths.from_root(tmp_path / "empty")
+    svc = InkDeskService(paths)
+    res = _run_with_timeout(lambda: svc.control("unpin", allow_network=False))
+    assert res["pinned"] is False
+    assert (paths.frames_dir / f"{res['frame_id']}.png").is_file()
+
+    # Subsequent calls on same instance must not block
+    m = _run_with_timeout(lambda: svc.get_current_manifest(allow_network=False))
+    assert m["frame_id"] == res["frame_id"]
+    p = _run_with_timeout(lambda: svc.control("pin", allow_network=False))
+    assert p["pinned"] is True
+    u = _run_with_timeout(lambda: svc.control("unpin", allow_network=False))
+    assert u["pinned"] is False
+
+    # 2. Corrupt current.json
+    paths.current_manifest_path.write_text("{corrupt-json", encoding="utf-8")
+    res2 = _run_with_timeout(lambda: svc.control("unpin", allow_network=False))
+    assert res2["pinned"] is False
+    assert (paths.frames_dir / f"{res2['frame_id']}.png").is_file()
+
+    # 3. Manifest pointing to missing PNG
+    broken = json.loads(paths.current_manifest_path.read_text(encoding="utf-8"))
+    (paths.frames_dir / f"{broken['frame_id']}.png").unlink()
+    res3 = _run_with_timeout(lambda: svc.control("unpin", allow_network=False))
+    assert res3["pinned"] is False
+    assert (paths.frames_dir / f"{res3['frame_id']}.png").is_file()
+
+
+def test_previous_restores_exact_theme_and_survives_refresh(tmp_path: Path) -> None:
+    paths = InkDeskPaths.from_root(tmp_path)
+    paths.ensure_dirs()
+    cat = Catalog(paths.db_path, root_dir=paths.root)
+
+    src_img = tmp_path / "rome.jpg"
+    Image.new("RGB", (600, 800), (180, 180, 180)).save(src_img, format="JPEG")
+    import_local_image(paths, cat, src_img, theme_id="grand_tour", title="Roma Piazza", creator="User")
+
+    svc = InkDeskService(paths)
+    gt = svc.control("select_theme", theme_id="grand_tour", allow_network=False)
+    assert gt["theme_id"] == "grand_tour"
+
+    tmp = svc.control("select_theme", theme_id="tempus", allow_network=False)
+    assert tmp["theme_id"] == "tempus"
+
+    prev = svc.control("previous", allow_network=False)
+    assert prev["theme_id"] == "grand_tour"
+    assert prev["title"] == gt["title"]
+    assert prev["attribution"] == gt["attribution"]
+    assert svc.catalog.get_state("current_theme_id") == "grand_tour"
+
+    refreshed = svc.control("refresh", allow_network=False)
+    assert refreshed["theme_id"] == "grand_tour"
+
+
+def test_previous_skips_deleted_history_frame(tmp_path: Path) -> None:
+    paths = InkDeskPaths.from_root(tmp_path)
+    paths.ensure_dirs()
+    svc = InkDeskService(paths)
+
+    f1 = svc.control("select_theme", theme_id="observatory", allow_network=False)
+    f2 = svc.control("select_theme", theme_id="tempus", allow_network=False)
+    f3 = svc.control("select_theme", theme_id="almanac", allow_network=False)
+    assert f3["theme_id"] == "almanac"
+
+    # Delete middle frame f2
+    (paths.frames_dir / f"{f2['frame_id']}.png").unlink()
+
+    prev = svc.control("previous", allow_network=False)
+    assert prev["frame_id"] == f1["frame_id"]
+    assert prev["theme_id"] == "observatory"

@@ -148,85 +148,122 @@ class InkDeskService:
                 shown_at=now.isoformat(timespec="seconds"),
                 cycle_reset=cycle_reset,
             )
-            hist_frames: list[str] = self.catalog.get_state("frame_history", [])
-            hist_frames.append(frame_id)
-            self.catalog.set_state("frame_history", hist_frames[-30:])
+            hist_entries: list[Any] = self.catalog.get_state("frame_history", [])
+            hist_entries.append(
+                {
+                    "frame_id": frame_id,
+                    "theme_id": theme_id,
+                    "asset_id": str(asset_id),
+                    "title": manifest["title"],
+                    "attribution": manifest["attribution"],
+                    "sha256": sha256,
+                    "generated_at": manifest["generated_at"],
+                }
+            )
+            self.catalog.set_state("frame_history", hist_entries[-30:])
 
         self._prune_old_frames()
         return manifest
 
+    def _normalize_history_entry(self, entry: Any) -> dict[str, str]:
+        if isinstance(entry, dict) and "frame_id" in entry:
+            return {
+                "frame_id": str(entry["frame_id"]),
+                "theme_id": str(entry.get("theme_id") or "dore"),
+                "asset_id": str(entry.get("asset_id") or entry["frame_id"]),
+                "title": str(entry.get("title") or entry.get("theme_id") or "InkDesk"),
+                "attribution": str(entry.get("attribution") or ""),
+            }
+        fid = str(entry)
+        inferred_theme = "dore"
+        for tid in sorted(THEME_IDS, key=len, reverse=True):
+            if f"_{tid}_" in fid:
+                inferred_theme = tid
+                break
+        return {
+            "frame_id": fid,
+            "theme_id": inferred_theme,
+            "asset_id": inferred_theme,
+            "title": inferred_theme,
+            "attribution": "",
+        }
+
     def get_current_manifest(self, allow_network: bool = True, now: datetime | None = None) -> dict[str, Any]:
         """Return active frame manifest, rotating or updating Almanac clock when due."""
         with self._lock:
-            self.reload_config()
-            cur_now = now or self._now()
-            manifest = self._read_manifest_disk()
-            night_paused = is_night_paused(cur_now, self.cfg)
-            pinned_id = self.catalog.get_state("pinned_frame_id")
+            return self._get_current_manifest_locked(allow_network=allow_network, now=now)
 
-            # 1. Night pause freezes current frame
-            if night_paused and manifest is not None:
-                if not manifest.get("night_paused"):
-                    manifest["night_paused"] = True
-                    manifest["next_poll_seconds"] = self._next_poll_seconds(manifest["theme_id"], True)
-                    self._atomic_write_bytes(
-                        self.paths.current_manifest_path,
-                        json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8"),
-                    )
-                return manifest
+    def _get_current_manifest_locked(self, allow_network: bool = True, now: datetime | None = None) -> dict[str, Any]:
+        """Internal manifest getter; caller MUST already hold self._lock."""
+        self.reload_config()
+        cur_now = now or self._now()
+        manifest = self._read_manifest_disk()
+        night_paused = is_night_paused(cur_now, self.cfg)
+        pinned_id = self.catalog.get_state("pinned_frame_id")
 
-            # 2. Pinned frame stays locked
-            if pinned_id and manifest is not None and manifest.get("frame_id") == pinned_id:
-                return manifest
-
-            sched = self.cfg.get("schedule", {})
-            rot_interval = int(sched.get("rotation_interval_seconds", 3600))
-            last_ts = float(self.catalog.get_state("last_rotated_ts", 0.0) or 0.0)
-            elapsed = cur_now.timestamp() - last_ts
-
-            # 3. Initial frame or rotation due
-            if manifest is None or elapsed >= rot_interval or elapsed < 0:
-                snapshot = build_data_snapshot(self.paths, self.catalog, self.cfg, now=cur_now, allow_network=allow_network)
-                theme_id = choose_next_theme(self.catalog, self.cfg, cur_now, snapshot)
-                asset, cycle_reset = select_asset_for_theme(self.catalog, theme_id, cur_now)
-                if theme_id == "observatory" and asset is not None:
-                    layout_override = "O1"
-                elif theme_id == "observatory":
-                    layout_override = "O2"
-                else:
-                    layout_override = None
-                return self._publish_frame(
-                    theme_id=theme_id,
-                    asset=asset,
-                    now=cur_now,
-                    snapshot=snapshot,
-                    update_rotation_ts=True,
-                    cycle_reset=cycle_reset,
-                    record_hist=True,
-                    layout_override=layout_override,
-                )
-
-            # 4. Almanac minute tick (independent of 60-minute rotation interval)
-            cur_min_key = cur_now.strftime("%Y%m%d_%H%M")
-            if manifest.get("theme_id") == "almanac" and self.catalog.get_state("current_minute_key") != cur_min_key:
-                snapshot = build_data_snapshot(self.paths, self.catalog, self.cfg, now=cur_now, allow_network=allow_network)
-                return self._publish_frame(
-                    theme_id="almanac",
-                    asset=None,
-                    now=cur_now,
-                    snapshot=snapshot,
-                    update_rotation_ts=False,
-                    record_hist=False,
-                )
-
-            if manifest.get("night_paused"):
-                manifest["night_paused"] = False
-                manifest["next_poll_seconds"] = self._next_poll_seconds(manifest["theme_id"], False)
+        # 1. Night pause freezes current frame
+        if night_paused and manifest is not None:
+            if not manifest.get("night_paused"):
+                manifest["night_paused"] = True
+                manifest["next_poll_seconds"] = self._next_poll_seconds(manifest["theme_id"], True)
                 self._atomic_write_bytes(
                     self.paths.current_manifest_path,
                     json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8"),
                 )
             return manifest
+
+        # 2. Pinned frame stays locked
+        if pinned_id and manifest is not None and manifest.get("frame_id") == pinned_id:
+            return manifest
+
+        sched = self.cfg.get("schedule", {})
+        rot_interval = int(sched.get("rotation_interval_seconds", 3600))
+        last_ts = float(self.catalog.get_state("last_rotated_ts", 0.0) or 0.0)
+        elapsed = cur_now.timestamp() - last_ts
+
+        # 3. Initial frame or rotation due
+        if manifest is None or elapsed >= rot_interval or elapsed < 0:
+            snapshot = build_data_snapshot(self.paths, self.catalog, self.cfg, now=cur_now, allow_network=allow_network)
+            theme_id = choose_next_theme(self.catalog, self.cfg, cur_now, snapshot)
+            asset, cycle_reset = select_asset_for_theme(self.catalog, theme_id, cur_now)
+            if theme_id == "observatory" and asset is not None:
+                layout_override = "O1"
+            elif theme_id == "observatory":
+                layout_override = "O2"
+            else:
+                layout_override = None
+            return self._publish_frame(
+                theme_id=theme_id,
+                asset=asset,
+                now=cur_now,
+                snapshot=snapshot,
+                update_rotation_ts=True,
+                cycle_reset=cycle_reset,
+                record_hist=True,
+                layout_override=layout_override,
+            )
+
+        # 4. Almanac minute tick (independent of 60-minute rotation interval)
+        cur_min_key = cur_now.strftime("%Y%m%d_%H%M")
+        if manifest.get("theme_id") == "almanac" and self.catalog.get_state("current_minute_key") != cur_min_key:
+            snapshot = build_data_snapshot(self.paths, self.catalog, self.cfg, now=cur_now, allow_network=allow_network)
+            return self._publish_frame(
+                theme_id="almanac",
+                asset=None,
+                now=cur_now,
+                snapshot=snapshot,
+                update_rotation_ts=False,
+                record_hist=False,
+            )
+
+        if manifest.get("night_paused"):
+            manifest["night_paused"] = False
+            manifest["next_poll_seconds"] = self._next_poll_seconds(manifest["theme_id"], False)
+            self._atomic_write_bytes(
+                self.paths.current_manifest_path,
+                json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8"),
+            )
+        return manifest
 
     def control(
         self,
@@ -263,24 +300,29 @@ class InkDeskService:
                         json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8"),
                     )
                     return manifest
-                return self.get_current_manifest(allow_network=allow_network, now=cur_now)
+                return self._get_current_manifest_locked(allow_network=allow_network, now=cur_now)
 
             if action == "previous":
-                hist: list[str] = self.catalog.get_state("frame_history", [])
+                hist: list[Any] = self.catalog.get_state("frame_history", [])
                 cur_id = self.catalog.get_state("current_frame_id")
-                while hist and hist[-1] == cur_id:
+                while hist and self._normalize_history_entry(hist[-1])["frame_id"] == cur_id:
                     hist.pop()
                 while hist:
-                    prev_id = hist.pop()
+                    raw_entry = hist.pop()
+                    entry = self._normalize_history_entry(raw_entry)
+                    prev_id = entry["frame_id"]
                     prev_file = self.paths.frames_dir / f"{prev_id}.png"
-                    if prev_file.is_file():
+                    if prev_file.is_file() and prev_file.stat().st_size > 0:
+                        prev_theme = entry["theme_id"]
+                        prev_asset_id = entry["asset_id"]
                         self.catalog.set_state("pinned_frame_id", None)
-                        self.catalog.set_state("frame_history", hist + [prev_id])
+                        self.catalog.set_state("frame_history", hist + [entry])
                         self.catalog.set_state("current_frame_id", prev_id)
+                        self.catalog.set_state("current_theme_id", prev_theme)
+                        self.catalog.set_state("current_asset_id", prev_asset_id)
+                        self.catalog.set_state("current_minute_key", cur_now.strftime("%Y%m%d_%H%M"))
                         png_bytes = prev_file.read_bytes()
                         sha = hashlib.sha256(png_bytes).hexdigest()
-                        parts = prev_id.split("_")
-                        prev_theme = parts[2] if len(parts) >= 4 else "dore"
                         manifest = FrameManifest(
                             schema_version=1,
                             frame_id=prev_id,
@@ -293,7 +335,8 @@ class InkDeskService:
                             next_poll_seconds=self._next_poll_seconds(prev_theme, False),
                             night_paused=is_night_paused(cur_now, self.cfg),
                             pinned=False,
-                            title=f"Previous ({prev_theme})",
+                            title=entry["title"],
+                            attribution=entry["attribution"],
                         ).to_dict()
                         self._atomic_write_bytes(
                             self.paths.current_manifest_path,

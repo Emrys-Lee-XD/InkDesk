@@ -1,8 +1,9 @@
-"""Tests for Flask /v1/display/* manifest contract, ETag/304, traversal guard, and control."""
+"""Tests for Flask /v1/display/* manifest contract, ETag/304, traversal guard, and auth (ID-04)."""
 
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
 
 from inkdesk.catalog import Catalog
@@ -40,11 +41,9 @@ def test_http_manifest_frame_etag_and_security(tmp_path: Path) -> None:
     cached_resp = client.get(manifest["image_url"], headers={"If-None-Match": etag})
     assert cached_resp.status_code == 304
 
-    # Path traversal / invalid frame_id must be rejected
     bad_resp = client.get("/v1/frames/..%2F..%2Fetc%2Fpasswd.png")
     assert bad_resp.status_code in (400, 404)
 
-    # Control actions: next, pin, unpin
     next_resp = client.post("/v1/control/next")
     assert next_resp.status_code == 200
 
@@ -55,3 +54,59 @@ def test_http_manifest_frame_etag_and_security(tmp_path: Path) -> None:
     unpin_resp = client.post("/v1/control/unpin")
     assert unpin_resp.status_code == 200
     assert unpin_resp.get_json()["pinned"] is False
+
+
+def test_read_and_control_auth_restrictions(tmp_path: Path) -> None:
+    paths = InkDeskPaths.from_root(tmp_path)
+    paths.ensure_dirs()
+    cfg_path = tmp_path / "config" / "config.json"
+    cfg_path.parent.mkdir(parents=True, exist_ok=True)
+    cfg_path.write_text(
+        json.dumps(
+            {
+                "server": {
+                    "host": "127.0.0.1",
+                    "port": 8787,
+                    "require_read_auth": True,
+                    "read_token": "secret-read-123",
+                    "control_token": "secret-ctrl-456",
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    cat = Catalog(paths.db_path, root_dir=paths.root)
+    seed_quotes(cat)
+    app = create_app(paths=paths, allow_network=False)
+    client = app.test_client()
+
+    # Unauthenticated read endpoints must return 401
+    assert client.get("/v1/display/current.json").status_code == 401
+    assert client.get("/dash.png").status_code == 401
+    assert client.get("/preview/theme/tempus.png").status_code == 401
+    assert client.post("/v1/control/next").status_code == 401
+
+    # /healthz exposes zero PII and reports auth requirement flags
+    hz = client.get("/healthz").get_json()
+    assert hz["read_auth_required"] is True
+    assert hz["control_auth_required"] is True
+
+    # Authorized read works
+    r_hdr = {"X-InkDesk-Read-Token": "secret-read-123"}
+    m_resp = client.get("/v1/display/current.json", headers=r_hdr)
+    assert m_resp.status_code == 200
+    frame_url = m_resp.get_json()["image_url"]
+
+    assert client.get(frame_url).status_code == 401
+    assert client.get(frame_url, headers=r_hdr).status_code == 200
+    assert client.get("/dash.png", headers=r_hdr).status_code == 200
+    assert client.get("/preview/theme/tempus.png", headers=r_hdr).status_code == 200
+
+    # Read token cannot perform control actions
+    assert client.post("/v1/control/next", headers=r_hdr).status_code == 401
+
+    # Control token authorizes control (and read fallback)
+    c_hdr = {"X-InkDesk-Token": "secret-ctrl-456"}
+    assert client.post("/v1/control/next", headers=c_hdr).status_code == 200
+    assert client.get("/v1/display/current.json", headers=c_hdr).status_code == 200

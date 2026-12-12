@@ -1,17 +1,17 @@
 #!/bin/sh
 # Shared helpers for InkDesk Kindle Thin Client (POSIX sh / BusyBox safe)
 
-EXT_DIR="/mnt/us/extensions/inkdesk"
-CACHE_DIR="$EXT_DIR/cache"
-CACHE_IMG="$CACHE_DIR/last_valid.png"
-LAST_FRAME_FILE="$CACHE_DIR/last_frame_id"
-LOG_FILE="$EXT_DIR/inkdesk.log"
+EXT_DIR="${EXT_DIR:-/mnt/us/extensions/inkdesk}"
+CACHE_DIR="${CACHE_DIR:-$EXT_DIR/cache}"
+CACHE_IMG="${CACHE_IMG:-$CACHE_DIR/last_valid.png}"
+LAST_FRAME_FILE="${LAST_FRAME_FILE:-$CACHE_DIR/last_frame_id}"
+LOG_FILE="${LOG_FILE:-$EXT_DIR/inkdesk.log}"
 
-WORK_DIR="/var/tmp/inkdesk"
-MANIFEST_TMP="$WORK_DIR/manifest.json.tmp"
-FRAME_TMP="$WORK_DIR/frame.png.tmp"
-PID_FILE="$WORK_DIR/worker.pid"
-FBINK="$WORK_DIR/fbink"
+WORK_DIR="${WORK_DIR:-/var/tmp/inkdesk}"
+MANIFEST_TMP="${MANIFEST_TMP:-$WORK_DIR/manifest.json.tmp}"
+FRAME_TMP="${FRAME_TMP:-$WORK_DIR/frame.png.tmp}"
+PID_FILE="${PID_FILE:-$WORK_DIR/worker.pid}"
+FBINK="${FBINK:-$WORK_DIR/fbink}"
 
 ACTIVE_POLL_SECONDS="${FALLBACK_POLL_SECONDS:-300}"
 ACTIVE_NIGHT_PAUSED="false"
@@ -31,7 +31,7 @@ setup_env() {
 log() {
     MSG="[$(date '+%Y-%m-%d %H:%M:%S')] $*"
     if [ -d "$EXT_DIR" ] && [ -w "$EXT_DIR" ]; then
-        echo "$MSG" >> "$LOG_FILE"
+        echo "$MSG" >> "$LOG_FILE" 2>/dev/null || true
         LINES=$(wc -l < "$LOG_FILE" 2>/dev/null || echo 0)
         if [ "$LINES" -gt 300 ] 2>/dev/null; then
             tail -n 200 "$LOG_FILE" > "$LOG_FILE.tmp" 2>/dev/null && mv "$LOG_FILE.tmp" "$LOG_FILE" 2>/dev/null || true
@@ -64,11 +64,20 @@ ensure_wifi() {
 http_get() {
     TARGET_URL="$1"
     OUT_FILE="$2"
+    TOKEN="${READ_TOKEN:-${CONTROL_TOKEN:-}}"
     if command -v curl >/dev/null 2>&1; then
-        curl -fsS --connect-timeout 8 --max-time 20 -o "$OUT_FILE" "$TARGET_URL" 2>/dev/null
+        if [ -n "$TOKEN" ]; then
+            curl -fsS --connect-timeout 8 --max-time 20 -H "X-InkDesk-Read-Token: $TOKEN" -o "$OUT_FILE" "$TARGET_URL" 2>/dev/null
+        else
+            curl -fsS --connect-timeout 8 --max-time 20 -o "$OUT_FILE" "$TARGET_URL" 2>/dev/null
+        fi
         return $?
     elif command -v wget >/dev/null 2>&1; then
-        wget -q -T 15 -O "$OUT_FILE" "$TARGET_URL" 2>/dev/null
+        if [ -n "$TOKEN" ]; then
+            wget -q -T 15 --header="X-InkDesk-Read-Token: $TOKEN" -O "$OUT_FILE" "$TARGET_URL" 2>/dev/null
+        else
+            wget -q -T 15 -O "$OUT_FILE" "$TARGET_URL" 2>/dev/null
+        fi
         return $?
     fi
     return 1
@@ -76,11 +85,20 @@ http_get() {
 
 http_post() {
     TARGET_URL="$1"
+    TOKEN="${CONTROL_TOKEN:-}"
     if command -v curl >/dev/null 2>&1; then
-        curl -fsS --connect-timeout 8 --max-time 15 -X POST -o /dev/null "$TARGET_URL" 2>/dev/null
+        if [ -n "$TOKEN" ]; then
+            curl -fsS --connect-timeout 8 --max-time 15 -H "X-InkDesk-Token: $TOKEN" -X POST -o /dev/null "$TARGET_URL" 2>/dev/null
+        else
+            curl -fsS --connect-timeout 8 --max-time 15 -X POST -o /dev/null "$TARGET_URL" 2>/dev/null
+        fi
         return $?
     elif command -v wget >/dev/null 2>&1; then
-        wget -q -T 15 --post-data="" -O /dev/null "$TARGET_URL" 2>/dev/null
+        if [ -n "$TOKEN" ]; then
+            wget -q -T 15 --header="X-InkDesk-Token: $TOKEN" --post-data="" -O /dev/null "$TARGET_URL" 2>/dev/null
+        else
+            wget -q -T 15 --post-data="" -O /dev/null "$TARGET_URL" 2>/dev/null
+        fi
         return $?
     fi
     return 1
@@ -116,46 +134,104 @@ validate_image_url() {
     return 0
 }
 
+is_hex64() {
+    printf '%s' "$1" | grep -Eq '^[0-9a-fA-F]{64}$'
+}
+
+bytes_to_hex() {
+    if command -v od >/dev/null 2>&1; then
+        od -An -tx1 | tr -d ' \t\r\n' | tr 'A-F' 'a-f'
+        return 0
+    elif command -v hexdump >/dev/null 2>&1; then
+        hexdump -ve '1/1 "%02x"' | tr 'A-F' 'a-f'
+        return 0
+    fi
+    return 1
+}
+
+compute_sha256() {
+    FILE="$1"
+    if command -v sha256sum >/dev/null 2>&1; then
+        sha256sum "$FILE" 2>/dev/null | awk '{print $1}' | tr 'A-F' 'a-f'
+        return 0
+    elif command -v shasum >/dev/null 2>&1; then
+        shasum -a 256 "$FILE" 2>/dev/null | awk '{print $1}' | tr 'A-F' 'a-f'
+        return 0
+    elif command -v openssl >/dev/null 2>&1; then
+        openssl dgst -sha256 "$FILE" 2>/dev/null | awk '{print $NF}' | tr 'A-F' 'a-f'
+        return 0
+    fi
+    return 1
+}
+
 verify_png_file() {
     FILE="$1"
     EXPECTED_SHA="$2"
     [ -s "$FILE" ] || return 1
 
+    if ! is_hex64 "$EXPECTED_SHA"; then
+        log "Missing or invalid SHA-256 in manifest"
+        return 1
+    fi
+
     SIZE=$(wc -c < "$FILE" 2>/dev/null | tr -dc '0-9')
     MAX_BYTES=${MAX_IMAGE_BYTES:-2097152}
-    if [ -z "$SIZE" ] || [ "$SIZE" -le 8 ] || [ "$SIZE" -gt "$MAX_BYTES" ]; then
+    if [ -z "$SIZE" ] || [ "$SIZE" -lt 67 ] || [ "$SIZE" -gt "$MAX_BYTES" ]; then
         log "Image size check failed (size=$SIZE)"
         return 1
     fi
 
-    if command -v od >/dev/null 2>&1; then
-        MAGIC=$(dd if="$FILE" bs=1 count=4 2>/dev/null | od -An -tx1 | tr -d ' \n')
-        if [ "$MAGIC" != "89504e47" ]; then
-            log "Invalid PNG signature: $MAGIC"
-            return 1
-        fi
+    # Verify full 8-byte PNG signature
+    SIG=$(dd if="$FILE" bs=1 count=8 2>/dev/null | bytes_to_hex) || {
+        log "Missing hex inspection tool (od/hexdump); refusing unverified PNG"
+        return 1
+    }
+    if [ "$SIG" != "89504e470d0a1a0a" ]; then
+        log "Invalid PNG signature: $SIG"
+        return 1
     fi
 
-    if [ -n "$EXPECTED_SHA" ] && command -v sha256sum >/dev/null 2>&1; then
-        ACTUAL_SHA=$(sha256sum "$FILE" 2>/dev/null | awk '{print $1}')
-        if [ "$ACTUAL_SHA" != "$EXPECTED_SHA" ]; then
-            log "SHA-256 mismatch (expected=$EXPECTED_SHA actual=$ACTUAL_SHA)"
-            return 1
-        fi
+    # Verify IHDR chunk: 600x800 (00000258 x 00000320), 8-bit (08), grayscale color type 0 (00)
+    IHDR=$(dd if="$FILE" bs=1 skip=12 count=14 2>/dev/null | bytes_to_hex) || return 1
+    if [ "$IHDR" != "4948445200000258000003200800" ]; then
+        log "Invalid PNG IHDR dimensions/color (got=$IHDR, expected 600x800 L)"
+        return 1
+    fi
+
+    # Verify IEND chunk trailer (last 8 bytes)
+    IEND=$(tail -c 8 "$FILE" 2>/dev/null | bytes_to_hex) || return 1
+    if [ "$IEND" != "49454e44ae426082" ]; then
+        log "Truncated PNG (missing IEND trailer: $IEND)"
+        return 1
+    fi
+
+    ACTUAL_SHA=$(compute_sha256 "$FILE") || {
+        log "No SHA-256 verification tool available; refusing unverified PNG"
+        return 1
+    }
+    EXPECTED_LOWER=$(printf '%s' "$EXPECTED_SHA" | tr 'A-F' 'a-f')
+    if [ "$ACTUAL_SHA" != "$EXPECTED_LOWER" ]; then
+        log "SHA-256 mismatch (expected=$EXPECTED_LOWER actual=$ACTUAL_SHA)"
+        return 1
     fi
     return 0
 }
 
-render_cached_frame() {
+render_file_with_fbink() {
+    IMG_PATH="$1"
     if [ ! -x "$FBINK" ]; then
         log "FBInk binary missing at $FBINK"
         return 1
     fi
-    if [ ! -s "$CACHE_IMG" ]; then
+    if [ ! -s "$IMG_PATH" ]; then
         return 1
     fi
-    "$FBINK" -q -c -f -g "file=$CACHE_IMG,w=600,h=800,halign=center,valign=center"
+    "$FBINK" -q -c -f -g "file=$IMG_PATH,w=600,h=800,halign=center,valign=center"
     return $?
+}
+
+render_cached_frame() {
+    render_file_with_fbink "$CACHE_IMG"
 }
 
 sync_once() {
@@ -185,7 +261,7 @@ sync_once() {
             ACTIVE_NIGHT_PAUSED="$NIGHT_PAUSED"
         fi
 
-        if [ -z "$FRAME_ID" ] || ! validate_image_url "$IMAGE_URL"; then
+        if [ -z "$FRAME_ID" ] || ! validate_image_url "$IMAGE_URL" || ! is_hex64 "$SHA256"; then
             log "Rejected invalid manifest from $BASE (frame_id=$FRAME_ID image_url=$IMAGE_URL)"
             rm -f "$MANIFEST_TMP"
             continue
@@ -210,18 +286,36 @@ sync_once() {
             return 1
         fi
 
-        mv -f "$FRAME_TMP" "$CACHE_IMG"
-        echo "$FRAME_ID" > "$LAST_FRAME_FILE"
-        rm -f "$MANIFEST_TMP"
-
-        if render_cached_frame; then
-            log "Displayed frame=$FRAME_ID (poll=${ACTIVE_POLL_SECONDS}s night=$ACTIVE_NIGHT_PAUSED)"
-            return 0
+        # 1. Display from temp file BEFORE touching cache or LAST_FRAME_FILE
+        if ! render_file_with_fbink "$FRAME_TMP"; then
+            log "FBInk render failed for $FRAME_ID; preserving cache for retry"
+            rm -f "$FRAME_TMP" "$MANIFEST_TMP"
+            return 1
         fi
-        return 1
+
+        # 2. Atomic cache commit on same filesystem
+        mkdir -p "$CACHE_DIR" 2>/dev/null || true
+        CACHE_TMP="$CACHE_DIR/.last_valid.png.tmp"
+        if ! cp -f "$FRAME_TMP" "$CACHE_TMP" 2>/dev/null || [ ! -s "$CACHE_TMP" ] || ! mv -f "$CACHE_TMP" "$CACHE_IMG" 2>/dev/null; then
+            log "Failed committing cache image for $FRAME_ID; will retry on next poll"
+            rm -f "$CACHE_TMP" "$FRAME_TMP" "$MANIFEST_TMP"
+            return 1
+        fi
+
+        # 3. Record frame_id only after display and cache commit both succeeded
+        ID_TMP="$CACHE_DIR/.last_frame_id.tmp"
+        if ! printf '%s\n' "$FRAME_ID" > "$ID_TMP" 2>/dev/null || ! mv -f "$ID_TMP" "$LAST_FRAME_FILE" 2>/dev/null; then
+            log "Failed persisting last_frame_id for $FRAME_ID; will retry on next poll"
+            rm -f "$ID_TMP" "$FRAME_TMP" "$MANIFEST_TMP"
+            return 1
+        fi
+
+        rm -f "$FRAME_TMP" "$MANIFEST_TMP"
+        log "Displayed frame=$FRAME_ID (poll=${ACTIVE_POLL_SECONDS}s night=$ACTIVE_NIGHT_PAUSED)"
+        return 0
     done
 
-    log "All servers unreachable; preserving last cached frame"
+    log "Server unreachable or auth rejected; preserving last cached frame"
     if [ "$FORCE_RENDER" = "1" ] && [ -s "$CACHE_IMG" ]; then
         render_cached_frame || true
     fi
