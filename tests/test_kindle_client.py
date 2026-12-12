@@ -246,9 +246,9 @@ def test_fbink_failure_and_cache_write_failure_retry_then_dedup(tmp_path: Path) 
     finally:
         dirs["cache_dir"].chmod(stat.S_IRWXU)
 
-    # 3. Retry succeeds cleanly and updates cache + last_frame_id
+    # 3. Retry succeeds cleanly and updates atomic frame_<id>.png + last_frame_id
     assert _run_common(dirs, "sync_once 0").returncode == 0
-    assert (dirs["cache_dir"] / "last_valid.png").read_bytes() == new_png
+    assert (dirs["cache_dir"] / "frame_new_id_1.png").read_bytes() == new_png
     assert (dirs["cache_dir"] / "last_frame_id").read_text(encoding="utf-8").strip() == "new_id_1"
 
     # 4. Subsequent poll with same frame_id skips download & fbink
@@ -256,6 +256,77 @@ def test_fbink_failure_and_cache_write_failure_retry_then_dedup(tmp_path: Path) 
     assert _run_common(dirs, "sync_once 0").returncode == 0
     fb_after = len((dirs["srv_dir"] / "fbink.log").read_text(encoding="utf-8").splitlines())
     assert fb_after == fb_before
+
+
+def test_frame_id_write_failure_rolls_back_and_recovers_on_both_a_and_b(tmp_path: Path) -> None:
+    # Helper to run A -> B (fail last_frame_id commit) -> target (A or B)
+    for next_target in ("A", "B"):
+        sub = tmp_path / f"flow_{next_target}"
+        dirs = _setup_mock_env(sub)
+        png_a = _make_png(val=200)
+        png_b = _make_png(val=110)
+        sha_a = hashlib.sha256(png_a).hexdigest()
+        sha_b = hashlib.sha256(png_b).hexdigest()
+
+        # Commit frame A cleanly
+        (dirs["srv_dir"] / "frame.png").write_bytes(png_a)
+        (dirs["srv_dir"] / "current.json").write_text(
+            json.dumps({"frame_id": "frame_A", "image_url": "/v1/frames/frame_A.png", "sha256": sha_a}),
+            encoding="utf-8",
+        )
+        assert _run_common(dirs, "sync_once 0").returncode == 0
+        assert (dirs["cache_dir"] / "frame_frame_A.png").read_bytes() == png_a
+        assert (dirs["cache_dir"] / "last_frame_id").read_text(encoding="utf-8").strip() == "frame_A"
+
+        # Switch server to B, and force .last_frame_id.tmp creation to fail by making it a non-empty directory
+        (dirs["srv_dir"] / "frame.png").write_bytes(png_b)
+        (dirs["srv_dir"] / "current.json").write_text(
+            json.dumps({"frame_id": "frame_B", "image_url": "/v1/frames/frame_B.png", "sha256": sha_b}),
+            encoding="utf-8",
+        )
+        blocking_dir = dirs["cache_dir"] / ".last_frame_id.tmp"
+        blocking_dir.mkdir()
+        (blocking_dir / "lock").write_text("1", encoding="utf-8")
+
+        assert _run_common(dirs, "sync_once 0").returncode != 0
+        # Disk must remain consistent with A (frame_B rolled back, last_frame_id == frame_A)
+        assert (dirs["cache_dir"] / "last_frame_id").read_text(encoding="utf-8").strip() == "frame_A"
+        assert (dirs["cache_dir"] / "frame_frame_A.png").read_bytes() == png_a
+        assert not (dirs["cache_dir"] / "frame_frame_B.png").exists()
+
+        # Clear write fault and serve next_target (A or B)
+        (blocking_dir / "lock").unlink()
+        blocking_dir.rmdir()
+        if next_target == "A":
+            (dirs["srv_dir"] / "frame.png").write_bytes(png_a)
+            (dirs["srv_dir"] / "current.json").write_text(
+                json.dumps({"frame_id": "frame_A", "image_url": "/v1/frames/frame_A.png", "sha256": sha_a}),
+                encoding="utf-8",
+            )
+            expected_id, expected_png = "frame_A", png_a
+        else:
+            expected_id, expected_png = "frame_B", png_b
+
+        fb_before = len((dirs["srv_dir"] / "fbink.log").read_text(encoding="utf-8").splitlines())
+        assert _run_common(dirs, "sync_once 0").returncode == 0
+        fb_after = len((dirs["srv_dir"] / "fbink.log").read_text(encoding="utf-8").splitlines())
+        # Must actually re-render because DESYNC_FLAG was set on write failure
+        assert fb_after == fb_before + 1
+        assert (dirs["cache_dir"] / "last_frame_id").read_text(encoding="utf-8").strip() == expected_id
+        cached_file = _run_common(dirs, "get_cached_image_path").stdout.strip()
+        assert Path(cached_file).read_bytes() == expected_png
+
+        # Offline reboot simulation: wipe work_dir, server unreachable, sync_once 1 renders committed cache
+        for item in dirs["work_dir"].iterdir():
+            if item != dirs["fbink"]:
+                item.unlink(missing_ok=True)
+        (dirs["srv_dir"] / "current.json").unlink()
+        fb_pre_reboot = len((dirs["srv_dir"] / "fbink.log").read_text(encoding="utf-8").splitlines())
+        assert _run_common(dirs, "sync_once 1").returncode != 0
+        fb_post_reboot = len((dirs["srv_dir"] / "fbink.log").read_text(encoding="utf-8").splitlines())
+        assert fb_post_reboot == fb_pre_reboot + 1
+        last_fb_line = (dirs["srv_dir"] / "fbink.log").read_text(encoding="utf-8").splitlines()[-1]
+        assert f"frame_{expected_id}.png" in last_fb_line
 
 
 def test_kindle_client_sends_auth_tokens_and_reports_401(tmp_path: Path) -> None:

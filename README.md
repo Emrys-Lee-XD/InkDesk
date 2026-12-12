@@ -94,7 +94,7 @@ cp config/config.example.json config/config.json
 ## Kindle 端部署（已越狱 + KUAL + FBInk）
 
 1. 确认 Kindle 已安装 **KUAL** 与 **FBInk**（位于 `/mnt/us/libkh/bin/fbink` 或 `/mnt/us/koreader/fbink`）。
-2. 通过 USB 连接 Kindle 后一键部署（参数为 Kindle 挂载根目录，默认 `/Volumes/Kindle`；会安全校验目标目录并保留已有缓存与日志）：
+2. 通过 USB 连接 Kindle 后一键部署（参数为 Kindle 挂载根目录，默认 `/Volumes/Kindle`；会安全校验目标目录、保留已有缓存/日志及设备端自定义参数 `WIFI_TIMEOUT` / `BATTERY_DEFAULT_SLEEP` 等，仅由主机同步 `SERVER_BASES`、`READ_TOKEN`、`CONTROL_TOKEN`）：
    ```sh
    ./scripts/deploy_kindle.sh /Volumes/Kindle
    ```

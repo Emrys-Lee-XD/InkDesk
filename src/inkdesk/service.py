@@ -212,8 +212,17 @@ class InkDeskService:
                 )
             return manifest
 
-        # 2. Pinned frame stays locked
+        # 2. Pinned frame stays locked, while morning wakeup clears night_paused
         if pinned_id and manifest is not None and manifest.get("frame_id") == pinned_id:
+            day_poll = self._next_poll_seconds(manifest["theme_id"], False)
+            if manifest.get("night_paused") or not manifest.get("pinned") or manifest.get("next_poll_seconds") != day_poll:
+                manifest["night_paused"] = False
+                manifest["pinned"] = True
+                manifest["next_poll_seconds"] = day_poll
+                self._atomic_write_bytes(
+                    self.paths.current_manifest_path,
+                    json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8"),
+                )
             return manifest
 
         sched = self.cfg.get("schedule", {})

@@ -92,3 +92,33 @@ def test_previous_skips_deleted_history_frame(tmp_path: Path) -> None:
     prev = svc.control("previous", allow_network=False)
     assert prev["frame_id"] == f1["frame_id"]
     assert prev["theme_id"] == "observatory"
+
+
+def test_pinned_frame_clears_night_paused_in_morning(tmp_path: Path) -> None:
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    tz = ZoneInfo("Europe/Rome")
+    paths = InkDeskPaths.from_root(tmp_path)
+    paths.ensure_dirs()
+    svc = InkDeskService(paths)
+
+    t_evening = datetime(2026, 12, 12, 22, 0, tzinfo=tz)
+    t_night = datetime(2026, 12, 12, 23, 30, tzinfo=tz)
+    t_morning = datetime(2026, 12, 13, 7, 0, tzinfo=tz)
+
+    f_initial = svc.get_current_manifest(allow_network=False, now=t_evening)
+    pinned = svc.control("pin", allow_network=False, now=t_evening)
+    assert pinned["pinned"] is True
+    assert pinned["night_paused"] is False
+
+    m_night = svc.get_current_manifest(allow_network=False, now=t_night)
+    assert m_night["frame_id"] == f_initial["frame_id"]
+    assert m_night["night_paused"] is True
+    assert m_night["pinned"] is True
+
+    m_morning = svc.get_current_manifest(allow_network=False, now=t_morning)
+    assert m_morning["frame_id"] == f_initial["frame_id"]
+    assert m_morning["pinned"] is True
+    assert m_morning["night_paused"] is False
+    assert m_morning["next_poll_seconds"] == svc._next_poll_seconds(f_initial["theme_id"], False)

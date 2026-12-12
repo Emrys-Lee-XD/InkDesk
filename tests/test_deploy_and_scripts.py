@@ -97,6 +97,69 @@ def test_deploy_install_upgrade_preserves_cache_and_rejects_bad_last_script(tmp_
     assert r_bad_pkg.returncode != 0
 
 
+def test_deploy_escapes_special_tokens_and_preserves_device_settings(tmp_path: Path) -> None:
+    import json
+
+    repo = tmp_path / "repo"
+    shutil.copytree(REPO_ROOT / "kindle", repo / "kindle")
+    shutil.copytree(REPO_ROOT / "scripts", repo / "scripts")
+    (repo / "config").mkdir()
+
+    synth_read = "tok$100`id`_'\"\\end"
+    synth_ctrl = "ctrl$HOME$1\"'end"
+    (repo / "config" / "config.json").write_text(
+        json.dumps(
+            {
+                "server": {
+                    "host": "127.0.0.1",
+                    "port": 8787,
+                    "require_read_auth": True,
+                    "read_token": synth_read,
+                    "control_token": synth_ctrl,
+                    "lan_ips": ["192.168.1.55"],
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    kindle = _make_fake_kindle(tmp_path / "kindle")
+    r1 = subprocess.run(["/bin/sh", str(repo / "scripts" / "deploy_kindle.sh"), str(kindle)], capture_output=True, text=True, check=False)
+    assert r1.returncode == 0, r1.stderr
+    # Tokens must never be printed to stdout/stderr
+    assert synth_read not in r1.stdout and synth_read not in r1.stderr
+    assert synth_ctrl not in r1.stdout and synth_ctrl not in r1.stderr
+
+    deployed_cfg = kindle / "extensions" / "inkdesk" / "config.sh"
+    res_vars = subprocess.run(
+        ["/bin/sh", "-c", f". '{deployed_cfg}'; printf '%s\\n%s\\n%s\\n' \"$READ_TOKEN\" \"$CONTROL_TOKEN\" \"$WIFI_TIMEOUT\""],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    lines = res_vars.stdout.splitlines()
+    assert lines[0] == synth_read
+    assert lines[1] == synth_ctrl
+    assert lines[2] == "25"
+
+    # Customize device-side parameters and add a custom var, then upgrade
+    txt = deployed_cfg.read_text(encoding="utf-8").replace("WIFI_TIMEOUT=25", "WIFI_TIMEOUT=42").replace("BATTERY_DEFAULT_SLEEP=3600", "BATTERY_DEFAULT_SLEEP=1800")
+    txt += "\nCUSTOM_DEVICE_NOTE='desk-corner'\n"
+    deployed_cfg.write_text(txt, encoding="utf-8")
+
+    r2 = subprocess.run(["/bin/sh", str(repo / "scripts" / "deploy_kindle.sh"), str(kindle)], capture_output=True, text=True, check=False)
+    assert r2.returncode == 0, r2.stderr
+
+    res_vars2 = subprocess.run(
+        ["/bin/sh", "-c", f". '{deployed_cfg}'; printf '%s\\n%s\\n%s\\n%s\\n' \"$WIFI_TIMEOUT\" \"$BATTERY_DEFAULT_SLEEP\" \"$CUSTOM_DEVICE_NOTE\" \"$READ_TOKEN\""],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    lines2 = res_vars2.stdout.splitlines()
+    assert lines2 == ["42", "1800", "desk-corner", synth_read]
+
+
 def test_all_repo_scripts_pass_syntax_checks() -> None:
     sh_scripts = [
         REPO_ROOT / "kindle" / "inkdesk" / "config.sh",

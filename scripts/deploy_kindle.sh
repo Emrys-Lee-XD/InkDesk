@@ -58,8 +58,15 @@ if [ ! -f "$CFG_FILE" ]; then
     CFG_FILE="$PROJECT_DIR/config/config.example.json"
 fi
 
-python3 - "$CFG_FILE" "$STAGING_DIR/config.sh" <<'PY'
+EXISTING_CFG=""
+if [ -f "$TARGET_DIR/config.sh" ]; then
+    EXISTING_CFG="$TARGET_DIR/config.sh"
+fi
+
+python3 - "$CFG_FILE" "$STAGING_DIR/config.sh" "$EXISTING_CFG" <<'PY'
 import json
+import re
+import shlex
 import sys
 from pathlib import Path
 
@@ -68,20 +75,62 @@ srv = cfg.get("server", {})
 port = int(srv.get("port", 8787))
 ips = srv.get("lan_ips") or ["192.168.1.100"]
 bases = " ".join(f"http://{ip}:{port}" for ip in ips)
-read_tok = str(srv.get("read_token") or "").replace('"', '\\"')
-ctrl_tok = str(srv.get("control_token") or "").replace('"', '\\"')
+read_tok = str(srv.get("read_token") or "")
+ctrl_tok = str(srv.get("control_token") or "")
+
+host_managed = {
+    "SERVER_BASES": bases,
+    "READ_TOKEN": read_tok,
+    "CONTROL_TOKEN": ctrl_tok,
+}
+
+device_overrides: dict[str, str] = {}
+extra_lines: list[str] = []
+assign_re = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)=(.*)$")
 
 cfg_sh = Path(sys.argv[2])
-out = []
-for line in cfg_sh.read_text(encoding="utf-8").splitlines():
-    if line.startswith("SERVER_BASES="):
-        out.append(f'SERVER_BASES="{bases}"')
-    elif line.startswith("READ_TOKEN="):
-        out.append(f'READ_TOKEN="{read_tok}"')
-    elif line.startswith("CONTROL_TOKEN="):
-        out.append(f'CONTROL_TOKEN="{ctrl_tok}"')
-    else:
-        out.append(line)
+template_lines = cfg_sh.read_text(encoding="utf-8").splitlines()
+template_keys = set()
+for line in template_lines:
+    m = assign_re.match(line.strip())
+    if m:
+        template_keys.add(m.group(1))
+
+existing_path = sys.argv[3]
+if existing_path and Path(existing_path).is_file():
+    for raw_line in Path(existing_path).read_text(encoding="utf-8").splitlines():
+        stripped = raw_line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        m = assign_re.match(stripped)
+        if not m:
+            continue
+        key = m.group(1)
+        if key in host_managed:
+            continue
+        if key in template_keys:
+            device_overrides[key] = raw_line
+        else:
+            extra_lines.append(raw_line)
+
+out: list[str] = []
+for line in template_lines:
+    m = assign_re.match(line.strip())
+    if m:
+        key = m.group(1)
+        if key in host_managed:
+            out.append(f"{key}={shlex.quote(host_managed[key])}")
+            continue
+        if key in device_overrides:
+            out.append(device_overrides[key])
+            continue
+    out.append(line)
+
+if extra_lines:
+    out.append("")
+    out.append("# Preserved custom device settings")
+    out.extend(extra_lines)
+
 cfg_sh.write_text("\n".join(out) + "\n", encoding="utf-8")
 PY
 

@@ -10,6 +10,7 @@ LOG_FILE="${LOG_FILE:-$EXT_DIR/inkdesk.log}"
 WORK_DIR="${WORK_DIR:-/var/tmp/inkdesk}"
 MANIFEST_TMP="${MANIFEST_TMP:-$WORK_DIR/manifest.json.tmp}"
 FRAME_TMP="${FRAME_TMP:-$WORK_DIR/frame.png.tmp}"
+DESYNC_FLAG="${DESYNC_FLAG:-$WORK_DIR/screen_desync}"
 PID_FILE="${PID_FILE:-$WORK_DIR/worker.pid}"
 FBINK="${FBINK:-$WORK_DIR/fbink}"
 
@@ -230,8 +231,24 @@ render_file_with_fbink() {
     return $?
 }
 
+get_cached_image_path() {
+    if [ -f "$LAST_FRAME_FILE" ]; then
+        CUR_ID=$(cat "$LAST_FRAME_FILE" 2>/dev/null | tr -d '\r\n')
+        if [ -n "$CUR_ID" ] && [ -s "$CACHE_DIR/frame_${CUR_ID}.png" ]; then
+            printf '%s\n' "$CACHE_DIR/frame_${CUR_ID}.png"
+            return 0
+        fi
+    fi
+    if [ -s "$CACHE_IMG" ]; then
+        printf '%s\n' "$CACHE_IMG"
+        return 0
+    fi
+    return 1
+}
+
 render_cached_frame() {
-    render_file_with_fbink "$CACHE_IMG"
+    CACHED_PATH=$(get_cached_image_path) || return 1
+    render_file_with_fbink "$CACHED_PATH"
 }
 
 sync_once() {
@@ -267,7 +284,7 @@ sync_once() {
             continue
         fi
 
-        if [ "$FRAME_ID" = "$LAST_ID" ] && [ -s "$CACHE_IMG" ] && [ "$FORCE_RENDER" != "1" ]; then
+        if [ "$FRAME_ID" = "$LAST_ID" ] && [ "$FORCE_RENDER" != "1" ] && [ ! -f "$DESYNC_FLAG" ] && get_cached_image_path >/dev/null 2>&1; then
             log "Frame unchanged ($FRAME_ID); skipping download & refresh"
             rm -f "$MANIFEST_TMP"
             return 0
@@ -286,37 +303,52 @@ sync_once() {
             return 1
         fi
 
-        # 1. Display from temp file BEFORE touching cache or LAST_FRAME_FILE
+        # 1. Display from temp file BEFORE committing cache or LAST_FRAME_FILE
         if ! render_file_with_fbink "$FRAME_TMP"; then
             log "FBInk render failed for $FRAME_ID; preserving cache for retry"
             rm -f "$FRAME_TMP" "$MANIFEST_TMP"
             return 1
         fi
 
-        # 2. Atomic cache commit on same filesystem
+        # 2. Write immutable frame_<id>.png on cache filesystem
         mkdir -p "$CACHE_DIR" 2>/dev/null || true
-        CACHE_TMP="$CACHE_DIR/.last_valid.png.tmp"
-        if ! cp -f "$FRAME_TMP" "$CACHE_TMP" 2>/dev/null || [ ! -s "$CACHE_TMP" ] || ! mv -f "$CACHE_TMP" "$CACHE_IMG" 2>/dev/null; then
-            log "Failed committing cache image for $FRAME_ID; will retry on next poll"
-            rm -f "$CACHE_TMP" "$FRAME_TMP" "$MANIFEST_TMP"
+        FRAME_TARGET="$CACHE_DIR/frame_${FRAME_ID}.png"
+        FRAME_CACHE_TMP="$CACHE_DIR/.frame_${FRAME_ID}.png.tmp"
+        if ! cp -f "$FRAME_TMP" "$FRAME_CACHE_TMP" 2>/dev/null || [ ! -s "$FRAME_CACHE_TMP" ] || ! mv -f "$FRAME_CACHE_TMP" "$FRAME_TARGET" 2>/dev/null; then
+            log "Failed committing frame image for $FRAME_ID; marking desync for retry"
+            mkdir -p "$WORK_DIR" 2>/dev/null || true
+            touch "$DESYNC_FLAG" 2>/dev/null || true
+            rm -f "$FRAME_CACHE_TMP" "$FRAME_TMP" "$MANIFEST_TMP"
             return 1
         fi
 
-        # 3. Record frame_id only after display and cache commit both succeeded
+        # 3. Single atomic pointer commit via last_frame_id; roll back uncommitted frame on failure
         ID_TMP="$CACHE_DIR/.last_frame_id.tmp"
         if ! printf '%s\n' "$FRAME_ID" > "$ID_TMP" 2>/dev/null || ! mv -f "$ID_TMP" "$LAST_FRAME_FILE" 2>/dev/null; then
-            log "Failed persisting last_frame_id for $FRAME_ID; will retry on next poll"
+            log "Failed persisting last_frame_id for $FRAME_ID; rolling back and marking desync"
+            if [ "$FRAME_ID" != "$LAST_ID" ]; then
+                rm -f "$FRAME_TARGET" 2>/dev/null || true
+            fi
+            mkdir -p "$WORK_DIR" 2>/dev/null || true
+            touch "$DESYNC_FLAG" 2>/dev/null || true
             rm -f "$ID_TMP" "$FRAME_TMP" "$MANIFEST_TMP"
             return 1
         fi
 
-        rm -f "$FRAME_TMP" "$MANIFEST_TMP"
+        # 4. Clear desync flag and prune previous frame files
+        rm -f "$DESYNC_FLAG" "$FRAME_TMP" "$MANIFEST_TMP"
+        for OLD_F in "$CACHE_DIR"/frame_*.png; do
+            [ -e "$OLD_F" ] || continue
+            [ "$OLD_F" = "$FRAME_TARGET" ] || rm -f "$OLD_F" 2>/dev/null || true
+        done
+        rm -f "$CACHE_IMG" 2>/dev/null || true
+
         log "Displayed frame=$FRAME_ID (poll=${ACTIVE_POLL_SECONDS}s night=$ACTIVE_NIGHT_PAUSED)"
         return 0
     done
 
     log "Server unreachable or auth rejected; preserving last cached frame"
-    if [ "$FORCE_RENDER" = "1" ] && [ -s "$CACHE_IMG" ]; then
+    if [ "$FORCE_RENDER" = "1" ] && get_cached_image_path >/dev/null 2>&1; then
         render_cached_frame || true
     fi
     return 1
