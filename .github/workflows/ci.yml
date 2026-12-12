@@ -27,8 +27,13 @@ jobs:
       - name: Run pytest suite
         run: pytest -v
 
-      - name: Validate Kindle KUAL extension files
+      - name: Validate Kindle KUAL extension and scripts
         run: |
           python -c "import xml.etree.ElementTree as ET; ET.parse('kindle/inkdesk/config.xml')"
           python -m json.tool kindle/inkdesk/menu.json > /dev/null
-          sh -n kindle/inkdesk/config.sh kindle/inkdesk/bin/*.sh
+          for file in kindle/inkdesk/config.sh kindle/inkdesk/bin/*.sh scripts/deploy_kindle.sh scripts/package_release.sh; do
+            sh -n "$file" || exit 1
+          done
+          for file in scripts/install_launchd.sh scripts/uninstall_launchd.sh; do
+            bash -n "$file" || exit 1
+          done

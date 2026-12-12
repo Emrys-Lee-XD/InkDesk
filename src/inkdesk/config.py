@@ -29,8 +29,10 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "locale": "en_GB",
     "city": {"name": "Bologna", "lat": 44.4949, "lon": 11.3426},
     "server": {
-        "host": "0.0.0.0",
+        "host": "127.0.0.1",
         "port": 8787,
+        "require_read_auth": False,
+        "read_token": "",
         "control_token": "",
         "lan_ips": ["192.168.1.100"],
     },

@@ -2,7 +2,6 @@
 
 > **A Private Gallery & Almanac.** 将闲置的电子墨水屏 Kindle（如 Kindle Basic 8 / SY69JL）改造为一台安静、经过策展的 600×800 桌面私人美术馆与生活年鉴。
 
-[![CI](https://github.com/<your-username>/InkDesk/actions/workflows/ci.yml/badge.svg)](https://github.com/<your-username>/InkDesk/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)
 
 ---
@@ -25,7 +24,8 @@ InkDesk 将 **计算与策展** 留在局域网主机（Mac / Linux / Raspberry 
 
 * **画廊优先**：艺术与文学页面保持纯白底、宽留白，不显示时钟、天气条或设备状态。
 * **版权可追溯**：仅允许经过核实的 `public_domain`、`cc0`、`cc_by` 或用户私有导入 `user_private` 素材进入轮播，内置 SHA-256 去重与独立池管理。
-* **省电与幂等**：Kindle 端先查询 `/v1/display/current.json`，`frame_id` 未变化时不下载也不刷屏；支持 **Plugged-in 插电轮询** 与 **Battery RTC 深度休眠** 两种模式，夜间（默认 `23:00–06:00`）自动暂停。
+* **省电与幂等**：Kindle 端先查询 `/v1/display/current.json`，`frame_id` 未变化时不下载也不刷屏；下载后校验完整 PNG 头、600×800 灰阶 IHDR、IEND 尾块与 SHA-256，先从临时文件刷屏成功后再原子提交缓存。
+* **安全默认**：默认仅绑定 `127.0.0.1`，支持对读取接口与控制接口分别配置鉴权令牌。
 
 ---
 
@@ -47,16 +47,14 @@ InkDesk 将 **计算与策展** 留在局域网主机（Mac / Linux / Raspberry 
 
 ## 快速开始（主机端）
 
-要求：Python `>= 3.11`（macOS 或 Linux）。
+要求：Python `>= 3.11`（macOS 或 Linux）。获取源码后在项目根目录执行：
 
 ```bash
-# 1. 克隆仓库并安装依赖
-git clone https://github.com/<your-username>/InkDesk.git
-cd InkDesk
+# 1. 创建虚拟环境并安装依赖
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 
-# 2. 复制并编辑配置文件（填入你的城市、时区与本机局域网 IP）
+# 2. 复制并编辑配置文件（填入城市、时区；若需 Kindle 局域网访问请按下方说明配置）
 cp config/config.example.json config/config.json
 
 # 3. 初始化 SQLite 馆藏与公共领域引言，并拉取博物馆公开馆藏
@@ -71,11 +69,22 @@ cp config/config.example.json config/config.json
 .venv/bin/inkdesk serve
 ```
 
+> 发布到你自己的 GitHub 仓库后，可在本文件顶部补充对应仓库的 CI 徽章和 `git clone` 地址。
+
 启动后在浏览器打开 `http://127.0.0.1:8787/preview` 即可实时预览、切图或锁定作品。
+
+### 网络可见性与访问鉴权
+
+* **默认仅本机可见**：`config/config.example.json` 默认 `server.host` 为 `127.0.0.1`，同一局域网下的其他设备无法访问。
+* **开放局域网给 Kindle**：将 `config/config.json` 中的 `server.host` 改为 `0.0.0.0`（或主机局域网 IP），并在 `lan_ips` 中填入该 IP；建议配合防火墙仅放行 Kindle 所在内网网段。
+* **受限读取与控制鉴权（强烈建议在导入私人照片或启用日程后开启）**：
+  * 设置 `server.require_read_auth: true` 与 `server.read_token`，未携带 `X-InkDesk-Read-Token`（或 `Authorization: Bearer ...`）的客户端请求 `/v1/display/current.json`、`/v1/frames/*`、`/dash.png`、`/preview/theme/*` 均会返回 `401`。
+  * 设置 `server.control_token`，未携带 `X-InkDesk-Token` 的 `POST /v1/control/*` 请求返回 `401`。
+  * Web `/preview` 页面会自动显示会话输入框（令牌仅存于浏览器 `sessionStorage`，不写入 URL 或日志）；Kindle 端运行 `./scripts/deploy_kindle.sh` 时会自动将令牌同步到设备端 `config.sh`（该文件不入库）。
 
 ### macOS 开机自启（LaunchAgent）
 
-```zsh
+```bash
 ./scripts/install_launchd.sh    # 安装并启动 com.inkdesk.server
 ./scripts/uninstall_launchd.sh  # 停止并移除
 ```
@@ -85,13 +94,14 @@ cp config/config.example.json config/config.json
 ## Kindle 端部署（已越狱 + KUAL + FBInk）
 
 1. 确认 Kindle 已安装 **KUAL** 与 **FBInk**（位于 `/mnt/us/libkh/bin/fbink` 或 `/mnt/us/koreader/fbink`）。
-2. 通过 USB 连接 Kindle 后一键部署（会自动读取 `config/config.json` 中的局域网 IP）：
+2. 通过 USB 连接 Kindle 后一键部署（参数为 Kindle 挂载根目录，默认 `/Volumes/Kindle`；会安全校验目标目录并保留已有缓存与日志）：
    ```sh
-   ./scripts/deploy_kindle.sh
+   ./scripts/deploy_kindle.sh /Volumes/Kindle
    ```
-   或者从 GitHub Releases 下载 `InkDesk-v0.1.0-kindle-kual.zip`，解压出 `inkdesk/` 放到 `/mnt/us/extensions/inkdesk/`，并编辑 `config.sh` 中的 `SERVER_BASES`。
+   或者从 Release 包解压 `InkDesk-v0.1.0-kindle-kual.zip` 到 `/mnt/us/extensions/inkdesk/`，并编辑 `config.sh` 中的 `SERVER_BASES`（及可选令牌）。
 3. 安全弹出 Kindle，打开 **KUAL → InkDesk**：
    * `Test Sync Once (Keep UI)`：不关闭原系统界面，单次测试网络与刷屏
+   * `Next Artwork (Keep UI)`：触发服务端切换下一幅并单次刷新
    * `Start: Plugged-in (Manifest Poll)`：插电轮询模式，按一下电源键退出回主页
    * `Start: Battery RTC (Deep Sleep)`：RTC 深度休眠模式，唤醒设备退出回主页
 
@@ -105,7 +115,7 @@ cp config/config.example.json config/config.json
 .venv/bin/inkdesk pin             # 锁定当前作品 / unpin 解除锁定
 .venv/bin/inkdesk import-local photo.jpg --theme grand_tour --title "Roma"
 
-# 生成 GitHub Release 安装包（dist/InkDesk-v0.1.0-kindle-kual.zip 与源码包）
+# 生成 Release 安装包（dist/InkDesk-v0.1.0-kindle-kual.zip 与源码包）
 ./scripts/package_release.sh
 ```
 

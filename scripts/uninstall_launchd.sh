@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 set -euo pipefail
 
 PLIST_DST="${HOME}/Library/LaunchAgents/com.inkdesk.server.plist"
