@@ -110,3 +110,96 @@ def test_read_and_control_auth_restrictions(tmp_path: Path) -> None:
     c_hdr = {"X-InkDesk-Token": "secret-ctrl-456"}
     assert client.post("/v1/control/next", headers=c_hdr).status_code == 200
     assert client.get("/v1/display/current.json", headers=c_hdr).status_code == 200
+
+    # R3: Protected PNG responses (200 and 304) must disallow shared caching
+    f200 = client.get(frame_url, headers=r_hdr)
+    assert f200.status_code == 200
+    assert "private" in f200.headers.get("Cache-Control", "")
+    assert "no-store" in f200.headers.get("Cache-Control", "")
+    assert "X-InkDesk-Read-Token" in f200.headers.get("Vary", "")
+
+    f304 = client.get(frame_url, headers={**r_hdr, "If-None-Match": f200.headers["ETag"]})
+    assert f304.status_code == 304
+    assert "private" in f304.headers.get("Cache-Control", "")
+    assert "no-store" in f304.headers.get("Cache-Control", "")
+    assert "X-InkDesk-Read-Token" in f304.headers.get("Vary", "")
+
+
+def test_read_only_auth_matrix_blocks_anonymous_control_and_manifest_leak(tmp_path: Path) -> None:
+    paths = InkDeskPaths.from_root(tmp_path)
+    paths.ensure_dirs()
+    cfg_path = tmp_path / "config" / "config.json"
+    cfg_path.parent.mkdir(parents=True, exist_ok=True)
+    cfg_path.write_text(
+        json.dumps(
+            {
+                "server": {
+                    "host": "127.0.0.1",
+                    "port": 8787,
+                    "require_read_auth": True,
+                    "read_token": "only-read-tok",
+                    "control_token": "",
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    cat = Catalog(paths.db_path, root_dir=paths.root)
+    seed_quotes(cat)
+    app = create_app(paths=paths, allow_network=False)
+    client = app.test_client()
+
+    r_hdr = {"X-InkDesk-Read-Token": "only-read-tok"}
+    initial = client.get("/v1/display/current.json", headers=r_hdr)
+    assert initial.status_code == 200
+    initial_data = initial.get_json()
+    assert initial_data["pinned"] is False
+
+    # Anonymous read and anonymous control must both fail with 401 and leak no manifest
+    assert client.get("/v1/display/current.json").status_code == 401
+    for action in ("pin", "next", "previous", "refresh", "unpin"):
+        resp = client.post(f"/v1/control/{action}")
+        assert resp.status_code == 401
+        body = resp.get_json()
+        assert "frame_id" not in body
+        assert "title" not in body
+
+    # Even with read token, remote control stays disabled when control_token is unset
+    assert client.post("/v1/control/pin", headers=r_hdr).status_code == 401
+
+    # Verify active frame & pinned state did not change
+    after = client.get("/v1/display/current.json", headers=r_hdr).get_json()
+    assert after["frame_id"] == initial_data["frame_id"]
+    assert after["pinned"] is False
+
+
+def test_control_only_auth_allows_read_and_blocks_anonymous_control(tmp_path: Path) -> None:
+    paths = InkDeskPaths.from_root(tmp_path)
+    paths.ensure_dirs()
+    cfg_path = tmp_path / "config" / "config.json"
+    cfg_path.parent.mkdir(parents=True, exist_ok=True)
+    cfg_path.write_text(
+        json.dumps(
+            {
+                "server": {
+                    "host": "127.0.0.1",
+                    "port": 8787,
+                    "require_read_auth": False,
+                    "read_token": "",
+                    "control_token": "ctrl-only-tok",
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    cat = Catalog(paths.db_path, root_dir=paths.root)
+    seed_quotes(cat)
+    app = create_app(paths=paths, allow_network=False)
+    client = app.test_client()
+
+    m = client.get("/v1/display/current.json")
+    assert m.status_code == 200
+    assert client.post("/v1/control/pin").status_code == 401
+    assert client.get("/v1/display/current.json").get_json()["pinned"] is False
+    assert client.post("/v1/control/pin", headers={"X-InkDesk-Token": "ctrl-only-tok"}).status_code == 200
+    assert client.get("/v1/display/current.json").get_json()["pinned"] is True

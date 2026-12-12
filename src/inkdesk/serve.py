@@ -6,6 +6,7 @@ import hashlib
 import hmac
 import os
 import re
+import sys
 
 from flask import Flask, Response, jsonify, render_template_string, request
 
@@ -350,6 +351,18 @@ def _read_auth_required(srv_cfg: dict) -> bool:
     return bool(srv_cfg.get("require_read_auth", False)) or bool(srv_cfg.get("read_token", ""))
 
 
+def _control_auth_required(srv_cfg: dict) -> bool:
+    return bool(srv_cfg.get("control_token", "")) or _read_auth_required(srv_cfg)
+
+
+def _apply_read_cache_headers(resp: Response, srv_cfg: dict, public_cache_control: str) -> None:
+    if _read_auth_required(srv_cfg):
+        resp.headers["Cache-Control"] = "private, no-store"
+        resp.headers["Vary"] = "X-InkDesk-Read-Token, X-InkDesk-Token, Authorization"
+    else:
+        resp.headers["Cache-Control"] = public_cache_control
+
+
 def _is_read_authorized(srv_cfg: dict) -> bool:
     if not _read_auth_required(srv_cfg):
         return True
@@ -368,10 +381,13 @@ def _is_read_authorized(srv_cfg: dict) -> bool:
 
 def _is_control_authorized(srv_cfg: dict) -> bool:
     control_token = str(srv_cfg.get("control_token") or "")
-    if not control_token:
-        return True
-    supplied = request.headers.get("X-InkDesk-Token", "") or _extract_bearer()
-    return _token_matches(supplied, control_token)
+    if control_token:
+        supplied = request.headers.get("X-InkDesk-Token", "") or _extract_bearer()
+        return _token_matches(supplied, control_token)
+    if _read_auth_required(srv_cfg):
+        # Never allow anonymous state mutation or manifest disclosure when read auth is active
+        return False
+    return True
 
 
 def create_app(paths: InkDeskPaths | None = None, allow_network: bool = True) -> Flask:
@@ -394,7 +410,8 @@ def create_app(paths: InkDeskPaths | None = None, allow_network: bool = True) ->
     @app.get("/v1/frames/<frame_id>.png")
     def get_frame_png(frame_id: str) -> Response:
         service.reload_config()
-        if not _is_read_authorized(service.cfg.get("server", {})):
+        srv_cfg = service.cfg.get("server", {})
+        if not _is_read_authorized(srv_cfg):
             return jsonify({"error": "unauthorized"}), 401
         if not FRAME_ID_RE.fullmatch(frame_id):
             return Response("Invalid frame_id", status=400)
@@ -413,22 +430,24 @@ def create_app(paths: InkDeskPaths | None = None, allow_network: bool = True) ->
         if request.headers.get("If-None-Match") == etag:
             resp = Response(status=304)
             resp.headers["ETag"] = etag
+            _apply_read_cache_headers(resp, srv_cfg, "public, max-age=86400, immutable")
             return resp
 
         resp = Response(candidate.read_bytes(), mimetype="image/png")
         resp.headers["ETag"] = etag
-        resp.headers["Cache-Control"] = "public, max-age=86400, immutable"
+        _apply_read_cache_headers(resp, srv_cfg, "public, max-age=86400, immutable")
         return resp
 
     @app.get("/dash.png")
     def compat_dash_png() -> Response:
         service.reload_config()
-        if not _is_read_authorized(service.cfg.get("server", {})):
+        srv_cfg = service.cfg.get("server", {})
+        if not _is_read_authorized(srv_cfg):
             return jsonify({"error": "unauthorized"}), 401
         manifest = service.get_current_manifest(allow_network=app.config["ALLOW_NETWORK"])
         frame_file = service.paths.frames_dir / f"{manifest['frame_id']}.png"
         resp = Response(frame_file.read_bytes(), mimetype="image/png")
-        resp.headers["Cache-Control"] = "no-store"
+        _apply_read_cache_headers(resp, srv_cfg, "no-store")
         return resp
 
     @app.get("/healthz")
@@ -443,7 +462,8 @@ def create_app(paths: InkDeskPaths | None = None, allow_network: bool = True) ->
                 "assets_approved": counts["assets"].get("approved", 0),
                 "quotes_approved": counts["quotes"].get("approved", 0),
                 "read_auth_required": _read_auth_required(srv),
-                "control_auth_required": bool(srv.get("control_token", "")),
+                "control_auth_required": _control_auth_required(srv),
+                "control_enabled": bool(srv.get("control_token", "")) or not _read_auth_required(srv),
             }
         )
 
@@ -460,13 +480,14 @@ def create_app(paths: InkDeskPaths | None = None, allow_network: bool = True) ->
             port=port,
             lan_ip=lan_ips[0],
             read_auth_required=_read_auth_required(srv),
-            control_auth_required=bool(srv.get("control_token", "")),
+            control_auth_required=_control_auth_required(srv),
         )
 
     @app.get("/preview/theme/<theme_id>.png")
     def preview_theme(theme_id: str) -> Response:
         service.reload_config()
-        if not _is_read_authorized(service.cfg.get("server", {})):
+        srv_cfg = service.cfg.get("server", {})
+        if not _is_read_authorized(srv_cfg):
             return jsonify({"error": "unauthorized"}), 401
         if theme_id not in THEME_IDS:
             return Response("Unknown theme", status=404)
@@ -477,14 +498,20 @@ def create_app(paths: InkDeskPaths | None = None, allow_network: bool = True) ->
             layout_override=layout,
         )
         resp = Response(png_bytes, mimetype="image/png")
-        resp.headers["Cache-Control"] = "no-store"
+        _apply_read_cache_headers(resp, srv_cfg, "no-store")
         return resp
 
     @app.post("/v1/control/<action>")
     def control(action: str) -> Response:
         service.reload_config()
-        if not _is_control_authorized(service.cfg.get("server", {})):
-            return jsonify({"error": "unauthorized"}), 401
+        srv_cfg = service.cfg.get("server", {})
+        if not _is_control_authorized(srv_cfg):
+            msg = (
+                "control disabled when read auth is enabled without control_token"
+                if _read_auth_required(srv_cfg) and not srv_cfg.get("control_token")
+                else "unauthorized"
+            )
+            return jsonify({"error": msg}), 401
         if action not in ALLOWED_ACTIONS:
             return jsonify({"error": "unknown action"}), 404
 
@@ -506,6 +533,11 @@ def run_server() -> None:
     paths = InkDeskPaths.from_root()
     app = create_app(paths=paths, allow_network=True)
     srv = app.config["INKDESK_SERVICE"].cfg.get("server", {})
+    if _read_auth_required(srv) and not srv.get("control_token"):
+        print(
+            "[InkDesk] WARNING: read auth is enabled without control_token; remote control endpoints are disabled.",
+            file=sys.stderr,
+        )
     host = os.environ.get("INKDESK_HOST", srv.get("host", "127.0.0.1"))
     port = int(os.environ.get("INKDESK_PORT", srv.get("port", 8787)))
     app.run(host=host, port=port, threaded=True)

@@ -37,7 +37,7 @@ if [ "$MODE" = "battery" ]; then
     log "Battery RTC mode active"
     ensure_wifi || true
     if ! sync_once 1; then
-        if [ ! -s "$CACHE_IMG" ] && [ -x "$FBINK" ]; then
+        if ! get_cached_image_path >/dev/null 2>&1 && [ -x "$FBINK" ]; then
             "$FBINK" -q -c -f -m -y 5 "InkDesk: Cannot reach Mac server" 2>/dev/null || true
         fi
     fi
@@ -77,7 +77,7 @@ else
     while true; do
         ensure_wifi || true
         if ! sync_once "$FIRST_RUN"; then
-            if [ "$FIRST_RUN" = "1" ] && [ ! -s "$CACHE_IMG" ] && [ -x "$FBINK" ]; then
+            if [ "$FIRST_RUN" = "1" ] && ! get_cached_image_path >/dev/null 2>&1 && [ -x "$FBINK" ]; then
                 "$FBINK" -q -c -f -m -y 5 "InkDesk: Cannot reach Mac server" 2>/dev/null || true
             fi
         fi

@@ -26,7 +26,7 @@ if [ "$CTRL_OK" -ne 1 ]; then
 fi
 
 if ! sync_once 1; then
-    if [ ! -s "$CACHE_IMG" ] && [ -x "$FBINK" ]; then
+    if ! get_cached_image_path >/dev/null 2>&1 && [ -x "$FBINK" ]; then
         "$FBINK" -q -c -f -m -y 5 "InkDesk: Cannot reach Mac server" 2>/dev/null || true
     fi
     exit 1
