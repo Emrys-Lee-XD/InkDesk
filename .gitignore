@@ -1,0 +1,15 @@
+data/
+runtime/
+dist/
+build/
+*.egg-info/
+config/config.json
+config/calendar_events.json
+config/briefing.json
+launchd/*.plist
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+._*

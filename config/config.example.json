@@ -1,0 +1,96 @@
+{
+  "timezone": "Europe/Rome",
+  "locale": "en_GB",
+  "city": {
+    "name": "Bologna",
+    "lat": 44.4949,
+    "lon": 11.3426
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8787,
+    "control_token": "",
+    "lan_ips": ["192.168.1.100"]
+  },
+  "schedule": {
+    "mode": "random",
+    "rotation_interval_seconds": 3600,
+    "client_poll_seconds": 300,
+    "almanac_poll_seconds": 60,
+    "night_pause_start": "23:00",
+    "night_pause_end": "06:00"
+  },
+  "themes": {
+    "dore": {
+      "enabled": true,
+      "weight": 24,
+      "gray_profile": "contrast",
+      "layout": "D1",
+      "title": "THE DORÉ COLLECTION"
+    },
+    "sketchbook": {
+      "enabled": true,
+      "weight": 18,
+      "gray_profile": "original_gray",
+      "layout": "S1",
+      "title": "FROM THE SKETCHBOOK"
+    },
+    "quotes": {
+      "enabled": true,
+      "weight": 16,
+      "gray_profile": "original_gray",
+      "layout": "Q1",
+      "title": "A THOUGHT FOR TODAY"
+    },
+    "curiosities": {
+      "enabled": true,
+      "weight": 12,
+      "gray_profile": "original_gray",
+      "layout": "C1",
+      "title": "CABINET OF CURIOSITIES"
+    },
+    "grand_tour": {
+      "enabled": true,
+      "weight": 12,
+      "gray_profile": "contrast",
+      "layout": "G1",
+      "title": "THE GRAND TOUR"
+    },
+    "observatory": {
+      "enabled": true,
+      "weight": 8,
+      "gray_profile": "contrast",
+      "layout": "O2",
+      "title": "THE OBSERVATORY"
+    },
+    "tempus": {
+      "enabled": true,
+      "weight": 6,
+      "gray_profile": "original_gray",
+      "layout": "A1",
+      "title": "TEMPUS FUGIT"
+    },
+    "almanac": {
+      "enabled": true,
+      "weight": 8,
+      "gray_profile": "original_gray",
+      "layout": "A",
+      "title": "THE DAILY ALMANAC"
+    },
+    "briefing": {
+      "enabled": true,
+      "weight": 4,
+      "gray_profile": "original_gray",
+      "layout": "default",
+      "title": "THE DAILY DESK"
+    }
+  },
+  "calendar": {
+    "enabled": false,
+    "source_path": "config/calendar_events.json"
+  },
+  "briefing": {
+    "enabled": true,
+    "source_path": "config/briefing.json"
+  }
+}

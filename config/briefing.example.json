@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-12",
+  "edition": "morning",
+  "source": "Local Curated Fixture",
+  "generated_at": "2026-12-12T06:00:00+01:00",
+  "items": [
+    {
+      "category": "ARTS & EXHIBITIONS",
+      "headline": "A concise museum exhibition note and one line of context.",
+      "source_url": ""
+    },
+    {
+      "category": "SCIENCE & ASTRONOMY",
+      "headline": "A verified skywatching or natural history dispatch with timestamp.",
+      "source_url": ""
+    },
+    {
+      "category": "LITERATURE & ARCHIVE",
+      "headline": "One public-domain edition highlight without private inbox content.",
+      "source_url": ""
+    }
+  ]
+}
