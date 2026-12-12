@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "name": "InkDesk",
+      "priority": -10,
+      "items": [
+        {
+          "name": "Start: Plugged-in (Manifest Poll)",
+          "priority": 1,
+          "action": "./bin/start.sh",
+          "params": "plugged"
+        },
+        {
+          "name": "Start: Battery RTC (Deep Sleep)",
+          "priority": 2,
+          "action": "./bin/start.sh",
+          "params": "battery"
+        },
+        {
+          "name": "Test Sync Once (Keep UI)",
+          "priority": 3,
+          "action": "./bin/test_once.sh"
+        },
+        {
+          "name": "Next Artwork (Keep UI)",
+          "priority": 4,
+          "action": "./bin/next_frame.sh"
+        },
+        {
+          "name": "View Last Log",
+          "priority": 5,
+          "action": "./bin/show_log.sh"
+        },
+        {
+          "name": "Uninstall InkDesk",
+          "priority": 6,
+          "action": "./bin/uninstall.sh"
+        }
+      ]
+    }
+  ]
+}

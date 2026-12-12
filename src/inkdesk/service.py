@@ -1,0 +1,411 @@
+"""Atomic frame publishing, rotation lifecycle, and sample rendering service."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import threading
+import time
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+from inkdesk.catalog import Catalog
+from inkdesk.config import InkDeskPaths, THEME_IDS, get_timezone, load_config
+from inkdesk.curate import choose_next_theme, is_night_paused, select_asset_for_theme
+from inkdesk.imaging import CANVAS_HEIGHT, CANVAS_WIDTH, encode_png
+from inkdesk.models import FrameManifest
+from inkdesk.providers import build_data_snapshot
+from inkdesk.render import render_theme
+
+
+class InkDeskService:
+    """Thread-safe service coordinating curation, rendering, and atomic manifest updates."""
+
+    def __init__(self, paths: InkDeskPaths | None = None) -> None:
+        self.paths = paths or InkDeskPaths.from_root()
+        self.paths.ensure_dirs()
+        self.cfg = load_config(self.paths)
+        self.catalog = Catalog(self.paths.db_path, root_dir=self.paths.root)
+        self._lock = threading.Lock()
+
+    def reload_config(self) -> None:
+        self.cfg = load_config(self.paths)
+
+    def _now(self) -> datetime:
+        return datetime.now(get_timezone(self.cfg))
+
+    def _next_poll_seconds(self, theme_id: str, night_paused: bool) -> int:
+        sched = self.cfg.get("schedule", {})
+        if night_paused:
+            return int(sched.get("client_poll_seconds", 300))
+        if theme_id == "almanac":
+            return int(sched.get("almanac_poll_seconds", 60))
+        return int(sched.get("client_poll_seconds", 300))
+
+    def _atomic_write_bytes(self, target: Path, data: bytes) -> None:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        tmp = target.with_name(f".{target.name}.tmp")
+        tmp.write_bytes(data)
+        os.replace(tmp, target)
+
+    def _prune_old_frames(self, keep: int = 40) -> None:
+        frames = sorted(
+            self.paths.frames_dir.glob("*.png"),
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
+        )
+        pinned = self.catalog.get_state("pinned_frame_id")
+        current = self.catalog.get_state("current_frame_id")
+        for old in frames[keep:]:
+            fid = old.stem
+            if fid in (pinned, current):
+                continue
+            old.unlink(missing_ok=True)
+
+    def _read_manifest_disk(self) -> dict[str, Any] | None:
+        if not self.paths.current_manifest_path.is_file():
+            return None
+        try:
+            data = json.loads(self.paths.current_manifest_path.read_text(encoding="utf-8"))
+            frame_file = self.paths.frames_dir / f"{data['frame_id']}.png"
+            if frame_file.is_file() and frame_file.stat().st_size > 0:
+                return data
+        except Exception:
+            return None
+        return None
+
+    def _publish_frame(
+        self,
+        theme_id: str,
+        asset: Any,
+        now: datetime,
+        snapshot: dict[str, Any],
+        update_rotation_ts: bool,
+        cycle_reset: bool = False,
+        record_hist: bool = True,
+        layout_override: str | None = None,
+    ) -> dict[str, Any]:
+        theme_cfg = dict(self.cfg.get("themes", {}).get(theme_id, {}))
+        theme_cfg["root_dir"] = str(self.paths.root)
+        if layout_override:
+            theme_cfg["layout"] = layout_override
+
+        img, meta = render_theme(
+            theme_id=theme_id,
+            asset=asset,
+            now=now,
+            locale=self.cfg.get("locale", "en_GB"),
+            canvas=(CANVAS_WIDTH, CANVAS_HEIGHT),
+            theme_config=theme_cfg,
+            data_snapshot=snapshot,
+        )
+        png_bytes = encode_png(img)
+        sha256 = hashlib.sha256(png_bytes).hexdigest()
+        stamp = now.strftime("%Y%m%d_%H%M%S")
+        frame_id = f"{stamp}_{theme_id}_{sha256[:8]}"
+
+        frame_path = self.paths.frames_dir / f"{frame_id}.png"
+        self._atomic_write_bytes(frame_path, png_bytes)
+
+        night_paused = is_night_paused(now, self.cfg)
+        pinned = self.catalog.get_state("pinned_frame_id") == frame_id
+        manifest = FrameManifest(
+            schema_version=1,
+            frame_id=frame_id,
+            theme_id=theme_id,
+            image_url=f"/v1/frames/{frame_id}.png",
+            width=CANVAS_WIDTH,
+            height=CANVAS_HEIGHT,
+            sha256=sha256,
+            generated_at=now.isoformat(timespec="seconds"),
+            next_poll_seconds=self._next_poll_seconds(theme_id, night_paused),
+            night_paused=night_paused,
+            pinned=pinned,
+            title=str(meta.get("title") or theme_id),
+            attribution=str(meta.get("attribution") or ""),
+        ).to_dict()
+
+        self._atomic_write_bytes(
+            self.paths.current_manifest_path,
+            json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8"),
+        )
+
+        self.catalog.set_state("current_frame_id", frame_id)
+        self.catalog.set_state("current_theme_id", theme_id)
+        self.catalog.set_state("current_minute_key", now.strftime("%Y%m%d_%H%M"))
+        asset_id = getattr(asset, "asset_id", meta.get("asset_id", theme_id))
+        self.catalog.set_state("current_asset_id", asset_id)
+        if update_rotation_ts:
+            self.catalog.set_state("last_rotated_ts", now.timestamp())
+
+        if record_hist:
+            self.catalog.record_history(
+                theme_id=theme_id,
+                asset_id=str(asset_id),
+                frame_id=frame_id,
+                shown_at=now.isoformat(timespec="seconds"),
+                cycle_reset=cycle_reset,
+            )
+            hist_frames: list[str] = self.catalog.get_state("frame_history", [])
+            hist_frames.append(frame_id)
+            self.catalog.set_state("frame_history", hist_frames[-30:])
+
+        self._prune_old_frames()
+        return manifest
+
+    def get_current_manifest(self, allow_network: bool = True, now: datetime | None = None) -> dict[str, Any]:
+        """Return active frame manifest, rotating or updating Almanac clock when due."""
+        with self._lock:
+            self.reload_config()
+            cur_now = now or self._now()
+            manifest = self._read_manifest_disk()
+            night_paused = is_night_paused(cur_now, self.cfg)
+            pinned_id = self.catalog.get_state("pinned_frame_id")
+
+            # 1. Night pause freezes current frame
+            if night_paused and manifest is not None:
+                if not manifest.get("night_paused"):
+                    manifest["night_paused"] = True
+                    manifest["next_poll_seconds"] = self._next_poll_seconds(manifest["theme_id"], True)
+                    self._atomic_write_bytes(
+                        self.paths.current_manifest_path,
+                        json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8"),
+                    )
+                return manifest
+
+            # 2. Pinned frame stays locked
+            if pinned_id and manifest is not None and manifest.get("frame_id") == pinned_id:
+                return manifest
+
+            sched = self.cfg.get("schedule", {})
+            rot_interval = int(sched.get("rotation_interval_seconds", 3600))
+            last_ts = float(self.catalog.get_state("last_rotated_ts", 0.0) or 0.0)
+            elapsed = cur_now.timestamp() - last_ts
+
+            # 3. Initial frame or rotation due
+            if manifest is None or elapsed >= rot_interval or elapsed < 0:
+                snapshot = build_data_snapshot(self.paths, self.catalog, self.cfg, now=cur_now, allow_network=allow_network)
+                theme_id = choose_next_theme(self.catalog, self.cfg, cur_now, snapshot)
+                asset, cycle_reset = select_asset_for_theme(self.catalog, theme_id, cur_now)
+                if theme_id == "observatory" and asset is not None:
+                    layout_override = "O1"
+                elif theme_id == "observatory":
+                    layout_override = "O2"
+                else:
+                    layout_override = None
+                return self._publish_frame(
+                    theme_id=theme_id,
+                    asset=asset,
+                    now=cur_now,
+                    snapshot=snapshot,
+                    update_rotation_ts=True,
+                    cycle_reset=cycle_reset,
+                    record_hist=True,
+                    layout_override=layout_override,
+                )
+
+            # 4. Almanac minute tick (independent of 60-minute rotation interval)
+            cur_min_key = cur_now.strftime("%Y%m%d_%H%M")
+            if manifest.get("theme_id") == "almanac" and self.catalog.get_state("current_minute_key") != cur_min_key:
+                snapshot = build_data_snapshot(self.paths, self.catalog, self.cfg, now=cur_now, allow_network=allow_network)
+                return self._publish_frame(
+                    theme_id="almanac",
+                    asset=None,
+                    now=cur_now,
+                    snapshot=snapshot,
+                    update_rotation_ts=False,
+                    record_hist=False,
+                )
+
+            if manifest.get("night_paused"):
+                manifest["night_paused"] = False
+                manifest["next_poll_seconds"] = self._next_poll_seconds(manifest["theme_id"], False)
+                self._atomic_write_bytes(
+                    self.paths.current_manifest_path,
+                    json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8"),
+                )
+            return manifest
+
+    def control(
+        self,
+        action: str,
+        theme_id: str | None = None,
+        allow_network: bool = True,
+        now: datetime | None = None,
+    ) -> dict[str, Any]:
+        """Execute a control action: next, previous, refresh, pin, unpin, select_theme."""
+        with self._lock:
+            self.reload_config()
+            cur_now = now or self._now()
+            action = action.strip().lower()
+
+            if action == "pin":
+                manifest = self._read_manifest_disk()
+                if manifest:
+                    self.catalog.set_state("pinned_frame_id", manifest["frame_id"])
+                    manifest["pinned"] = True
+                    self._atomic_write_bytes(
+                        self.paths.current_manifest_path,
+                        json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8"),
+                    )
+                    return manifest
+                raise ValueError("No active frame to pin")
+
+            if action == "unpin":
+                self.catalog.set_state("pinned_frame_id", None)
+                manifest = self._read_manifest_disk()
+                if manifest:
+                    manifest["pinned"] = False
+                    self._atomic_write_bytes(
+                        self.paths.current_manifest_path,
+                        json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8"),
+                    )
+                    return manifest
+                return self.get_current_manifest(allow_network=allow_network, now=cur_now)
+
+            if action == "previous":
+                hist: list[str] = self.catalog.get_state("frame_history", [])
+                cur_id = self.catalog.get_state("current_frame_id")
+                while hist and hist[-1] == cur_id:
+                    hist.pop()
+                while hist:
+                    prev_id = hist.pop()
+                    prev_file = self.paths.frames_dir / f"{prev_id}.png"
+                    if prev_file.is_file():
+                        self.catalog.set_state("pinned_frame_id", None)
+                        self.catalog.set_state("frame_history", hist + [prev_id])
+                        self.catalog.set_state("current_frame_id", prev_id)
+                        png_bytes = prev_file.read_bytes()
+                        sha = hashlib.sha256(png_bytes).hexdigest()
+                        parts = prev_id.split("_")
+                        prev_theme = parts[2] if len(parts) >= 4 else "dore"
+                        manifest = FrameManifest(
+                            schema_version=1,
+                            frame_id=prev_id,
+                            theme_id=prev_theme,
+                            image_url=f"/v1/frames/{prev_id}.png",
+                            width=CANVAS_WIDTH,
+                            height=CANVAS_HEIGHT,
+                            sha256=sha,
+                            generated_at=cur_now.isoformat(timespec="seconds"),
+                            next_poll_seconds=self._next_poll_seconds(prev_theme, False),
+                            night_paused=is_night_paused(cur_now, self.cfg),
+                            pinned=False,
+                            title=f"Previous ({prev_theme})",
+                        ).to_dict()
+                        self._atomic_write_bytes(
+                            self.paths.current_manifest_path,
+                            json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8"),
+                        )
+                        return manifest
+                # Fallback to next if no prior frame available
+                action = "next"
+
+            if action == "refresh":
+                self.catalog.set_state("pinned_frame_id", None)
+                cur_theme = self.catalog.get_state("current_theme_id") or "almanac"
+                theme_id = cur_theme
+                action = "select_theme"
+
+            if action in ("next", "select_theme"):
+                self.catalog.set_state("pinned_frame_id", None)
+                snapshot = build_data_snapshot(self.paths, self.catalog, self.cfg, now=cur_now, allow_network=allow_network)
+                if action == "select_theme" and theme_id in THEME_IDS:
+                    chosen_theme = theme_id
+                else:
+                    chosen_theme = choose_next_theme(self.catalog, self.cfg, cur_now, snapshot)
+                asset, cycle_reset = select_asset_for_theme(self.catalog, chosen_theme, cur_now)
+                if chosen_theme == "observatory" and asset is not None:
+                    layout_override = "O1"
+                elif chosen_theme == "observatory":
+                    layout_override = "O2"
+                else:
+                    layout_override = None
+                return self._publish_frame(
+                    theme_id=chosen_theme,
+                    asset=asset,
+                    now=cur_now,
+                    snapshot=snapshot,
+                    update_rotation_ts=True,
+                    cycle_reset=cycle_reset,
+                    record_hist=True,
+                    layout_override=layout_override,
+                )
+
+            raise ValueError(f"Unsupported control action: {action!r}")
+
+    def render_theme_preview(
+        self,
+        theme_id: str,
+        allow_network: bool = True,
+        layout_override: str | None = None,
+        asset_override: Any = None,
+    ) -> bytes:
+        """Render a standalone 600x800 PNG preview for any of the 9 themes without altering rotation state."""
+        cur_now = self._now()
+        snapshot = build_data_snapshot(self.paths, self.catalog, self.cfg, now=cur_now, allow_network=allow_network)
+
+        asset = asset_override
+        if asset is None:
+            if theme_id == "quotes":
+                quotes = self.catalog.get_approved_quotes()
+                if layout_override == "Q2":
+                    asset = next((q for q in quotes if q.language.startswith("zh")), quotes[0] if quotes else None)
+                elif layout_override == "Q1":
+                    asset = next((q for q in quotes if not q.language.startswith("zh")), quotes[0] if quotes else None)
+                else:
+                    asset = quotes[0] if quotes else None
+            elif theme_id in ("dore", "sketchbook", "curiosities", "grand_tour"):
+                assets = self.catalog.get_approved_assets(theme_id)
+                asset = assets[0] if assets else None
+            elif theme_id == "observatory" and layout_override == "O1":
+                assets = self.catalog.get_approved_assets("observatory")
+                asset = assets[0] if assets else None
+            elif theme_id == "briefing" and not snapshot.get("briefing"):
+                # Use example briefing fixture for standalone preview only when live briefing absent
+                ex = self.paths.root / "config" / "briefing.example.json"
+                if ex.is_file():
+                    snapshot["briefing"] = json.loads(ex.read_text(encoding="utf-8"))
+
+        theme_cfg = dict(self.cfg.get("themes", {}).get(theme_id, {}))
+        theme_cfg["root_dir"] = str(self.paths.root)
+        if layout_override:
+            theme_cfg["layout"] = layout_override
+
+        img, _ = render_theme(
+            theme_id=theme_id,
+            asset=asset,
+            now=cur_now,
+            locale=self.cfg.get("locale", "en_GB"),
+            canvas=(CANVAS_WIDTH, CANVAS_HEIGHT),
+            theme_config=theme_cfg,
+            data_snapshot=snapshot,
+        )
+        return encode_png(img)
+
+    def render_all_samples(self, allow_network: bool = True) -> list[Path]:
+        """Generate sample PNGs for all 9 themes (plus Q2 Chinese vertical) in runtime/samples/."""
+        written: list[Path] = []
+        samples: list[tuple[str, str, str | None]] = [
+            ("01_dore.png", "dore", None),
+            ("02_sketchbook.png", "sketchbook", None),
+            ("03_quotes_en.png", "quotes", "Q1"),
+            ("03b_quotes_zh_vertical.png", "quotes", "Q2"),
+            ("04_curiosities.png", "curiosities", None),
+            ("05_grand_tour.png", "grand_tour", None),
+            ("06_observatory_moon.png", "observatory", "O2"),
+            ("07_tempus_dots.png", "tempus", "A1"),
+            ("08_almanac.png", "almanac", "A"),
+            ("09_briefing.png", "briefing", None),
+        ]
+        for filename, tid, layout in samples:
+            try:
+                png_bytes = self.render_theme_preview(tid, allow_network=allow_network, layout_override=layout)
+                out = self.paths.samples_dir / filename
+                out.write_bytes(png_bytes)
+                written.append(out)
+            except Exception as exc:
+                print(f"[warn] skipped sample {filename}: {exc}")
+        return written
