@@ -48,12 +48,9 @@ if [ "$MODE" = "battery" ]; then
     lipc-wait-event -m com.lab126.powerd readyToSuspend,wakeupFromSuspend,outOfScreenSaver 2>/dev/null | while read -r EVENT; do
         case "$EVENT" in
             readyToSuspend*)
-                SLEEP_SEC=${ACTIVE_POLL_SECONDS:-${BATTERY_DEFAULT_SLEEP:-3600}}
-                if [ "$SLEEP_SEC" -lt 300 ] 2>/dev/null; then
-                    SLEEP_SEC=300
-                fi
+                SLEEP_SEC=$(compute_battery_sleep_seconds)
                 lipc-set-prop -i com.lab126.powerd rtcWakeup "$SLEEP_SEC" 2>/dev/null || true
-                log "Scheduled RTC wakeup in ${SLEEP_SEC}s"
+                log "Scheduled RTC wakeup in ${SLEEP_SEC}s (night=${ACTIVE_NIGHT_PAUSED:-false})"
                 ;;
             wakeupFromSuspend*)
                 lipc-set-prop -i com.lab126.powerd deferSuspend 60 2>/dev/null || true

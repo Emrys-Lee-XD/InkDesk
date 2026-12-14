@@ -380,3 +380,48 @@ def test_kindle_client_sends_auth_tokens_and_reports_401(tmp_path: Path) -> None
     ok_res = subprocess.run(["/bin/sh", str(NEXT_FRAME_SH)], env=env, capture_output=True, text=True, check=False)
     assert ok_res.returncode == 0
     assert (dirs["cache_dir"] / "last_frame_id").read_text(encoding="utf-8").strip() == "auth_frame"
+def test_battery_sleep_prefers_default_in_day_and_long_poll_at_night(tmp_path: Path) -> None:
+    dirs = _setup_mock_env(tmp_path)
+    png = _make_png()
+    (dirs["srv_dir"] / "frame.png").write_bytes(png)
+    (dirs["srv_dir"] / "current.json").write_text(
+        json.dumps(
+            {
+                "frame_id": "night_frame",
+                "image_url": "/v1/frames/night_frame.png",
+                "sha256": hashlib.sha256(png).hexdigest(),
+                "next_poll_seconds": 25200,
+                "night_paused": True,
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    env = os.environ.copy()
+    env.update(
+        {
+            "EXT_DIR": str(dirs["ext_dir"]),
+            "CACHE_DIR": str(dirs["cache_dir"]),
+            "CACHE_IMG": str(dirs["cache_dir"] / "last_valid.png"),
+            "LAST_FRAME_FILE": str(dirs["cache_dir"] / "last_frame_id"),
+            "LOG_FILE": str(dirs["ext_dir"] / "inkdesk.log"),
+            "WORK_DIR": str(dirs["work_dir"]),
+            "FBINK": str(dirs["fbink"]),
+            "SERVER_BASES": "http://mock.local:8787",
+            "PATH": f"{dirs['bin_dir']}:{env['PATH']}",
+        }
+    )
+
+    script = f"""
+    . "{COMMON_SH}"
+    BATTERY_DEFAULT_SLEEP=3600 ACTIVE_NIGHT_PAUSED=false ACTIVE_POLL_SECONDS=300 compute_battery_sleep_seconds
+    BATTERY_DEFAULT_SLEEP=1800 ACTIVE_NIGHT_PAUSED=false ACTIVE_POLL_SECONDS=60 compute_battery_sleep_seconds
+    BATTERY_DEFAULT_SLEEP=3600 ACTIVE_NIGHT_PAUSED=true ACTIVE_POLL_SECONDS=25200 compute_battery_sleep_seconds
+    BATTERY_DEFAULT_SLEEP=3600 ACTIVE_NIGHT_PAUSED=true ACTIVE_POLL_SECONDS=120 compute_battery_sleep_seconds
+    sync_once 0
+    printf '%s|%s|%s\n' "$ACTIVE_POLL_SECONDS" "$ACTIVE_NIGHT_PAUSED" "$(compute_battery_sleep_seconds)"
+    """
+    res = subprocess.run(["/bin/sh", "-c", script], env=env, capture_output=True, text=True, check=True)
+    lines = [line.strip() for line in res.stdout.strip().splitlines() if line.strip()]
+    assert lines[:4] == ["3600", "1800", "25200", "120"]
+    assert lines[4] == "25200|true|25200"

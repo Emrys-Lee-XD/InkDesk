@@ -13,7 +13,12 @@ from typing import Any
 
 from inkdesk.catalog import Catalog
 from inkdesk.config import InkDeskPaths, THEME_IDS, get_timezone, load_config
-from inkdesk.curate import choose_next_theme, is_night_paused, select_asset_for_theme
+from inkdesk.curate import (
+    choose_next_theme,
+    is_night_paused,
+    seconds_until_night_pause_end,
+    select_asset_for_theme,
+)
 from inkdesk.imaging import CANVAS_HEIGHT, CANVAS_WIDTH, encode_png
 from inkdesk.models import FrameManifest
 from inkdesk.providers import build_data_snapshot
@@ -36,10 +41,22 @@ class InkDeskService:
     def _now(self) -> datetime:
         return datetime.now(get_timezone(self.cfg))
 
-    def _next_poll_seconds(self, theme_id: str, night_paused: bool) -> int:
+    def _next_poll_seconds(
+        self,
+        theme_id: str,
+        night_paused: bool,
+        now: datetime | None = None,
+    ) -> int:
         sched = self.cfg.get("schedule", {})
         if night_paused:
-            return int(sched.get("client_poll_seconds", 300))
+            cur_now = now or self._now()
+            remaining = seconds_until_night_pause_end(cur_now, self.cfg)
+            if remaining is not None:
+                night_cap = int(sched.get("night_poll_seconds", 0) or 0)
+                if night_cap > 0:
+                    remaining = min(remaining, night_cap)
+                return max(60, min(43200, remaining))
+            return max(int(sched.get("client_poll_seconds", 300)), 3600)
         if theme_id == "almanac":
             return int(sched.get("almanac_poll_seconds", 60))
         return int(sched.get("client_poll_seconds", 300))
@@ -120,7 +137,7 @@ class InkDeskService:
             height=CANVAS_HEIGHT,
             sha256=sha256,
             generated_at=now.isoformat(timespec="seconds"),
-            next_poll_seconds=self._next_poll_seconds(theme_id, night_paused),
+            next_poll_seconds=self._next_poll_seconds(theme_id, night_paused, now=now),
             night_paused=night_paused,
             pinned=pinned,
             title=str(meta.get("title") or theme_id),
@@ -203,9 +220,10 @@ class InkDeskService:
 
         # 1. Night pause freezes current frame
         if night_paused and manifest is not None:
-            if not manifest.get("night_paused"):
+            night_poll = self._next_poll_seconds(manifest["theme_id"], True, now=cur_now)
+            if not manifest.get("night_paused") or manifest.get("next_poll_seconds") != night_poll:
                 manifest["night_paused"] = True
-                manifest["next_poll_seconds"] = self._next_poll_seconds(manifest["theme_id"], True)
+                manifest["next_poll_seconds"] = night_poll
                 self._atomic_write_bytes(
                     self.paths.current_manifest_path,
                     json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8"),
@@ -341,7 +359,11 @@ class InkDeskService:
                             height=CANVAS_HEIGHT,
                             sha256=sha,
                             generated_at=cur_now.isoformat(timespec="seconds"),
-                            next_poll_seconds=self._next_poll_seconds(prev_theme, False),
+                            next_poll_seconds=self._next_poll_seconds(
+                                prev_theme,
+                                is_night_paused(cur_now, self.cfg),
+                                now=cur_now,
+                            ),
                             night_paused=is_night_paused(cur_now, self.cfg),
                             pinned=False,
                             title=entry["title"],

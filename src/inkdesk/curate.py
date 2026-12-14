@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+import math
 import random
-from datetime import datetime, time as dt_time
+from datetime import datetime, time as dt_time, timedelta, timezone
 from typing import Any
 
 from inkdesk.catalog import Catalog
@@ -30,6 +31,32 @@ def is_night_paused(now: datetime, cfg: dict[str, Any]) -> bool:
     if start_t < end_t:
         return start_t <= cur_t < end_t
     return cur_t >= start_t or cur_t < end_t
+
+
+def seconds_until_night_pause_end(now: datetime, cfg: dict[str, Any]) -> int | None:
+    """Return real elapsed seconds until night_pause_end when currently in night pause, else None."""
+    if not is_night_paused(now, cfg):
+        return None
+    sched = cfg.get("schedule", {})
+    end_s = sched.get("night_pause_end")
+    if not end_s:
+        return None
+    end_t = _parse_hhmm(end_s)
+    cur_t = now.time().replace(tzinfo=None)
+    end_date = now.date() if cur_t < end_t else (now.date() + timedelta(days=1))
+    end_dt = datetime(
+        end_date.year,
+        end_date.month,
+        end_date.day,
+        end_t.hour,
+        end_t.minute,
+        tzinfo=now.tzinfo,
+    )
+    if now.tzinfo is not None:
+        delta = (end_dt.astimezone(timezone.utc) - now.astimezone(timezone.utc)).total_seconds()
+    else:
+        delta = (end_dt - now).total_seconds()
+    return max(1, int(math.ceil(delta)))
 
 
 def get_eligible_themes(

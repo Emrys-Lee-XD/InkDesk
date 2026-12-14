@@ -11,7 +11,12 @@ from PIL import Image
 
 from inkdesk.catalog import Catalog
 from inkdesk.config import DEFAULT_CONFIG
-from inkdesk.curate import choose_next_theme, is_night_paused, select_asset_for_theme
+from inkdesk.curate import (
+    choose_next_theme,
+    is_night_paused,
+    seconds_until_night_pause_end,
+    select_asset_for_theme,
+)
 from inkdesk.models import Asset, Quote
 
 
@@ -100,3 +105,14 @@ def test_night_pause_and_dst_boundaries() -> None:
     # Europe/Rome spring-forward & fall-back
     assert not is_night_paused(datetime(2026, 3, 29, 7, 0, tzinfo=tz), DEFAULT_CONFIG)
     assert is_night_paused(datetime(2026, 10, 25, 2, 30, fold=1, tzinfo=tz), DEFAULT_CONFIG)
+def test_seconds_until_night_pause_end_and_dst() -> None:
+    tz = ZoneInfo("Europe/Rome")
+    assert seconds_until_night_pause_end(datetime(2026, 12, 12, 22, 59, tzinfo=tz), DEFAULT_CONFIG) is None
+    assert seconds_until_night_pause_end(datetime(2026, 12, 13, 6, 0, tzinfo=tz), DEFAULT_CONFIG) is None
+    assert seconds_until_night_pause_end(datetime(2026, 12, 12, 23, 0, tzinfo=tz), DEFAULT_CONFIG) == 25200
+    assert seconds_until_night_pause_end(datetime(2026, 12, 13, 2, 30, tzinfo=tz), DEFAULT_CONFIG) == 12600
+    assert seconds_until_night_pause_end(datetime(2026, 12, 13, 5, 59, 30, tzinfo=tz), DEFAULT_CONFIG) == 30
+    # Europe/Rome spring-forward (clocks jump 02:00 -> 03:00 on 2026-03-29): 01:00 to 06:00 is 4 real hours
+    assert seconds_until_night_pause_end(datetime(2026, 3, 29, 1, 0, tzinfo=tz), DEFAULT_CONFIG) == 14400
+    # Europe/Rome fall-back (clocks repeat 02:00-03:00 on 2026-10-25): 23:00 to 06:00 is 8 real hours
+    assert seconds_until_night_pause_end(datetime(2026, 10, 24, 23, 0, tzinfo=tz), DEFAULT_CONFIG) == 28800

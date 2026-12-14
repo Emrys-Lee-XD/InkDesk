@@ -271,7 +271,7 @@ sync_once() {
         POLL_SEC=$(json_get_num "$MANIFEST_TMP" "next_poll_seconds")
         NIGHT_PAUSED=$(json_get_bool "$MANIFEST_TMP" "night_paused")
 
-        if [ -n "$POLL_SEC" ] && [ "$POLL_SEC" -ge 30 ] 2>/dev/null && [ "$POLL_SEC" -le 3600 ] 2>/dev/null; then
+        if [ -n "$POLL_SEC" ] && [ "$POLL_SEC" -ge 30 ] 2>/dev/null && [ "$POLL_SEC" -le 43200 ] 2>/dev/null; then
             ACTIVE_POLL_SECONDS="$POLL_SEC"
         fi
         if [ -n "$NIGHT_PAUSED" ]; then
@@ -352,4 +352,25 @@ sync_once() {
         render_cached_frame || true
     fi
     return 1
+}
+
+compute_battery_sleep_seconds() {
+    BASE_SLEEP="${BATTERY_DEFAULT_SLEEP:-3600}"
+    if ! [ "$BASE_SLEEP" -ge 300 ] 2>/dev/null; then
+        BASE_SLEEP=3600
+    fi
+    if [ "$BASE_SLEEP" -gt 43200 ] 2>/dev/null; then
+        BASE_SLEEP=43200
+    fi
+
+    if [ "${ACTIVE_NIGHT_PAUSED:-false}" = "true" ] && [ -n "${ACTIVE_POLL_SECONDS:-}" ] && [ "$ACTIVE_POLL_SECONDS" -ge 60 ] 2>/dev/null; then
+        NIGHT_SLEEP="$ACTIVE_POLL_SECONDS"
+        if [ "$NIGHT_SLEEP" -gt 43200 ] 2>/dev/null; then
+            NIGHT_SLEEP=43200
+        fi
+        printf '%s\n' "$NIGHT_SLEEP"
+        return 0
+    fi
+
+    printf '%s\n' "$BASE_SLEEP"
 }
