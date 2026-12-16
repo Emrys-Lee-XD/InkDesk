@@ -99,8 +99,50 @@ def test_all_9_themes_render_valid_600x800_grayscale(tmp_path: Path) -> None:
     assert meta_tmp["total_days"] == 366
     assert meta_tmp["day_of_year"] == 366
 
-    img_alm, _ = render_theme("almanac", None, now, "en_GB", (600, 800), DEFAULT_CONFIG["themes"]["almanac"], snapshot)
-    validate_rendered_frame(img_alm)
+    from inkdesk.eastern_calendar import get_calendar_day
+    from inkdesk.models import DailyCalendarPage
+
+    day_info = get_calendar_day(now.date())
+    ea_page = DailyCalendarPage(
+        theme_id="eastern_almanac",
+        display_date=now.date().isoformat(),
+        timezone="Europe/Rome",
+        calendar_basis=day_info.calendar_basis,
+        lunar_supported=day_info.lunar_supported,
+        lunar_month=day_info.lunar_month,
+        lunar_day=day_info.lunar_day,
+        lunar_month_name=day_info.lunar_month_name,
+        lunar_day_name=day_info.lunar_day_name,
+        is_leap_month=day_info.is_leap_month,
+        ganzhi_year=day_info.ganzhi_year,
+        solar_term_today=day_info.solar_term_today,
+        current_solar_term=day_info.current_solar_term,
+        season_id=day_info.season_id,
+        festivals=list(day_info.festivals),
+    )
+    img_ea_e01, meta_e01 = render_theme(
+        "eastern_almanac",
+        {"page": ea_page, "art_asset": asset, "quote": q_zh, "art_path": art_path},
+        now,
+        "zh-Hant",
+        (600, 800),
+        DEFAULT_CONFIG["themes"]["eastern_almanac"],
+        snapshot,
+    )
+    validate_rendered_frame(img_ea_e01)
+    assert meta_e01["layout"] == "E01"
+
+    img_ea_e03, meta_e03 = render_theme(
+        "eastern_almanac",
+        None,
+        now,
+        "zh-Hant",
+        (600, 800),
+        DEFAULT_CONFIG["themes"]["eastern_almanac"],
+        snapshot,
+    )
+    validate_rendered_frame(img_ea_e03)
+    assert meta_e03["layout"] == "E03"
 
     img_brf, _ = render_theme("briefing", None, now, "en_GB", (600, 800), DEFAULT_CONFIG["themes"]["briefing"], snapshot)
     validate_rendered_frame(img_brf)

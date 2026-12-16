@@ -192,9 +192,9 @@ def render_theme(
     if canvas != (CANVAS_WIDTH, CANVAS_HEIGHT):
         raise RenderError(f"Unsupported canvas {canvas}, expected {(CANVAS_WIDTH, CANVAS_HEIGHT)}")
 
-    from inkdesk.render.almanac import render_almanac
     from inkdesk.render.art import render_art_theme
     from inkdesk.render.briefing import render_briefing
+    from inkdesk.render.eastern_almanac import render_eastern_almanac
     from inkdesk.render.observatory import render_observatory
     from inkdesk.render.quotes import render_quote
     from inkdesk.render.tempus import render_tempus
@@ -207,8 +207,39 @@ def render_theme(
         return render_observatory(asset, now, theme_config, data_snapshot)
     if theme_id == "tempus":
         return render_tempus(asset, now, theme_config)
-    if theme_id == "almanac":
-        return render_almanac(now, theme_config, data_snapshot)
+    if theme_id == "eastern_almanac":
+        if isinstance(asset, dict) and "page" in asset:
+            return render_eastern_almanac(
+                page=asset["page"],
+                art_asset=asset.get("art_asset"),
+                quote=asset.get("quote"),
+                art_path=asset.get("art_path"),
+                theme_config=theme_config,
+            )
+        from inkdesk.eastern_calendar import get_calendar_day
+        from inkdesk.models import DailyCalendarPage
+
+        day_info = get_calendar_day(now.date())
+        fallback_page = DailyCalendarPage(
+            theme_id="eastern_almanac",
+            display_date=now.date().isoformat(),
+            timezone=str(theme_config.get("timezone", "Europe/Rome")),
+            calendar_basis=day_info.calendar_basis,
+            lunar_supported=day_info.lunar_supported,
+            lunar_month=day_info.lunar_month,
+            lunar_day=day_info.lunar_day,
+            lunar_month_name=day_info.lunar_month_name,
+            lunar_day_name=day_info.lunar_day_name,
+            is_leap_month=day_info.is_leap_month,
+            ganzhi_year=day_info.ganzhi_year,
+            solar_term_today=day_info.solar_term_today,
+            current_solar_term=day_info.current_solar_term,
+            season_id=day_info.season_id,
+            festivals=list(day_info.festivals),
+            layout_id="E03",
+            degraded_mode=True,
+        )
+        return render_eastern_almanac(fallback_page, None, None, None, theme_config)
     if theme_id == "briefing":
         return render_briefing(now, theme_config, data_snapshot)
     raise RenderError(f"Unknown theme_id: {theme_id!r}")

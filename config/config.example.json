@@ -12,13 +12,14 @@
     "require_read_auth": false,
     "read_token": "",
     "control_token": "",
-    "lan_ips": ["192.168.1.100"]
+    "lan_ips": [
+      "192.168.1.100"
+    ]
   },
   "schedule": {
     "mode": "random",
     "rotation_interval_seconds": 3600,
     "client_poll_seconds": 300,
-    "almanac_poll_seconds": 60,
     "night_pause_start": "23:00",
     "night_pause_end": "06:00"
   },
@@ -72,12 +73,23 @@
       "layout": "A1",
       "title": "TEMPUS FUGIT"
     },
-    "almanac": {
+    "eastern_almanac": {
       "enabled": true,
       "weight": 8,
       "gray_profile": "original_gray",
-      "layout": "A",
-      "title": "THE DAILY ALMANAC"
+      "layout": "E01",
+      "title": "歲時清賞",
+      "locale": "zh-Hant",
+      "timezone": "Europe/Rome",
+      "calendar_basis": "chinese_civil_date_utc8",
+      "show_lunar": true,
+      "show_ganzhi_year": true,
+      "show_solar_terms": true,
+      "show_festivals": true,
+      "update_policy": "daily",
+      "pre_render_days": 30,
+      "artwork_repeat_days": 30,
+      "quote_repeat_days": 60
     },
     "briefing": {
       "enabled": true,
@@ -86,10 +98,6 @@
       "layout": "default",
       "title": "THE DAILY DESK"
     }
-  },
-  "calendar": {
-    "enabled": false,
-    "source_path": "config/calendar_events.json"
   },
   "briefing": {
     "enabled": true,

@@ -6,19 +6,19 @@ import hashlib
 import json
 import os
 import threading
-import time
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 from inkdesk.catalog import Catalog
-from inkdesk.config import InkDeskPaths, THEME_IDS, get_timezone, load_config
+from inkdesk.config import InkDeskPaths, LEGACY_ALMANAC_IDS, THEME_IDS, get_timezone, load_config
 from inkdesk.curate import (
     choose_next_theme,
     is_night_paused,
     seconds_until_night_pause_end,
     select_asset_for_theme,
 )
+from inkdesk.eastern_curator import curate_eastern_almanac_page
 from inkdesk.imaging import CANVAS_HEIGHT, CANVAS_WIDTH, encode_png
 from inkdesk.models import FrameManifest
 from inkdesk.providers import build_data_snapshot
@@ -41,6 +41,11 @@ class InkDeskService:
     def _now(self) -> datetime:
         return datetime.now(get_timezone(self.cfg))
 
+    def _normalize_theme_id(self, theme_id: str | None) -> str | None:
+        if theme_id in LEGACY_ALMANAC_IDS:
+            return "eastern_almanac"
+        return theme_id
+
     def _next_poll_seconds(
         self,
         theme_id: str,
@@ -57,8 +62,6 @@ class InkDeskService:
                     remaining = min(remaining, night_cap)
                 return max(60, min(43200, remaining))
             return max(int(sched.get("client_poll_seconds", 300)), 3600)
-        if theme_id == "almanac":
-            return int(sched.get("almanac_poll_seconds", 60))
         return int(sched.get("client_poll_seconds", 300))
 
     def _atomic_write_bytes(self, target: Path, data: bytes) -> None:
@@ -75,9 +78,10 @@ class InkDeskService:
         )
         pinned = self.catalog.get_state("pinned_frame_id")
         current = self.catalog.get_state("current_frame_id")
+        protected = self.catalog.get_protected_daily_frame_ids()
         for old in frames[keep:]:
             fid = old.stem
-            if fid in (pinned, current):
+            if fid in (pinned, current) or fid in protected:
                 continue
             old.unlink(missing_ok=True)
 
@@ -93,6 +97,41 @@ class InkDeskService:
             return None
         return None
 
+    def _prepare_eastern_bundle(
+        self,
+        display_date: date,
+        *,
+        force_revision: bool = False,
+        art_override: str | None = None,
+        quote_override: str | None = None,
+        revision_note: str = "",
+    ) -> dict[str, Any]:
+        tz_name = str(
+            self.cfg.get("themes", {}).get("eastern_almanac", {}).get("timezone")
+            or self.cfg.get("timezone", "Europe/Rome")
+        )
+        page, art_asset, quote = curate_eastern_almanac_page(
+            self.catalog,
+            self.cfg,
+            display_date,
+            tz_name,
+            force_revision=force_revision,
+            art_override=art_override,
+            quote_override=quote_override,
+            revision_note=revision_note,
+        )
+        art_path = (
+            self.catalog.resolve_asset_path(art_asset.path)
+            if art_asset is not None and art_asset.path
+            else None
+        )
+        return {
+            "page": page,
+            "art_asset": art_asset,
+            "quote": quote,
+            "art_path": art_path,
+        }
+
     def _publish_frame(
         self,
         theme_id: str,
@@ -104,10 +143,17 @@ class InkDeskService:
         record_hist: bool = True,
         layout_override: str | None = None,
     ) -> dict[str, Any]:
+        theme_id = self._normalize_theme_id(theme_id) or "eastern_almanac"
         theme_cfg = dict(self.cfg.get("themes", {}).get(theme_id, {}))
         theme_cfg["root_dir"] = str(self.paths.root)
         if layout_override:
             theme_cfg["layout"] = layout_override
+
+        eastern_page = None
+        if theme_id == "eastern_almanac":
+            if not (isinstance(asset, dict) and "page" in asset):
+                asset = self._prepare_eastern_bundle(now.date())
+            eastern_page = asset["page"]
 
         img, meta = render_theme(
             theme_id=theme_id,
@@ -120,11 +166,22 @@ class InkDeskService:
         )
         png_bytes = encode_png(img)
         sha256 = hashlib.sha256(png_bytes).hexdigest()
-        stamp = now.strftime("%Y%m%d_%H%M%S")
-        frame_id = f"{stamp}_{theme_id}_{sha256[:8]}"
 
-        frame_path = self.paths.frames_dir / f"{frame_id}.png"
-        self._atomic_write_bytes(frame_path, png_bytes)
+        if eastern_page is not None:
+            compact_date = eastern_page.display_date.replace("-", "")
+            frame_id = f"ea_{compact_date}_r{eastern_page.content_revision}_{sha256[:8]}"
+            frame_path = self.paths.frames_dir / f"{frame_id}.png"
+            if not frame_path.is_file() or hashlib.sha256(frame_path.read_bytes()).hexdigest() != sha256:
+                self._atomic_write_bytes(frame_path, png_bytes)
+            eastern_page.frame_id = frame_id
+            eastern_page.sha256 = sha256
+            eastern_page.layout_id = str(meta.get("layout", eastern_page.layout_id))
+            self.catalog.save_daily_page(eastern_page)
+        else:
+            stamp = now.strftime("%Y%m%d_%H%M%S")
+            frame_id = f"{stamp}_{theme_id}_{sha256[:8]}"
+            frame_path = self.paths.frames_dir / f"{frame_id}.png"
+            self._atomic_write_bytes(frame_path, png_bytes)
 
         night_paused = is_night_paused(now, self.cfg)
         pinned = self.catalog.get_state("pinned_frame_id") == frame_id
@@ -152,7 +209,10 @@ class InkDeskService:
         self.catalog.set_state("current_frame_id", frame_id)
         self.catalog.set_state("current_theme_id", theme_id)
         self.catalog.set_state("current_minute_key", now.strftime("%Y%m%d_%H%M"))
-        asset_id = getattr(asset, "asset_id", meta.get("asset_id", theme_id))
+        if eastern_page is not None:
+            asset_id = f"eastern_almanac_{eastern_page.display_date}_r{eastern_page.content_revision}"
+        else:
+            asset_id = getattr(asset, "asset_id", meta.get("asset_id", theme_id))
         self.catalog.set_state("current_asset_id", asset_id)
         if update_rotation_ts:
             self.catalog.set_state("last_rotated_ts", now.timestamp())
@@ -184,11 +244,12 @@ class InkDeskService:
 
     def _normalize_history_entry(self, entry: Any) -> dict[str, str]:
         if isinstance(entry, dict) and "frame_id" in entry:
+            tid = self._normalize_theme_id(str(entry.get("theme_id") or "dore")) or "dore"
             return {
                 "frame_id": str(entry["frame_id"]),
-                "theme_id": str(entry.get("theme_id") or "dore"),
+                "theme_id": tid,
                 "asset_id": str(entry.get("asset_id") or entry["frame_id"]),
-                "title": str(entry.get("title") or entry.get("theme_id") or "InkDesk"),
+                "title": str(entry.get("title") or tid),
                 "attribution": str(entry.get("attribution") or ""),
             }
         fid = str(entry)
@@ -206,7 +267,7 @@ class InkDeskService:
         }
 
     def get_current_manifest(self, allow_network: bool = True, now: datetime | None = None) -> dict[str, Any]:
-        """Return active frame manifest, rotating or updating Almanac clock when due."""
+        """Return active frame manifest, rotating when due."""
         with self._lock:
             return self._get_current_manifest_locked(allow_network=allow_network, now=now)
 
@@ -218,7 +279,6 @@ class InkDeskService:
         night_paused = is_night_paused(cur_now, self.cfg)
         pinned_id = self.catalog.get_state("pinned_frame_id")
 
-        # 1. Night pause freezes current frame
         if night_paused and manifest is not None:
             night_poll = self._next_poll_seconds(manifest["theme_id"], True, now=cur_now)
             if not manifest.get("night_paused") or manifest.get("next_poll_seconds") != night_poll:
@@ -230,7 +290,6 @@ class InkDeskService:
                 )
             return manifest
 
-        # 2. Pinned frame stays locked, while morning wakeup clears night_paused
         if pinned_id and manifest is not None and manifest.get("frame_id") == pinned_id:
             day_poll = self._next_poll_seconds(manifest["theme_id"], False)
             if manifest.get("night_paused") or not manifest.get("pinned") or manifest.get("next_poll_seconds") != day_poll:
@@ -248,7 +307,6 @@ class InkDeskService:
         last_ts = float(self.catalog.get_state("last_rotated_ts", 0.0) or 0.0)
         elapsed = cur_now.timestamp() - last_ts
 
-        # 3. Initial frame or rotation due
         if manifest is None or elapsed >= rot_interval or elapsed < 0:
             snapshot = build_data_snapshot(self.paths, self.catalog, self.cfg, now=cur_now, allow_network=allow_network)
             theme_id = choose_next_theme(self.catalog, self.cfg, cur_now, snapshot)
@@ -270,19 +328,6 @@ class InkDeskService:
                 layout_override=layout_override,
             )
 
-        # 4. Almanac minute tick (independent of 60-minute rotation interval)
-        cur_min_key = cur_now.strftime("%Y%m%d_%H%M")
-        if manifest.get("theme_id") == "almanac" and self.catalog.get_state("current_minute_key") != cur_min_key:
-            snapshot = build_data_snapshot(self.paths, self.catalog, self.cfg, now=cur_now, allow_network=allow_network)
-            return self._publish_frame(
-                theme_id="almanac",
-                asset=None,
-                now=cur_now,
-                snapshot=snapshot,
-                update_rotation_ts=False,
-                record_hist=False,
-            )
-
         if manifest.get("night_paused"):
             manifest["night_paused"] = False
             manifest["next_poll_seconds"] = self._next_poll_seconds(manifest["theme_id"], False)
@@ -291,6 +336,85 @@ class InkDeskService:
                 json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8"),
             )
         return manifest
+
+    def pre_render_eastern_almanac(
+        self,
+        days: int = 30,
+        start_date: date | None = None,
+    ) -> list[Path]:
+        """Pre-render upcoming Eastern Almanac pages (default 30 days) with retention cleanup."""
+        with self._lock:
+            self.reload_config()
+            base_date = start_date or self._now().date()
+            theme_cfg = dict(self.cfg.get("themes", {}).get("eastern_almanac", {}))
+            theme_cfg["root_dir"] = str(self.paths.root)
+            written: list[Path] = []
+            for offset in range(max(1, days)):
+                d = base_date + timedelta(days=offset)
+                bundle = self._prepare_eastern_bundle(d)
+                page = bundle["page"]
+                img, meta = render_theme(
+                    theme_id="eastern_almanac",
+                    asset=bundle,
+                    now=datetime(d.year, d.month, d.day, 8, 0, tzinfo=get_timezone(self.cfg)),
+                    locale=self.cfg.get("locale", "en_GB"),
+                    canvas=(CANVAS_WIDTH, CANVAS_HEIGHT),
+                    theme_config=theme_cfg,
+                    data_snapshot={},
+                )
+                png_bytes = encode_png(img)
+                sha256 = hashlib.sha256(png_bytes).hexdigest()
+                compact_date = page.display_date.replace("-", "")
+                frame_id = f"ea_{compact_date}_r{page.content_revision}_{sha256[:8]}"
+                frame_path = self.paths.frames_dir / f"{frame_id}.png"
+                if not frame_path.is_file() or hashlib.sha256(frame_path.read_bytes()).hexdigest() != sha256:
+                    self._atomic_write_bytes(frame_path, png_bytes)
+                page.frame_id = frame_id
+                page.sha256 = sha256
+                page.layout_id = str(meta.get("layout", page.layout_id))
+                self.catalog.save_daily_page(page)
+                written.append(frame_path)
+
+            cutoff = (base_date - timedelta(days=7)).strftime("%Y%m%d")
+            pinned = self.catalog.get_state("pinned_frame_id")
+            current = self.catalog.get_state("current_frame_id")
+            for p in self.paths.frames_dir.glob("ea_*.png"):
+                parts = p.stem.split("_")
+                if len(parts) >= 3 and len(parts[1]) == 8 and parts[1].isdigit() and parts[1] < cutoff:
+                    if p.stem not in (pinned, current):
+                        p.unlink(missing_ok=True)
+            return written
+
+    def revise_eastern_almanac(
+        self,
+        display_date: date,
+        *,
+        art_override: str | None = None,
+        quote_override: str | None = None,
+        revision_note: str = "",
+    ) -> dict[str, Any]:
+        """Create an audited new content_revision for display_date."""
+        with self._lock:
+            self.reload_config()
+            bundle = self._prepare_eastern_bundle(
+                display_date,
+                force_revision=True,
+                art_override=art_override,
+                quote_override=quote_override,
+                revision_note=revision_note or "manual revision",
+            )
+            cur_now = self._now()
+            snapshot = build_data_snapshot(self.paths, self.catalog, self.cfg, now=cur_now, allow_network=False)
+            if display_date == cur_now.date():
+                self._publish_frame(
+                    theme_id="eastern_almanac",
+                    asset=bundle,
+                    now=cur_now,
+                    snapshot=snapshot,
+                    update_rotation_ts=False,
+                    record_hist=False,
+                )
+            return bundle["page"].to_dict()
 
     def control(
         self,
@@ -304,6 +428,7 @@ class InkDeskService:
             self.reload_config()
             cur_now = now or self._now()
             action = action.strip().lower()
+            theme_id = self._normalize_theme_id(theme_id)
 
             if action == "pin":
                 manifest = self._read_manifest_disk()
@@ -374,12 +499,11 @@ class InkDeskService:
                             json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8"),
                         )
                         return manifest
-                # Fallback to next if no prior frame available
                 action = "next"
 
             if action == "refresh":
                 self.catalog.set_state("pinned_frame_id", None)
-                cur_theme = self.catalog.get_state("current_theme_id") or "almanac"
+                cur_theme = self._normalize_theme_id(self.catalog.get_state("current_theme_id")) or "eastern_almanac"
                 theme_id = cur_theme
                 action = "select_theme"
 
@@ -390,13 +514,19 @@ class InkDeskService:
                     chosen_theme = theme_id
                 else:
                     chosen_theme = choose_next_theme(self.catalog, self.cfg, cur_now, snapshot)
-                asset, cycle_reset = select_asset_for_theme(self.catalog, chosen_theme, cur_now)
-                if chosen_theme == "observatory" and asset is not None:
-                    layout_override = "O1"
-                elif chosen_theme == "observatory":
-                    layout_override = "O2"
-                else:
+
+                if chosen_theme == "eastern_almanac":
+                    asset = self._prepare_eastern_bundle(cur_now.date())
+                    cycle_reset = False
                     layout_override = None
+                else:
+                    asset, cycle_reset = select_asset_for_theme(self.catalog, chosen_theme, cur_now)
+                    if chosen_theme == "observatory" and asset is not None:
+                        layout_override = "O1"
+                    elif chosen_theme == "observatory":
+                        layout_override = "O2"
+                    else:
+                        layout_override = None
                 return self._publish_frame(
                     theme_id=chosen_theme,
                     asset=asset,
@@ -418,12 +548,15 @@ class InkDeskService:
         asset_override: Any = None,
     ) -> bytes:
         """Render a standalone 600x800 PNG preview for any of the 9 themes without altering rotation state."""
+        theme_id = self._normalize_theme_id(theme_id) or theme_id
         cur_now = self._now()
         snapshot = build_data_snapshot(self.paths, self.catalog, self.cfg, now=cur_now, allow_network=allow_network)
 
         asset = asset_override
         if asset is None:
-            if theme_id == "quotes":
+            if theme_id == "eastern_almanac":
+                asset = self._prepare_eastern_bundle(cur_now.date())
+            elif theme_id == "quotes":
                 quotes = self.catalog.get_approved_quotes()
                 if layout_override == "Q2":
                     asset = next((q for q in quotes if q.language.startswith("zh")), quotes[0] if quotes else None)
@@ -438,7 +571,6 @@ class InkDeskService:
                 assets = self.catalog.get_approved_assets("observatory")
                 asset = assets[0] if assets else None
             elif theme_id == "briefing" and not snapshot.get("briefing"):
-                # Use example briefing fixture for standalone preview only when live briefing absent
                 ex = self.paths.root / "config" / "briefing.example.json"
                 if ex.is_file():
                     snapshot["briefing"] = json.loads(ex.read_text(encoding="utf-8"))
@@ -471,7 +603,7 @@ class InkDeskService:
             ("05_grand_tour.png", "grand_tour", None),
             ("06_observatory_moon.png", "observatory", "O2"),
             ("07_tempus_dots.png", "tempus", "A1"),
-            ("08_almanac.png", "almanac", "A"),
+            ("08_eastern_almanac.png", "eastern_almanac", "E01"),
             ("09_briefing.png", "briefing", None),
         ]
         for filename, tid, layout in samples:

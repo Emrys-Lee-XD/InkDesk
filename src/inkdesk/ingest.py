@@ -357,6 +357,9 @@ def seed_quotes(catalog: Catalog) -> int:
             )
         )
         count += 1
+    from inkdesk.eastern_quotes import seed_eastern_quotes
+
+    count += seed_eastern_quotes(catalog)
     return count
 
 
@@ -501,8 +504,8 @@ def _ingest_met_query(
     added = 0
     try:
         resp = requests.get(
-            "https://collectionapi.metmuseum.org/public/collection/v1/search",
-            params={"q": query, "isPublicDomain": "true", "hasImages": "true"},
+            "https://collectionapi.metmuseum.org/public/collection/v1.1/search",
+            params={"q": query, "isPublicDomain": "true", "hasImages": "true", "limit": limit * 4},
             headers={"User-Agent": USER_AGENT},
             timeout=REQUEST_TIMEOUT,
         )
@@ -842,3 +845,257 @@ def import_local_image(
     )
     catalog.upsert_asset(asset)
     return asset
+EASTERN_ART_QUERIES = [
+    # (source, query, tags, solar_terms, festivals, limit)
+    ("met", "Chinese landscape painting winter snow", ["winter", "landscape"], ["大雪", "冬至", "小寒", "大寒"], [], 8),
+    ("met", "Chinese plum blossom pine bamboo painting", ["winter", "spring", "flower_bird"], ["立春", "小寒", "大寒"], ["春節", "除夕"], 8),
+    ("met", "Chinese spring landscape mountain river painting", ["spring", "landscape"], ["雨水", "驚蟄", "春分", "清明", "穀雨"], ["清明"], 8),
+    ("met", "Chinese lotus bird flower painting", ["summer", "flower_bird"], ["立夏", "小滿", "芒種", "夏至", "小暑", "大暑"], ["端午"], 8),
+    ("met", "Chinese autumn landscape reeds geese chrysanthemum", ["autumn", "landscape", "flower_bird"], ["立秋", "處暑", "白露", "秋分", "寒露", "霜降"], ["中秋", "重陽"], 8),
+    ("met", "Chinese calligraphy handscroll album leaf", ["general", "calligraphy"], [], [], 8),
+    ("aic", "Chinese landscape ink painting scroll", ["spring", "autumn", "landscape"], ["清明", "白露", "秋分"], [], 8),
+    ("aic", "Chinese plum bamboo flower bird ink painting", ["winter", "summer", "flower_bird"], ["大雪", "夏至", "立冬"], [], 8),
+    ("met", "Chinese bird flower painting album", ["spring", "summer", "flower_bird"], ["春分", "小滿", "夏至"], [], 8),
+    ("met", "Ming dynasty landscape hanging scroll", ["autumn", "winter", "landscape"], ["寒露", "霜降", "立冬"], [], 8),
+]
+
+
+def _classify_eastern_tags(
+    title: str,
+    medium: str,
+    default_tags: list[str],
+    default_terms: list[str],
+    default_festivals: list[str],
+) -> tuple[list[str], list[str], list[str]]:
+    text = f"{title} {medium}".lower()
+    tags = list(default_tags)
+    terms = list(default_terms)
+    fests = list(default_festivals)
+    if any(k in text for k in ("snow", "winter", "plum", "pine", "wintry")):
+        if "winter" not in tags:
+            tags.append("winter")
+    if any(k in text for k in ("spring", "peach", "willow", "orchid")):
+        if "spring" not in tags:
+            tags.append("spring")
+    if any(k in text for k in ("summer", "lotus", "bamboo")):
+        if "summer" not in tags:
+            tags.append("summer")
+    if any(k in text for k in ("autumn", "moon", "chrysanthemum", "reed", "geese", "goose", "maple")):
+        if "autumn" not in tags:
+            tags.append("autumn")
+    if "calligraphy" in text and "calligraphy" not in tags:
+        tags.append("calligraphy")
+    if "landscape" in text and "landscape" not in tags:
+        tags.append("landscape")
+    return tags, terms, fests
+
+
+def ingest_eastern_almanac_art(
+    paths: InkDeskPaths,
+    catalog: Catalog,
+    target: int = 48,
+) -> dict[str, Any]:
+    """Fetch verified Public Domain / CC0 Chinese paintings & calligraphy for eastern_almanac."""
+    from inkdesk.eastern_quotes import seed_eastern_quotes
+
+    quotes_seeded = seed_eastern_quotes(catalog)
+    existing = catalog.get_approved_assets("eastern_almanac")
+    added = 0
+    pending_notes: list[dict[str, str]] = []
+    now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+    for source, query, d_tags, d_terms, d_fests, q_limit in EASTERN_ART_QUERIES:
+        if len(existing) + added >= target:
+            break
+        remaining = max(1, min(q_limit, target - (len(existing) + added)))
+
+        if source == "met":
+            try:
+                resp = requests.get(
+                    "https://collectionapi.metmuseum.org/public/collection/v1.1/search",
+                    params={
+                        "departmentId": 6,
+                        "isPublicDomain": "true",
+                        "hasImages": "true",
+                        "q": query,
+                        "limit": remaining * 4,
+                    },
+                    headers={"User-Agent": USER_AGENT},
+                    timeout=REQUEST_TIMEOUT,
+                )
+                resp.raise_for_status()
+                obj_ids = (resp.json().get("objectIDs") or [])[: remaining * 4]
+            except Exception:
+                continue
+
+            got_here = 0
+            for obj_id in obj_ids:
+                if got_here >= remaining or len(existing) + added >= target:
+                    break
+                asset_id = f"met_ea_{obj_id}"
+                if catalog.get_asset_by_id(asset_id):
+                    continue
+                try:
+                    time.sleep(0.25)
+                    obj_resp = requests.get(
+                        f"https://collectionapi.metmuseum.org/public/collection/v1/objects/{obj_id}",
+                        headers={"User-Agent": USER_AGENT},
+                        timeout=REQUEST_TIMEOUT,
+                    )
+                    obj_resp.raise_for_status()
+                    obj = obj_resp.json()
+                except Exception:
+                    continue
+
+                if obj.get("isPublicDomain") is not True:
+                    pending_notes.append({"asset_id": asset_id, "reason": "isPublicDomain != true"})
+                    continue
+                culture = str(obj.get("culture") or "")
+                if culture and not any(c in culture.lower() for c in ("china", "chinese", "korea", "japan", "east asia")):
+                    continue
+                img_url = obj.get("primaryImageSmall") or obj.get("primaryImage")
+                if not img_url:
+                    continue
+                try:
+                    img_resp = requests.get(img_url, headers={"User-Agent": USER_AGENT}, timeout=REQUEST_TIMEOUT)
+                    img_resp.raise_for_status()
+                except Exception:
+                    continue
+
+                saved = _save_verified_image(paths, catalog, "eastern_almanac", asset_id, img_resp.content, "jpg")
+                if saved is None:
+                    continue
+                rel_path, sha, w, h = saved
+                title = str(obj.get("title") or "Untitled").strip()[:120]
+                creator = str(obj.get("artistDisplayName") or "Anonymous").strip()[:80] or "Anonymous"
+                dynasty = str(obj.get("dynasty") or obj.get("period") or obj.get("objectDate") or "").strip()[:60]
+                medium = str(obj.get("medium") or "").strip()[:80]
+                tags, terms, fests = _classify_eastern_tags(title, medium, d_tags, d_terms, d_fests)
+
+                catalog.upsert_asset(
+                    Asset(
+                        asset_id=asset_id,
+                        type="artwork",
+                        theme_ids=["eastern_almanac"],
+                        title=title,
+                        creator=creator,
+                        date_period=str(obj.get("objectDate") or "").strip()[:60],
+                        collection="The Metropolitan Museum of Art",
+                        work_chapter=medium,
+                        language="zh",
+                        source_url=str(obj.get("objectURL") or f"https://www.metmuseum.org/art/collection/search/{obj_id}"),
+                        source_id=str(obj_id),
+                        rights_status="cc0",
+                        license="CC0 1.0 Public Domain",
+                        license_url="https://creativecommons.org/publicdomain/zero/1.0/",
+                        credit_line=str(obj.get("creditLine") or "The Metropolitan Museum of Art").strip()[:120],
+                        retrieved_at=now_iso,
+                        sha256=sha,
+                        path=rel_path,
+                        width=w,
+                        height=h,
+                        review_status="approved",
+                        gray_profile="original_gray",
+                        layout_hint="E01",
+                        dynasty=dynasty,
+                        tags=tags,
+                        solar_terms=terms,
+                        festivals=fests,
+                    )
+                )
+                added += 1
+                got_here += 1
+
+        elif source == "aic":
+            try:
+                resp = requests.get(
+                    "https://api.artic.edu/api/v1/artworks/search",
+                    params={
+                        "q": query,
+                        "query[term][is_public_domain]": "true",
+                        "fields": "id,title,artist_title,date_display,medium_display,credit_line,image_id,is_public_domain,place_of_origin",
+                        "limit": remaining * 4,
+                    },
+                    headers={"User-Agent": USER_AGENT},
+                    timeout=REQUEST_TIMEOUT,
+                )
+                resp.raise_for_status()
+                payload = resp.json()
+            except Exception:
+                continue
+
+            iiif_base = payload.get("config", {}).get("iiif_url", "https://www.artic.edu/iiif/2")
+            got_here = 0
+            for row in payload.get("data", []):
+                if got_here >= remaining or len(existing) + added >= target:
+                    break
+                art_id = row.get("id")
+                asset_id = f"artic_ea_{art_id}"
+                if row.get("is_public_domain") is not True or not row.get("image_id"):
+                    pending_notes.append({"asset_id": asset_id, "reason": "not public domain or missing image_id"})
+                    continue
+                origin = str(row.get("place_of_origin") or "")
+                if origin and not any(c in origin.lower() for c in ("china", "chinese", "korea", "japan")):
+                    continue
+                if catalog.get_asset_by_id(asset_id):
+                    continue
+                img_url = f"{iiif_base}/{row['image_id']}/full/843,/0/default.jpg"
+                try:
+                    time.sleep(0.25)
+                    img_resp = requests.get(img_url, headers={"User-Agent": USER_AGENT}, timeout=REQUEST_TIMEOUT)
+                    img_resp.raise_for_status()
+                except Exception:
+                    continue
+
+                saved = _save_verified_image(paths, catalog, "eastern_almanac", asset_id, img_resp.content, "jpg")
+                if saved is None:
+                    continue
+                rel_path, sha, w, h = saved
+                title = str(row.get("title") or "Untitled").strip()[:120]
+                creator = str(row.get("artist_title") or "Anonymous").strip()[:80] or "Anonymous"
+                dynasty = str(row.get("date_display") or "").strip()[:60]
+                medium = str(row.get("medium_display") or "").strip()[:80]
+                tags, terms, fests = _classify_eastern_tags(title, medium, d_tags, d_terms, d_fests)
+
+                catalog.upsert_asset(
+                    Asset(
+                        asset_id=asset_id,
+                        type="artwork",
+                        theme_ids=["eastern_almanac"],
+                        title=title,
+                        creator=creator,
+                        date_period=dynasty,
+                        collection="Art Institute of Chicago",
+                        work_chapter=medium,
+                        language="zh",
+                        source_url=f"https://www.artic.edu/artworks/{art_id}",
+                        source_id=str(art_id),
+                        rights_status="cc0",
+                        license="CC0 1.0 Public Domain",
+                        license_url="https://creativecommons.org/publicdomain/zero/1.0/",
+                        credit_line=str(row.get("credit_line") or "Art Institute of Chicago").strip()[:120],
+                        retrieved_at=now_iso,
+                        sha256=sha,
+                        path=rel_path,
+                        width=w,
+                        height=h,
+                        review_status="approved",
+                        gray_profile="original_gray",
+                        layout_hint="E01",
+                        dynasty=dynasty,
+                        tags=tags,
+                        solar_terms=terms,
+                        festivals=fests,
+                    )
+                )
+                added += 1
+                got_here += 1
+
+    total_approved = len(catalog.get_approved_assets("eastern_almanac"))
+    return {
+        "art_added": added,
+        "art_approved_total": total_approved,
+        "quotes_approved_total": len(catalog.get_approved_quotes_for_theme("eastern_almanac")),
+        "quotes_seeded": quotes_seeded,
+        "pending_skipped": pending_notes,
+    }

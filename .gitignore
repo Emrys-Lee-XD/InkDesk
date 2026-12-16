@@ -1,4 +1,4 @@
-data/
+/data/
 runtime/
 dist/
 build/
@@ -13,3 +13,4 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 ._*
+config/*.bak

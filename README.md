@@ -11,7 +11,7 @@
 InkDesk 将 **计算与策展** 留在局域网主机（Mac / Linux / Raspberry Pi），让老旧 Kindle 只做薄显示终端：
 
 ```text
-[Museum APIs / Public-Domain Texts / Open-Meteo / ECB]
+[Museum APIs / Public-Domain Texts / Offline HKO Calendar]
                           │
    [Ingest & Rights Filter] ─▶ [SQLite Catalog & Curator] ─▶ [Pillow 600×800 Renderer]
                                                                        │
@@ -40,7 +40,7 @@ InkDesk 将 **计算与策展** 留在局域网主机（Mac / Linux / Raspberry 
 | `T05` | **Grand Tour** | Piranesi 罗马建筑版画、Canaletto 威尼斯铜版画与私人旅行照 |
 | `T06` | **The Observatory** | 历史星图与本地 Meeus 算法计算月相 |
 | `T07` | **Tempus Fugit** | 年度点阵（Year in Dots）、月历、历史上的今天 |
-| `T08` | **The Daily Almanac** | 报纸式日常信息（时钟、天气、European AQI、ECB EUR/CNY、日落、可选本地日程） |
+| `T08` | **歲時清賞 (The Eastern Almanac)** | 一日一頁東方藝術日曆（公曆、農曆、干支年、節氣/節日、古典書畫與古文摘錄；`Europe/Rome` 公曆對應中國民用農曆 UTC+8 口徑） |
 | `T09` | **Morning & Evening** | 结构化早晚简报（仅在存在当天有效 `config/briefing.json` 时进入轮播） |
 
 ---
@@ -110,6 +110,8 @@ cp config/config.example.json config/config.json
 ## 常用 CLI 与打包发布
 
 ```bash
+.venv/bin/inkdesk migrate-config   # 迁移旧 almanac 配置并备份
+.venv/bin/inkdesk ingest-eastern   # 拉取东方书画并初始化古典引文
 .venv/bin/inkdesk status          # 查看馆藏统计与当前画面 Manifest
 .venv/bin/inkdesk next            # 手动切换下一幅作品
 .venv/bin/inkdesk pin             # 锁定当前作品 / unpin 解除锁定
@@ -126,3 +128,11 @@ cp config/config.example.json config/config.json
 * InkDesk 源代码采用 [MIT License](LICENSE)。
 * **FBInk** 采用 GPLv3+ 协议，本仓库**不包含也不再分发** FBInk 二进制文件，需由用户在设备端自行安装。
 * 馆藏图像与经典引言均在运行期通过公开博物馆 API（The Met、Art Institute of Chicago、Wikimedia Commons）及公共领域文本按需获取，不随代码仓库打包分发。
+
+---
+
+## 歷法口徑說明（歲時清賞 `eastern_almanac`）
+
+* `display_date` 以設定時區（預設 `Europe/Rome`）當地公曆日期為準。
+* `calendar_basis` 採用 `chinese_civil_date_utc8`：以同一公曆年月日直接查閱香港天文台（HKO）2026–2028 年公農曆對照表，避免歐洲下午時段提前切換到次日農曆；干支年於春節（正月初一）更換。
+* 離線可用：當日日曆頁在本地 SQLite 固定選品並快取，無需外網即可生成。

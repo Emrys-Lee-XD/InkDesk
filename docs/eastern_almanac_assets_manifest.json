@@ -1,0 +1,2400 @@
+{
+  "approved_artworks_count": 48,
+  "approved_quotes_count": 62,
+  "artworks": [
+    {
+      "asset_id": "met_ea_40021",
+      "title": "Snow Clearing: Landscape after Li Cheng",
+      "creator": "Wang Hui",
+      "dynasty": "Qing dynasty (1644–1911)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "40021",
+      "source_url": "https://www.metmuseum.org/art/collection/search/40021",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Ex coll.: C. C. Wang Family, Gift of Mr. and Mrs. Earl Morse, in honor of Professor Wen Fong, 1978",
+      "sha256": "1946d4f897136a1b3721aff041680e77859b0b1ff3b7a642a95743537d56f2ec",
+      "dimensions": "302x624",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_40080",
+      "title": "Fragrant Snow at Broken Bridge",
+      "creator": "Wang Mian",
+      "dynasty": "Yuan dynasty (1271–1368)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "40080",
+      "source_url": "https://www.metmuseum.org/art/collection/search/40080",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Ex coll.: C. C. Wang Family, Purchase, Gift of J. Pierpont Morgan, by exchange, 1973",
+      "sha256": "01db79621abdf0c0c0ffbabaa337d0a06cfc29b3d2761c8c4962013af7d24be8",
+      "dimensions": "332x624",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_40104",
+      "title": "Quatrain on yellow roses",
+      "creator": "Empress Yang Meizi",
+      "dynasty": "Southern Song dynasty (1127–1279)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "40104",
+      "source_url": "https://www.metmuseum.org/art/collection/search/40104",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Bequest of John M. Crawford Jr., 1988",
+      "sha256": "9ed47cebceb812a88c97e2dd15c9c55ad75f8876b865dd47e60fe8ef5d5a3d0d",
+      "dimensions": "600x567",
+      "tags": [
+        "general",
+        "calligraphy"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_40107",
+      "title": "Quatrain on snow-covered West Lake",
+      "creator": "Emperor Lizong",
+      "dynasty": "Song dynasty (960–1279)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "40107",
+      "source_url": "https://www.metmuseum.org/art/collection/search/40107",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Bequest of John M. Crawford Jr., 1988",
+      "sha256": "90ba25f4ec2a0c43ff60fb54f2f4889470761d494e468063357afe4a51ab2cfb",
+      "dimensions": "599x588",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_40180",
+      "title": "Quatrain by Meng Haoran",
+      "creator": "Emperor Lizong",
+      "dynasty": "Song dynasty (960–1279)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "40180",
+      "source_url": "https://www.metmuseum.org/art/collection/search/40180",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Bequest of John M. Crawford Jr., 1988",
+      "sha256": "3b809a84861ac9ba68c6b3b67d73615fd1dd740094568e4fe7ac146826f1dd00",
+      "dimensions": "600x539",
+      "tags": [
+        "general",
+        "calligraphy"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_40188",
+      "title": "Quatrain on Late Spring",
+      "creator": "Emperor Lizong",
+      "dynasty": "Song dynasty (960–1279)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "40188",
+      "source_url": "https://www.metmuseum.org/art/collection/search/40188",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Bequest of John M. Crawford Jr., 1988",
+      "sha256": "c4a0ed175fda99e7572192f1742c4f6f23822d48400ff3e360f4555f79d0a2d5",
+      "dimensions": "600x579",
+      "tags": [
+        "general",
+        "calligraphy",
+        "spring"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_40223",
+      "title": "Dish with the Three Friends of Winter",
+      "creator": "Anonymous",
+      "dynasty": "Ming dynasty (1368–1644)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "40223",
+      "source_url": "https://www.metmuseum.org/art/collection/search/40223",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Gift of Florence and Herbert Irving, 2015",
+      "sha256": "b78330e45a81b9a7aae5cf4a1985b1b92bd960b3920e051f5a6b6186ec76e351",
+      "dimensions": "600x450",
+      "tags": [
+        "winter",
+        "spring",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "立春",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": [
+        "春節",
+        "除夕"
+      ]
+    },
+    {
+      "asset_id": "met_ea_40451",
+      "title": "Rainy Landscape with Travelers",
+      "creator": "Unidentified artist",
+      "dynasty": "Joseon dynasty (1392–1910)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "40451",
+      "source_url": "https://www.metmuseum.org/art/collection/search/40451",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Rogers Fund, 1918",
+      "sha256": "e84aa23f25034a1213bbddc0c682beb15b5847f0f7f61874f112608b51dd3861",
+      "dimensions": "347x624",
+      "tags": [
+        "spring",
+        "landscape"
+      ],
+      "solar_terms": [
+        "雨水",
+        "驚蟄",
+        "春分",
+        "清明",
+        "穀雨"
+      ],
+      "festivals": [
+        "清明"
+      ]
+    },
+    {
+      "asset_id": "met_ea_41192",
+      "title": "Crows and Bare Trees in Winter",
+      "creator": "Unidentified artist",
+      "dynasty": "Yuan dynasty (1271–1368)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "41192",
+      "source_url": "https://www.metmuseum.org/art/collection/search/41192",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Purchase, The Dillon Fund Gift, 1982",
+      "sha256": "852845ef903d2ad3950c39909eaa1ea89b866464f93ec8a8065f76dc7b80379f",
+      "dimensions": "599x506",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_42221",
+      "title": "Vase with flowers and birds of the four seasons",
+      "creator": "Anonymous",
+      "dynasty": "Qing dynasty (1644–1911), Kangxi period (1662–1722)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "42221",
+      "source_url": "https://www.metmuseum.org/art/collection/search/42221",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Bequest of Benjamin Altman, 1913",
+      "sha256": "d1843cd4ec70422654f91b8390948c74ed7041eca0b5378412fc8336715f6d5a",
+      "dimensions": "468x624",
+      "tags": [
+        "summer",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "立夏",
+        "小滿",
+        "芒種",
+        "夏至",
+        "小暑",
+        "大暑"
+      ],
+      "festivals": [
+        "端午"
+      ]
+    },
+    {
+      "asset_id": "met_ea_42291",
+      "title": "Covered ewer with pine, bamboo, and plum blossom",
+      "creator": "Anonymous",
+      "dynasty": "Qing dynasty (1644–1911), Kangxi period (1662–1722)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "42291",
+      "source_url": "https://www.metmuseum.org/art/collection/search/42291",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Gift of Edwin C. Vogel, 1964",
+      "sha256": "f049ff0a21d54546fc959f429bcf515c972ad96c97a921702a4cc9af9c8baa60",
+      "dimensions": "600x468",
+      "tags": [
+        "winter",
+        "spring",
+        "flower_bird",
+        "summer"
+      ],
+      "solar_terms": [
+        "立春",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": [
+        "春節",
+        "除夕"
+      ]
+    },
+    {
+      "asset_id": "met_ea_42512",
+      "title": "Stem cup with pine tree, bamboo, and plum blossom",
+      "creator": "Anonymous",
+      "dynasty": "Ming dynasty (1368–1644), Chenghua period (1465–87)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "42512",
+      "source_url": "https://www.metmuseum.org/art/collection/search/42512",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Gift of Mr. and Mrs. Stanley Herzman, 1990",
+      "sha256": "f36084c981767bd75941f395533e2cfdf2eae54a78865ce86ac3bdbae1cb3c0b",
+      "dimensions": "499x625",
+      "tags": [
+        "winter",
+        "spring",
+        "flower_bird",
+        "summer"
+      ],
+      "solar_terms": [
+        "立春",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": [
+        "春節",
+        "除夕"
+      ]
+    },
+    {
+      "asset_id": "met_ea_45042",
+      "title": "Four Admirers",
+      "creator": "Kano Tsunenobu",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "45042",
+      "source_url": "https://www.metmuseum.org/art/collection/search/45042",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "The Harry G. C. Packard Collection of Asian Art, Gift of Harry G. C. Packard, and Purchase, Fletcher, Rogers, Harris Bri",
+      "sha256": "13930bb97b49bf6b0a8cafed8d57290d597de1c242e1a78335084502d5a78645",
+      "dimensions": "600x424",
+      "tags": [
+        "autumn",
+        "landscape",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "立秋",
+        "處暑",
+        "白露",
+        "秋分",
+        "寒露",
+        "霜降"
+      ],
+      "festivals": [
+        "中秋",
+        "重陽"
+      ]
+    },
+    {
+      "asset_id": "met_ea_45072",
+      "title": "Landscape",
+      "creator": "Sesson Shūkei",
+      "dynasty": "Muromachi period (1392–1573)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "45072",
+      "source_url": "https://www.metmuseum.org/art/collection/search/45072",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Bequest of Hope Skillman Schary, 1981",
+      "sha256": "3e033f13ff123ee61bfec501894625b8a97e47ca6e47bf8a141b3fb610f70d3b",
+      "dimensions": "599x306",
+      "tags": [
+        "spring",
+        "landscape"
+      ],
+      "solar_terms": [
+        "雨水",
+        "驚蟄",
+        "春分",
+        "清明",
+        "穀雨"
+      ],
+      "festivals": [
+        "清明"
+      ]
+    },
+    {
+      "asset_id": "met_ea_45326",
+      "title": "Magpie on Viburnum Branch",
+      "creator": "Genga",
+      "dynasty": "Muromachi period (1392–1573)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "45326",
+      "source_url": "https://www.metmuseum.org/art/collection/search/45326",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929",
+      "sha256": "36b9477f03d9c57080b352fbff14b671c3ae953ecea8dac5b60df70aea2b2790",
+      "dimensions": "468x624",
+      "tags": [
+        "summer",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "立夏",
+        "小滿",
+        "芒種",
+        "夏至",
+        "小暑",
+        "大暑"
+      ],
+      "festivals": [
+        "端午"
+      ]
+    },
+    {
+      "asset_id": "met_ea_45673",
+      "title": "Landscape of the four seasons",
+      "creator": "Unidentified artist",
+      "dynasty": "Ming dynasty (1368–1644)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "45673",
+      "source_url": "https://www.metmuseum.org/art/collection/search/45673",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Bequest of John M. Crawford Jr., 1988",
+      "sha256": "634f3c1cc154333d8ed33bb97908ac084cb7639b3e36b9b0a25aa0e02bbfae9a",
+      "dimensions": "583x624",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_45738",
+      "title": "Mount Penglai with Eight Views of Xiao and Xiang",
+      "creator": "Kano Tansui Moritsune",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "45738",
+      "source_url": "https://www.metmuseum.org/art/collection/search/45738",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Charles Stewart Smith Collection, Gift of Mrs. Charles Stewart Smith, Charles Stewart Smith Jr., and Howard Caswell Smit",
+      "sha256": "fa1e93333f5d5f4d018d929f54cc9ada2ff7edf43519a4eff19eee64f20d9c98",
+      "dimensions": "310x624",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_46457",
+      "title": "Bowl with pine tree, bamboo, and plum blossom",
+      "creator": "Anonymous",
+      "dynasty": "Qing dynasty (1644–1911), Qianlong period (1736–95)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "46457",
+      "source_url": "https://www.metmuseum.org/art/collection/search/46457",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Purchase by subscription, 1879",
+      "sha256": "fb06a3d1ff3f1fcf6637266622a42c0afe0e07b8191f3a5966a77d4dcdb79a0b",
+      "dimensions": "599x355",
+      "tags": [
+        "winter",
+        "spring",
+        "flower_bird",
+        "summer"
+      ],
+      "solar_terms": [
+        "立春",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": [
+        "春節",
+        "除夕"
+      ]
+    },
+    {
+      "asset_id": "met_ea_47631",
+      "title": "Dish with pine, plum blossom, and bamboo in planters",
+      "creator": "Anonymous",
+      "dynasty": "Qing dynasty (1644–1911), Kangxi period (1662–1722)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "47631",
+      "source_url": "https://www.metmuseum.org/art/collection/search/47631",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Purchase by subscription, 1879",
+      "sha256": "80d36192d882c7c3c9667013fd9ff6914074a6070660ce5c7b83b2f8f777438f",
+      "dimensions": "600x608",
+      "tags": [
+        "winter",
+        "spring",
+        "flower_bird",
+        "summer"
+      ],
+      "solar_terms": [
+        "立春",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": [
+        "春節",
+        "除夕"
+      ]
+    },
+    {
+      "asset_id": "met_ea_48893",
+      "title": "Woman Walking in the Snow",
+      "creator": "Utagawa Hiroshige",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "48893",
+      "source_url": "https://www.metmuseum.org/art/collection/search/48893",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "The Howard Mansfield Collection, Purchase, Rogers Fund, 1936",
+      "sha256": "48d70772456774db8ac93023eb2ed5a9fb19dbb5877c21dbf8a741ab035de618",
+      "dimensions": "468x625",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_49247",
+      "title": "Bamboo, plum, and rock",
+      "creator": "Li Fangying",
+      "dynasty": "Qing dynasty (1644–1911)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "49247",
+      "source_url": "https://www.metmuseum.org/art/collection/search/49247",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "From the P. Y. and Kinmay W. Tang Family Collection, Gift of Professor Wen Fong, 1971",
+      "sha256": "d461c08095454cf9279c45f67754d5609b9c517a71f77b7c233d5b033fecc3a3",
+      "dimensions": "326x623",
+      "tags": [
+        "winter",
+        "spring",
+        "flower_bird",
+        "summer"
+      ],
+      "solar_terms": [
+        "立春",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": [
+        "春節",
+        "除夕"
+      ]
+    },
+    {
+      "asset_id": "met_ea_49454",
+      "title": "Landscape",
+      "creator": "Hu Yuan",
+      "dynasty": "Qing dynasty (1644–1911)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "49454",
+      "source_url": "https://www.metmuseum.org/art/collection/search/49454",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Gift of Robert Hatfield Ellsworth, in memory of La Ferne Hatfield Ellsworth, 1986",
+      "sha256": "0b39d2ddc007e1caec19dd2b12b23573e30d95e962f4fdcda5b047b003608ef3",
+      "dimensions": "599x352",
+      "tags": [
+        "spring",
+        "landscape"
+      ],
+      "solar_terms": [
+        "雨水",
+        "驚蟄",
+        "春分",
+        "清明",
+        "穀雨"
+      ],
+      "festivals": [
+        "清明"
+      ]
+    },
+    {
+      "asset_id": "met_ea_51249",
+      "title": "Service with Decoration of Flowers and Birds",
+      "creator": "Anonymous",
+      "dynasty": "Southern Song (1127–1278)–Yuan (1271–1368) dynasty",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "51249",
+      "source_url": "https://www.metmuseum.org/art/collection/search/51249",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Purchase, The Vincent Astor Foundation Gift, 1997",
+      "sha256": "5f9023b63f39f6716d3e16f5d5b955f1581be9bfe81e90dd3c08ce91c5036272",
+      "dimensions": "600x420",
+      "tags": [
+        "summer",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "立夏",
+        "小滿",
+        "芒種",
+        "夏至",
+        "小暑",
+        "大暑"
+      ],
+      "festivals": [
+        "端午"
+      ]
+    },
+    {
+      "asset_id": "met_ea_53207",
+      "title": "Geese and Reeds",
+      "creator": "Anonymous",
+      "dynasty": "Muromachi period (1392–1573)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "53207",
+      "source_url": "https://www.metmuseum.org/art/collection/search/53207",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary Griggs Burke Collection, Gift of the Mary and Jackson Burke Foundation, 2015",
+      "sha256": "046c5e387be837d85011c425657e0bf72551d5d78a9b33a77f39c3902716fb38",
+      "dimensions": "468x624",
+      "tags": [
+        "autumn",
+        "landscape",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "立秋",
+        "處暑",
+        "白露",
+        "秋分",
+        "寒露",
+        "霜降"
+      ],
+      "festivals": [
+        "中秋",
+        "重陽"
+      ]
+    },
+    {
+      "asset_id": "met_ea_53223",
+      "title": "Mountain Landscape",
+      "creator": "Tenshō Shūbun",
+      "dynasty": "Muromachi period (1392–1573)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "53223",
+      "source_url": "https://www.metmuseum.org/art/collection/search/53223",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary Griggs Burke Collection, Gift of the Mary and Jackson Burke Foundation, 2015",
+      "sha256": "29275d3ba7fee3640cc83b9b63bcedc78fb62a30fbdd3878c60f045d102e6491",
+      "dimensions": "599x341",
+      "tags": [
+        "spring",
+        "landscape"
+      ],
+      "solar_terms": [
+        "雨水",
+        "驚蟄",
+        "春分",
+        "清明",
+        "穀雨"
+      ],
+      "festivals": [
+        "清明"
+      ]
+    },
+    {
+      "asset_id": "met_ea_53230",
+      "title": "Landscape with Rocky Precipice",
+      "creator": "Sesson Shūkei",
+      "dynasty": "Muromachi period (1392–1573)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "53230",
+      "source_url": "https://www.metmuseum.org/art/collection/search/53230",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary Griggs Burke Collection, Gift of the Mary and Jackson Burke Foundation, 2015",
+      "sha256": "33142cfed31488c2eac16c0709772dcb21837dbe125e5010b232550f13fe4751",
+      "dimensions": "600x450",
+      "tags": [
+        "spring",
+        "landscape"
+      ],
+      "solar_terms": [
+        "雨水",
+        "驚蟄",
+        "春分",
+        "清明",
+        "穀雨"
+      ],
+      "festivals": [
+        "清明"
+      ]
+    },
+    {
+      "asset_id": "met_ea_53448",
+      "title": "Snow, Moon, and Cherry Blossoms (Yoshiwara in Three Seasons)",
+      "creator": "Chōbunsai Eishi",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "53448",
+      "source_url": "https://www.metmuseum.org/art/collection/search/53448",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary Griggs Burke Collection, Gift of the Mary and Jackson Burke Foundation, 2015",
+      "sha256": "ab89c33e60109bd9dc529f412ecc360421a42041b1c677d105b057b655c2fdfd",
+      "dimensions": "557x624",
+      "tags": [
+        "winter",
+        "landscape",
+        "autumn"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_57889",
+      "title": "Letter Box with Pine, Bamboo, Plum Blossom, and Family Crests",
+      "creator": "Anonymous",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "57889",
+      "source_url": "https://www.metmuseum.org/art/collection/search/57889",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Frederick C. Hewitt Fund, 1910",
+      "sha256": "c8390ffb30c04a849dc8c2fa324c1d004b2aba8574eb876271c61dd933b0b1c2",
+      "dimensions": "600x450",
+      "tags": [
+        "winter",
+        "spring",
+        "flower_bird",
+        "summer"
+      ],
+      "solar_terms": [
+        "立春",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": [
+        "春節",
+        "除夕"
+      ]
+    },
+    {
+      "asset_id": "met_ea_60467",
+      "title": "Poem on the Theme of Snow",
+      "creator": "Musō Soseki",
+      "dynasty": "Nanbokuchō period (1336–92)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "60467",
+      "source_url": "https://www.metmuseum.org/art/collection/search/60467",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Gift of Sylvan Barnet and William Burto, in honor of Maxwell K. Hearn, 2011",
+      "sha256": "303754866aebb4af04dd39e0e0478afd4a9add6044701a3c9c204a4941b1e719",
+      "dimensions": "599x449",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_60922",
+      "title": "Box with a scholar and chrysanthemums",
+      "creator": "Anonymous",
+      "dynasty": "Qing dynasty (1644–1911)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "60922",
+      "source_url": "https://www.metmuseum.org/art/collection/search/60922",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "John Stewart Kennedy Fund, 1913",
+      "sha256": "46ddd17584d42a14d314eead29221bd4e097b1c84f8035849e11c6d8c7b64272",
+      "dimensions": "599x457",
+      "tags": [
+        "autumn",
+        "landscape",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "立秋",
+        "處暑",
+        "白露",
+        "秋分",
+        "寒露",
+        "霜降"
+      ],
+      "festivals": [
+        "中秋",
+        "重陽"
+      ]
+    },
+    {
+      "asset_id": "met_ea_63387",
+      "title": "Page from Shi Zhu Zhai",
+      "creator": "Anonymous",
+      "dynasty": "Ming dynasty (1368–1644)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "63387",
+      "source_url": "https://www.metmuseum.org/art/collection/search/63387",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Rogers Fund, 1924",
+      "sha256": "d5f8063aca3cfa6a0eed2f88547f7c4902d5ba0aebe9e455b0639977e690189b",
+      "dimensions": "600x400",
+      "tags": [
+        "summer",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "立夏",
+        "小滿",
+        "芒種",
+        "夏至",
+        "小暑",
+        "大暑"
+      ],
+      "festivals": [
+        "端午"
+      ]
+    },
+    {
+      "asset_id": "met_ea_65640",
+      "title": "Inn and Travelers in Snowy Mountains",
+      "creator": "Yuan Yao",
+      "dynasty": "Qing dynasty (1644–1911)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "65640",
+      "source_url": "https://www.metmuseum.org/art/collection/search/65640",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Gift of Mr. and Mrs. C. C. Wang and Family, in memory of Douglas Dillon, 2003",
+      "sha256": "2a9146a27c5d8f393eedd0d8aa9137f52f0cd2a67c3eb8560b8e0014ca0dd502",
+      "dimensions": "424x625",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_736262",
+      "title": "Outer Robe (Uchikake) with Mount Penglai",
+      "creator": "Anonymous",
+      "dynasty": "Meiji period (1868–1912)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "736262",
+      "source_url": "https://www.metmuseum.org/art/collection/search/736262",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Purchase, Gift of I. N. Phelps Stokes, by exchange, 2017",
+      "sha256": "bd0fc4818124fc4516f0b2547f7877791fb695963b877152b3bb954ac3ec350a",
+      "dimensions": "468x624",
+      "tags": [
+        "winter",
+        "spring",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "立春",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": [
+        "春節",
+        "除夕"
+      ]
+    },
+    {
+      "asset_id": "met_ea_754013",
+      "title": "Red lotus and fish",
+      "creator": "Tang Guang",
+      "dynasty": "Qing dynasty (1644–1911)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "754013",
+      "source_url": "https://www.metmuseum.org/art/collection/search/754013",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Gift of Marie-Hélène and Guy Weill, 2015",
+      "sha256": "7e06b6b6467504d4dbc817b6a9c0d2b04dae47ec8ff0f0c0d3264e28f3f794d6",
+      "dimensions": "392x623",
+      "tags": [
+        "summer",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "立夏",
+        "小滿",
+        "芒種",
+        "夏至",
+        "小暑",
+        "大暑"
+      ],
+      "festivals": [
+        "端午"
+      ]
+    },
+    {
+      "asset_id": "met_ea_77184",
+      "title": "Egrets and Cotton Roses",
+      "creator": "Tosa Mitsuoki",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "77184",
+      "source_url": "https://www.metmuseum.org/art/collection/search/77184",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Fishbein-Bender Collection, Gift of T. Richard Fishbein and Estelle P. Bender, 2014",
+      "sha256": "31c58bf5943903e61a362cc0e5b5ed8da5eecb63d30985a114d228b8be657b8b",
+      "dimensions": "384x624",
+      "tags": [
+        "summer",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "立夏",
+        "小滿",
+        "芒種",
+        "夏至",
+        "小暑",
+        "大暑"
+      ],
+      "festivals": [
+        "端午"
+      ]
+    },
+    {
+      "asset_id": "met_ea_77188",
+      "title": "Brown-Eared Bulbul (Hiyodori) on a Branch of Plum",
+      "creator": "Kano Shōei",
+      "dynasty": "Muromachi (1392–1573)–Momoyama (1573–1615) period",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "77188",
+      "source_url": "https://www.metmuseum.org/art/collection/search/77188",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Fishbein-Bender Collection, Gift of T. Richard Fishbein and Estelle P. Bender, 2013",
+      "sha256": "c43ad7525240f6599306b207e79072452023392b427b1d688eeae5bb65815232",
+      "dimensions": "421x624",
+      "tags": [
+        "summer",
+        "flower_bird",
+        "winter"
+      ],
+      "solar_terms": [
+        "立夏",
+        "小滿",
+        "芒種",
+        "夏至",
+        "小暑",
+        "大暑"
+      ],
+      "festivals": [
+        "端午"
+      ]
+    },
+    {
+      "asset_id": "met_ea_77191",
+      "title": "In Verdant Mountains Hoping for Snow",
+      "creator": "Urakami (Uragami) Gyokudō",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "77191",
+      "source_url": "https://www.metmuseum.org/art/collection/search/77191",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Fishbein-Bender Collection, Gift of Estelle P. Bender, in memory of T. Richard Fishbein, 2025",
+      "sha256": "2758fd3212359ba29a308439f6f73f28c91c84e34c652bbcf7310dfffb91fa09",
+      "dimensions": "600x450",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_785512",
+      "title": "Summer Robe (Katabira) with Seasonal Landscapes and Scenes from The Tale of Genji",
+      "creator": "Anonymous",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "785512",
+      "source_url": "https://www.metmuseum.org/art/collection/search/785512",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Purchase, Friends of Asian Art Gifts, 2018",
+      "sha256": "8e2f048fca496bee411ba919e130b8510d27ac61e47889aa28969c9161f0fd54",
+      "dimensions": "482x624",
+      "tags": [
+        "autumn",
+        "landscape",
+        "flower_bird",
+        "summer"
+      ],
+      "solar_terms": [
+        "立秋",
+        "處暑",
+        "白露",
+        "秋分",
+        "寒露",
+        "霜降"
+      ],
+      "festivals": [
+        "中秋",
+        "重陽"
+      ]
+    },
+    {
+      "asset_id": "met_ea_785522",
+      "title": "Robe (kosode) with landscape and seasonal flowers",
+      "creator": "Anonymous",
+      "dynasty": "Meiji period (1868–1912",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "785522",
+      "source_url": "https://www.metmuseum.org/art/collection/search/785522",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary Livingston Griggs and Mary Griggs Burke Foundation Fund, 2018",
+      "sha256": "4528b411d1f2ccace2fbeae88ca3208d060068b111525635e77e9f307ef90dc6",
+      "dimensions": "468x624",
+      "tags": [
+        "autumn",
+        "landscape",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "立秋",
+        "處暑",
+        "白露",
+        "秋分",
+        "寒露",
+        "霜降"
+      ],
+      "festivals": [
+        "中秋",
+        "重陽"
+      ]
+    },
+    {
+      "asset_id": "met_ea_829383",
+      "title": "Landscape",
+      "creator": "Unidentified",
+      "dynasty": "Muromachi period (1392–1573)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "829383",
+      "source_url": "https://www.metmuseum.org/art/collection/search/829383",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2019",
+      "sha256": "3924ae113977458bf312b930f6591c21e860b0c945432ea10b6efed5cae383ae",
+      "dimensions": "469x625",
+      "tags": [
+        "spring",
+        "landscape"
+      ],
+      "solar_terms": [
+        "雨水",
+        "驚蟄",
+        "春分",
+        "清明",
+        "穀雨"
+      ],
+      "festivals": [
+        "清明"
+      ]
+    },
+    {
+      "asset_id": "met_ea_829392",
+      "title": "Wang Ziyou Visiting Dai Andao on a Snowy Evening (Ō Shiyū hō Tai Andō zu)",
+      "creator": "Kano Sansetsu",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "829392",
+      "source_url": "https://www.metmuseum.org/art/collection/search/829392",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2019",
+      "sha256": "b5aec06f4699155052fc5c2256c32d91cce17a50851dde342e2a0301cdc5afe8",
+      "dimensions": "599x538",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_829396",
+      "title": "Heron",
+      "creator": "Tosa Mitsuoki",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "829396",
+      "source_url": "https://www.metmuseum.org/art/collection/search/829396",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2019",
+      "sha256": "c78ce2feb33d57d112ef36b09f5605ebba832b7123174e8d75a83a4075cecd0a",
+      "dimensions": "349x625",
+      "tags": [
+        "summer",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "立夏",
+        "小滿",
+        "芒種",
+        "夏至",
+        "小暑",
+        "大暑"
+      ],
+      "festivals": [
+        "端午"
+      ]
+    },
+    {
+      "asset_id": "met_ea_829411",
+      "title": "Spring Sunrise at Mount Penglai",
+      "creator": "Tanomura Chokunyū",
+      "dynasty": "Meiji period (1868–1912)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "829411",
+      "source_url": "https://www.metmuseum.org/art/collection/search/829411",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2019",
+      "sha256": "69d7007c968b3e93cd130ad3cd913604617fddad4b5ab515c6f043220970df93",
+      "dimensions": "346x624",
+      "tags": [
+        "spring",
+        "landscape"
+      ],
+      "solar_terms": [
+        "雨水",
+        "驚蟄",
+        "春分",
+        "清明",
+        "穀雨"
+      ],
+      "festivals": [
+        "清明"
+      ]
+    },
+    {
+      "asset_id": "met_ea_845134",
+      "title": "Plantain and Bird in Snow",
+      "creator": "Kano Sōshū 狩野宗秀",
+      "dynasty": "Muromachi (1392–1573) or Momoyama (1573–1615) period",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "845134",
+      "source_url": "https://www.metmuseum.org/art/collection/search/845134",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2020",
+      "sha256": "da5784faecfe0f886a6f08ecca157d0f7411541d62764855b48536283c9f2034",
+      "dimensions": "600x450",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_853200",
+      "title": "Monk Zhaozhou and Dog, with Geese and Mynah",
+      "creator": "Unkoku Tōeki",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "853200",
+      "source_url": "https://www.metmuseum.org/art/collection/search/853200",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2021",
+      "sha256": "13b8071294b597591627fbdb85c2d2165c5f4a1ba83c390bb6cb0d54c2843c3d",
+      "dimensions": "600x381",
+      "tags": [
+        "autumn",
+        "landscape",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "立秋",
+        "處暑",
+        "白露",
+        "秋分",
+        "寒露",
+        "霜降"
+      ],
+      "festivals": [
+        "中秋",
+        "重陽"
+      ]
+    },
+    {
+      "asset_id": "met_ea_853201",
+      "title": "Eight Views of Xiao and Xiang",
+      "creator": "Iwasa Matabei (Iwasa Matabē) 岩佐又兵衛",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "853201",
+      "source_url": "https://www.metmuseum.org/art/collection/search/853201",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2022",
+      "sha256": "b5a5651f56a9ad464f881c9eba345d5ef4b5d81517d8e3e06e23f0d0b4754a43",
+      "dimensions": "347x625",
+      "tags": [
+        "autumn",
+        "landscape",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "立秋",
+        "處暑",
+        "白露",
+        "秋分",
+        "寒露",
+        "霜降"
+      ],
+      "festivals": [
+        "中秋",
+        "重陽"
+      ]
+    },
+    {
+      "asset_id": "met_ea_897148",
+      "title": "Landscape in Blue and Green",
+      "creator": "Okuhara Seiko",
+      "dynasty": "Meiji period (1868–1912)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "897148",
+      "source_url": "https://www.metmuseum.org/art/collection/search/897148",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2023",
+      "sha256": "f06da003c9ac721b2d663cb116eee322ac2f6c2b9e2b2b1ba35eaa13e56115b7",
+      "dimensions": "322x624",
+      "tags": [
+        "spring",
+        "landscape"
+      ],
+      "solar_terms": [
+        "雨水",
+        "驚蟄",
+        "春分",
+        "清明",
+        "穀雨"
+      ],
+      "festivals": [
+        "清明"
+      ]
+    },
+    {
+      "asset_id": "met_ea_968899",
+      "title": "Wall panel with poetic scenery of winter",
+      "creator": "Anonymous",
+      "dynasty": "Qing dynasty (1644–1911), Qianlong period (1736–95)",
+      "collection": "The Metropolitan Museum of Art",
+      "source_id": "968899",
+      "source_url": "https://www.metmuseum.org/art/collection/search/968899",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "The Metropolitan Museum of Art",
+      "sha256": "1b31a7149c3a454b978ddfda5378472998cba017745f6ef2f7cf9de877944923",
+      "dimensions": "384x624",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    }
+  ],
+  "quotes": [
+    {
+      "asset_id": "ea_q_01",
+      "creator": "蘇軾",
+      "work_chapter": "惠崇春江晚景",
+      "locator": "其一",
+      "exact_text": "竹外桃花三兩枝，春江水暖鴨先知。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "立春",
+        "雨水",
+        "驚蟄"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_02",
+      "creator": "杜甫",
+      "work_chapter": "春夜喜雨",
+      "locator": "唐代",
+      "exact_text": "好雨知時節，當春乃發生。隨風潛入夜，潤物細無聲。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "雨水",
+        "驚蟄",
+        "穀雨"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_03",
+      "creator": "孟浩然",
+      "work_chapter": "春曉",
+      "locator": "唐代",
+      "exact_text": "春眠不覺曉，處處聞啼鳥。夜來風雨聲，花落知多少。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "春分",
+        "清明",
+        "穀雨"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_04",
+      "creator": "韓愈",
+      "work_chapter": "早春呈水部張十八員外",
+      "locator": "其一",
+      "exact_text": "天街小雨潤如酥，草色遙看近卻無。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "立春",
+        "雨水"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_05",
+      "creator": "杜甫",
+      "work_chapter": "絕句二首",
+      "locator": "其一",
+      "exact_text": "遲日江山麗，春風花草香。泥融飛燕子，沙暖睡鴛鴦。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "春分",
+        "清明"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_06",
+      "creator": "杜牧",
+      "work_chapter": "清明",
+      "locator": "唐代",
+      "exact_text": "清明時節雨紛紛，路上行人欲斷魂。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "清明"
+      ],
+      "festivals": [
+        "清明"
+      ]
+    },
+    {
+      "asset_id": "ea_q_07",
+      "creator": "朱熹",
+      "work_chapter": "春日",
+      "locator": "南宋",
+      "exact_text": "勝日尋芳泗水濱，無邊光景一時新。等閒識得東風面，萬紫千紅總是春。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "春分",
+        "清明",
+        "穀雨"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_08",
+      "creator": "白居易",
+      "work_chapter": "大林寺桃花",
+      "locator": "唐代",
+      "exact_text": "人間四月芳菲盡，山寺桃花始盛開。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "穀雨"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_09",
+      "creator": "王維",
+      "work_chapter": "鳥鳴澗",
+      "locator": "皇甫岳雲溪雜題五首",
+      "exact_text": "人閑桂花落，夜靜春山空。月出驚山鳥，時鳴春澗中。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "驚蟄",
+        "春分"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_10",
+      "creator": "韋應物",
+      "work_chapter": "滁州西澗",
+      "locator": "唐代",
+      "exact_text": "獨憐幽草澗邊生，上有黃鸝深樹鳴。春潮帶雨晚來急，野渡無人舟自橫。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "穀雨"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_11",
+      "creator": "志南",
+      "work_chapter": "絕句",
+      "locator": "南宋",
+      "exact_text": "沾衣欲濕杏花雨，吹面不寒楊柳風。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "雨水",
+        "春分",
+        "清明"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_12",
+      "creator": "賀知章",
+      "work_chapter": "詠柳",
+      "locator": "唐代",
+      "exact_text": "碧玉妝成一樹高，萬條垂下綠絲縧。不知細葉誰裁出，二月春風似剪刀。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "驚蟄",
+        "春分"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_13",
+      "creator": "高駢",
+      "work_chapter": "山亭夏日",
+      "locator": "唐代",
+      "exact_text": "綠樹陰濃夏日長，樓臺倒影入池塘。水晶簾動微風起，滿架薔薇一院香。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "summer"
+      ],
+      "solar_terms": [
+        "立夏",
+        "小滿",
+        "夏至"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_14",
+      "creator": "楊萬里",
+      "work_chapter": "小池",
+      "locator": "南宋",
+      "exact_text": "泉眼無聲惜細流，樹陰照水愛晴柔。小荷才露尖尖角，早有蜻蜓立上頭。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "summer"
+      ],
+      "solar_terms": [
+        "立夏",
+        "小滿",
+        "芒種"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_15",
+      "creator": "楊萬里",
+      "work_chapter": "曉出淨慈寺送林子方",
+      "locator": "其二",
+      "exact_text": "畢竟西湖六月中，風光不與四時同。接天蓮葉無窮碧，映日荷花別樣紅。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "summer"
+      ],
+      "solar_terms": [
+        "夏至",
+        "小暑",
+        "大暑"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_16",
+      "creator": "辛棄疾",
+      "work_chapter": "西江月·夜行黃沙道中",
+      "locator": "南宋",
+      "exact_text": "稻花香裏說豐年，聽取蛙聲一片。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "summer"
+      ],
+      "solar_terms": [
+        "芒種",
+        "小暑",
+        "大暑"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_17",
+      "creator": "辛棄疾",
+      "work_chapter": "西江月·夜行黃沙道中",
+      "locator": "南宋",
+      "exact_text": "明月別枝驚鵲，清風半夜鳴蟬。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "summer"
+      ],
+      "solar_terms": [
+        "夏至",
+        "小暑"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_18",
+      "creator": "范成大",
+      "work_chapter": "四時田園雜興",
+      "locator": "夏日雜興",
+      "exact_text": "梅子金黃杏子肥，麥花雪白菜花稀。日長籬落無人過，惟有蜻蜓蛺蝶飛。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "summer"
+      ],
+      "solar_terms": [
+        "立夏",
+        "小滿",
+        "芒種"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_19",
+      "creator": "常建",
+      "work_chapter": "題破山寺後禪院",
+      "locator": "唐代",
+      "exact_text": "山光悅鳥性，潭影空人心。萬籟此都寂，但餘鐘磬音。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "summer",
+        "general"
+      ],
+      "solar_terms": [
+        "小暑",
+        "大暑"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_20",
+      "creator": "李白",
+      "work_chapter": "夏日山中",
+      "locator": "唐代",
+      "exact_text": "懶搖白羽扇，裸袒青林中。脫巾掛石壁，露頂灑松風。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "summer"
+      ],
+      "solar_terms": [
+        "夏至",
+        "小暑",
+        "大暑"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_21",
+      "creator": "蘇軾",
+      "work_chapter": "六月二十七日望湖樓醉書",
+      "locator": "其一",
+      "exact_text": "黑雲翻墨未遮山，白雨跳珠亂入船。捲地風來忽吹散，望湖樓下水如天。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "summer"
+      ],
+      "solar_terms": [
+        "小暑",
+        "大暑"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_22",
+      "creator": "李商隱",
+      "work_chapter": "晚晴",
+      "locator": "唐代",
+      "exact_text": "深居俯夾城，春去夏猶清。天意憐幽草，人間重晚晴。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "summer"
+      ],
+      "solar_terms": [
+        "立夏",
+        "小滿"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_23",
+      "creator": "王維",
+      "work_chapter": "山居秋暝",
+      "locator": "唐代",
+      "exact_text": "空山新雨後，天氣晚來秋。明月松間照，清泉石上流。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn"
+      ],
+      "solar_terms": [
+        "立秋",
+        "處暑",
+        "白露"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_24",
+      "creator": "陶淵明",
+      "work_chapter": "飲酒·其五",
+      "locator": "東晉",
+      "exact_text": "採菊東籬下，悠然見南山。山氣日夕佳，飛鳥相與還。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn"
+      ],
+      "solar_terms": [
+        "秋分",
+        "寒露"
+      ],
+      "festivals": [
+        "重陽"
+      ]
+    },
+    {
+      "asset_id": "ea_q_25",
+      "creator": "詩經",
+      "work_chapter": "秦風·蒹葭",
+      "locator": "先秦",
+      "exact_text": "蒹葭蒼蒼，白露為霜。所謂伊人，在水一方。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn"
+      ],
+      "solar_terms": [
+        "白露",
+        "秋分",
+        "霜降"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_26",
+      "creator": "張繼",
+      "work_chapter": "楓橋夜泊",
+      "locator": "唐代",
+      "exact_text": "月落烏啼霜滿天，江楓漁火對愁眠。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn"
+      ],
+      "solar_terms": [
+        "寒露",
+        "霜降"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_27",
+      "creator": "杜牧",
+      "work_chapter": "山行",
+      "locator": "唐代",
+      "exact_text": "停車坐愛楓林晚，霜葉紅於二月花。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn"
+      ],
+      "solar_terms": [
+        "寒露",
+        "霜降"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_28",
+      "creator": "劉禹錫",
+      "work_chapter": "秋詞二首",
+      "locator": "其一",
+      "exact_text": "自古逢秋悲寂寥，我言秋日勝春朝。晴空一鶴排雲上，便引詩情到碧霄。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn"
+      ],
+      "solar_terms": [
+        "立秋",
+        "處暑",
+        "秋分"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_29",
+      "creator": "劉禹錫",
+      "work_chapter": "望洞庭",
+      "locator": "唐代",
+      "exact_text": "湖光秋月兩相和，潭面無風鏡未磨。遙望洞庭山水翠，白銀盤裏一青螺。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn"
+      ],
+      "solar_terms": [
+        "秋分",
+        "寒露"
+      ],
+      "festivals": [
+        "中秋"
+      ]
+    },
+    {
+      "asset_id": "ea_q_30",
+      "creator": "杜甫",
+      "work_chapter": "月夜憶舍弟",
+      "locator": "唐代",
+      "exact_text": "露從今夜白，月是故鄉明。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn"
+      ],
+      "solar_terms": [
+        "白露"
+      ],
+      "festivals": [
+        "中秋"
+      ]
+    },
+    {
+      "asset_id": "ea_q_31",
+      "creator": "蘇軾",
+      "work_chapter": "水調歌頭",
+      "locator": "丙辰中秋",
+      "exact_text": "但願人長久，千里共嬋娟。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn"
+      ],
+      "solar_terms": [
+        "秋分"
+      ],
+      "festivals": [
+        "中秋"
+      ]
+    },
+    {
+      "asset_id": "ea_q_32",
+      "creator": "王維",
+      "work_chapter": "九月九日憶山東兄弟",
+      "locator": "唐代",
+      "exact_text": "獨在異鄉為異客，每逢佳節倍思親。遙知兄弟登高處，遍插茱萸少一人。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn"
+      ],
+      "solar_terms": [
+        "寒露",
+        "霜降"
+      ],
+      "festivals": [
+        "重陽"
+      ]
+    },
+    {
+      "asset_id": "ea_q_33",
+      "creator": "杜牧",
+      "work_chapter": "秋夕",
+      "locator": "唐代",
+      "exact_text": "銀燭秋光冷畫屏，輕羅小扇撲流螢。天階夜色涼如水，臥看牽牛織女星。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn"
+      ],
+      "solar_terms": [
+        "立秋",
+        "處暑"
+      ],
+      "festivals": [
+        "七夕"
+      ]
+    },
+    {
+      "asset_id": "ea_q_34",
+      "creator": "秦觀",
+      "work_chapter": "鵲橋仙",
+      "locator": "北宋",
+      "exact_text": "金風玉露一相逢，便勝卻人間無數。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn"
+      ],
+      "solar_terms": [
+        "立秋"
+      ],
+      "festivals": [
+        "七夕"
+      ]
+    },
+    {
+      "asset_id": "ea_q_35",
+      "creator": "王勃",
+      "work_chapter": "滕王閣序",
+      "locator": "初唐",
+      "exact_text": "落霞與孤鶩齊飛，秋水共長天一色。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn"
+      ],
+      "solar_terms": [
+        "立秋",
+        "秋分"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_36",
+      "creator": "蘇軾",
+      "work_chapter": "前赤壁賦",
+      "locator": "北宋元豐五年",
+      "exact_text": "惟江上之清風，與山間之明月，耳得之而為聲，目遇之而成色。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn",
+        "general"
+      ],
+      "solar_terms": [
+        "處暑",
+        "白露"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_37",
+      "creator": "柳宗元",
+      "work_chapter": "江雪",
+      "locator": "唐代",
+      "exact_text": "千山鳥飛絕，萬徑人蹤滅。孤舟簑笠翁，獨釣寒江雪。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "winter"
+      ],
+      "solar_terms": [
+        "小雪",
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_38",
+      "creator": "白居易",
+      "work_chapter": "問劉十九",
+      "locator": "唐代",
+      "exact_text": "綠蟻新醅酒，紅泥小火爐。晚來天欲雪，能飲一杯無？",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "winter"
+      ],
+      "solar_terms": [
+        "小雪",
+        "大雪",
+        "冬至"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_39",
+      "creator": "王安石",
+      "work_chapter": "梅花",
+      "locator": "北宋",
+      "exact_text": "牆角數枝梅，凌寒獨自開。遙知不是雪，為有暗香來。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "winter"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_40",
+      "creator": "林逋",
+      "work_chapter": "山園小梅",
+      "locator": "其一",
+      "exact_text": "疎影橫斜水清淺，暗香浮動月黃昏。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "winter"
+      ],
+      "solar_terms": [
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_41",
+      "creator": "岑參",
+      "work_chapter": "白雪歌送武判官歸京",
+      "locator": "唐代",
+      "exact_text": "忽如一夜春風來，千樹萬樹梨花開。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "winter"
+      ],
+      "solar_terms": [
+        "大雪",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_42",
+      "creator": "蘇軾",
+      "work_chapter": "贈劉景文",
+      "locator": "北宋",
+      "exact_text": "荷盡已無擎雨蓋，菊殘猶有傲霜枝。一年好景君須記，最是橙黃橘綠時。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "winter",
+        "autumn"
+      ],
+      "solar_terms": [
+        "立冬",
+        "小雪"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_43",
+      "creator": "張岱",
+      "work_chapter": "湖心亭看雪",
+      "locator": "陶庵夢憶",
+      "exact_text": "霧凇沆碭，天與雲與山與水，上下一白。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "winter"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_44",
+      "creator": "王維",
+      "work_chapter": "竹里館",
+      "locator": "唐代",
+      "exact_text": "獨坐幽篁裏，彈琴復長嘯。深林人不知，明月來相照。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "winter",
+        "general"
+      ],
+      "solar_terms": [
+        "立冬",
+        "小雪",
+        "大雪"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_45",
+      "creator": "孔子",
+      "work_chapter": "論語·子罕",
+      "locator": "先秦",
+      "exact_text": "歲寒，然後知松柏之後彫也。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "winter",
+        "general"
+      ],
+      "solar_terms": [
+        "立冬",
+        "小雪",
+        "大雪",
+        "冬至"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_46",
+      "creator": "劉長卿",
+      "work_chapter": "逢雪宿芙蓉山主人",
+      "locator": "唐代",
+      "exact_text": "柴門聞犬吠，風雪夜歸人。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "winter"
+      ],
+      "solar_terms": [
+        "小雪",
+        "大雪",
+        "小寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_47",
+      "creator": "陸游",
+      "work_chapter": "遊山西村",
+      "locator": "南宋",
+      "exact_text": "莫笑農家臘酒渾，豐年留客足雞豚。山重水複疑無路，柳暗花明又一村。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "winter",
+        "general"
+      ],
+      "solar_terms": [
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_48",
+      "creator": "杜甫",
+      "work_chapter": "小至",
+      "locator": "唐代",
+      "exact_text": "天時人事日相催，冬至陽生春又來。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "winter"
+      ],
+      "solar_terms": [
+        "冬至"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_49",
+      "creator": "王安石",
+      "work_chapter": "元日",
+      "locator": "北宋",
+      "exact_text": "爆竹聲中一歲除，春風送暖入屠蘇。千門萬戶曈曈日，總把新桃換舊符。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring",
+        "winter"
+      ],
+      "solar_terms": [],
+      "festivals": [
+        "春節",
+        "除夕"
+      ]
+    },
+    {
+      "asset_id": "ea_q_50",
+      "creator": "歐陽脩",
+      "work_chapter": "生查子·元夕",
+      "locator": "北宋",
+      "exact_text": "去年元夜時，花市燈如晝。月上柳梢頭，人約黃昏後。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [],
+      "festivals": [
+        "元宵"
+      ]
+    },
+    {
+      "asset_id": "ea_q_51",
+      "creator": "辛棄疾",
+      "work_chapter": "青玉案·元夕",
+      "locator": "南宋",
+      "exact_text": "東風夜放花千樹，更吹落、星如雨。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [],
+      "festivals": [
+        "元宵"
+      ]
+    },
+    {
+      "asset_id": "ea_q_52",
+      "creator": "文秀",
+      "work_chapter": "端午",
+      "locator": "唐代",
+      "exact_text": "節分端午自誰言，萬古傳聞為屈原。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "summer"
+      ],
+      "solar_terms": [],
+      "festivals": [
+        "端午"
+      ]
+    },
+    {
+      "asset_id": "ea_q_53",
+      "creator": "高適",
+      "work_chapter": "除夜作",
+      "locator": "唐代",
+      "exact_text": "旅舘寒食獨不眠，客心何事轉淒然。故鄉今夜思千里，霜鬢明朝又一年。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "winter"
+      ],
+      "solar_terms": [],
+      "festivals": [
+        "除夕"
+      ]
+    },
+    {
+      "asset_id": "ea_q_54",
+      "creator": "陶弘景",
+      "work_chapter": "答謝中書書",
+      "locator": "南朝梁",
+      "exact_text": "山川之美，古來共談。高峰入雲，清流見底。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "general",
+        "winter",
+        "spring",
+        "autumn"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_55",
+      "creator": "莊子",
+      "work_chapter": "莊子·知北遊",
+      "locator": "先秦",
+      "exact_text": "天地有大美而不言，四時有明法而不議，萬物有成理而不說。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "general"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_56",
+      "creator": "王維",
+      "work_chapter": "終南別業",
+      "locator": "唐代",
+      "exact_text": "行到水窮處，坐看雲起時。偶然值林叟，談笑無還期。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "general",
+        "spring",
+        "autumn"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_57",
+      "creator": "蘇軾",
+      "work_chapter": "浣溪沙·細雨斜風作曉寒",
+      "locator": "北宋",
+      "exact_text": "人間有味是清歡。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "general",
+        "winter"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_58",
+      "creator": "蘇軾",
+      "work_chapter": "定風波",
+      "locator": "北宋元豐五年",
+      "exact_text": "莫聽穿林打葉聲，何妨吟嘯且徐行。竹杖芒鞋輕勝馬，誰怕？一簑煙雨任平生。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "general",
+        "spring"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_59",
+      "creator": "李白",
+      "work_chapter": "獨坐敬亭山",
+      "locator": "唐代",
+      "exact_text": "相看兩不厭，只有敬亭山。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "general",
+        "summer"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_60",
+      "creator": "孔子",
+      "work_chapter": "論語·雍也",
+      "locator": "先秦",
+      "exact_text": "知者樂水，仁者樂山。知者動，仁者靜。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "general"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_61",
+      "creator": "賈島",
+      "work_chapter": "尋隱者不遇",
+      "locator": "唐代",
+      "exact_text": "松下問童子，言師採藥去。只在此山中，雲深不知處。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "general",
+        "autumn",
+        "winter"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_62",
+      "creator": "王之渙",
+      "work_chapter": "登鸛雀樓",
+      "locator": "唐代",
+      "exact_text": "白日依山盡，黃河入海流。欲窮千里目，更上一層樓。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "general"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    }
+  ]
+}

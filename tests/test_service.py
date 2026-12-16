@@ -83,8 +83,8 @@ def test_previous_skips_deleted_history_frame(tmp_path: Path) -> None:
 
     f1 = svc.control("select_theme", theme_id="observatory", allow_network=False)
     f2 = svc.control("select_theme", theme_id="tempus", allow_network=False)
-    f3 = svc.control("select_theme", theme_id="almanac", allow_network=False)
-    assert f3["theme_id"] == "almanac"
+    f3 = svc.control("select_theme", theme_id="eastern_almanac", allow_network=False)
+    assert f3["theme_id"] == "eastern_almanac"
 
     # Delete middle frame f2
     (paths.frames_dir / f"{f2['frame_id']}.png").unlink()
@@ -138,7 +138,7 @@ def test_night_pause_next_poll_tracks_remaining_time(tmp_path: Path) -> None:
     t_morning = datetime(2026, 12, 13, 6, 0, tzinfo=tz)
 
     m_day = svc.get_current_manifest(allow_network=False, now=t_day)
-    expected_day_poll = 60 if m_day["theme_id"] == "almanac" else 300
+    expected_day_poll = 300
     assert m_day["night_paused"] is False
     assert m_day["next_poll_seconds"] == expected_day_poll
 

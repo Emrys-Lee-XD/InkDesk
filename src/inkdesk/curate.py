@@ -83,7 +83,7 @@ def get_eligible_themes(
             if briefing and briefing.get("items"):
                 eligible.append(tid)
         else:
-            # observatory (O2 moon phase), tempus, and almanac are always renderable
+            # observatory (O2 moon phase), tempus, and eastern_almanac are always renderable
             eligible.append(tid)
     return eligible
 
@@ -93,8 +93,8 @@ def _scheduled_theme_for_hour(now: datetime, eligible: list[str]) -> str | None:
     h = now.hour
     if h == 6 and "briefing" in eligible:
         return "briefing"
-    if h == 7 and "almanac" in eligible:
-        return "almanac"
+    if h == 7 and "eastern_almanac" in eligible:
+        return "eastern_almanac"
     if h == 21 and "briefing" in eligible:
         return "briefing"
     if h == 22 and "quotes" in eligible:
@@ -112,7 +112,7 @@ def choose_next_theme(
     """Select the next eligible theme using random weighted shuffle bag, sequential, or scheduled mode."""
     eligible = get_eligible_themes(catalog, cfg, snapshot)
     if not eligible:
-        return "almanac"
+        return "eastern_almanac"
 
     sched = cfg.get("schedule", {})
     mode = str(sched.get("mode", "random")).lower()
