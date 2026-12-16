@@ -1,13 +1,953 @@
 {
-  "approved_artworks_count": 48,
-  "approved_quotes_count": 62,
+  "approved_artworks_count": 110,
+  "approved_quotes_count": 100,
   "artworks": [
+    {
+      "asset_id": "commons_eastern_almanac_10272178",
+      "title": "'The Lone Pine', painting by Chu Ta",
+      "creator": "Public Domain",
+      "dynasty": "Qing dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "10272178",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%27The_Lone_Pine%27,_painting_by_Chu_Ta.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "3c6dba253410957c97dbeb3a943c422cc577cf9e14be95fc262a092cffe2cd0b",
+      "dimensions": "960x460",
+      "tags": [
+        "autumn",
+        "winter",
+        "flower_bird"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_10272453",
+      "title": "'An Autumn Landscape', painting by Shen Chou",
+      "creator": "Shen Zhou (Shen Chou)",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "10272453",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%27An_Autumn_Landscape%27,_painting_by_Shen_Chou.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "9b84293e73d59a27574f1a3c938ffb2c3bdd0bcb0d44c0a1a8aae5bb87c1375e",
+      "dimensions": "960x457",
+      "tags": [
+        "spring",
+        "autumn",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_10794096",
+      "title": "'Peach Blossom Spring', Qing Dinasty fan painting by Shen Zhuo, 1834, Honolulu Academy of Arts",
+      "creator": "Shen Zhuo",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "10794096",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%27Peach_Blossom_Spring%27,_Qing_Dinasty_fan_painting_by_Shen_Zhuo,_1834,_Honolulu_Academy_of_Arts.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "e8e2fcb92865f6dc34be5a1c83260f7cbdbef28638a99e680b0b447e726743b2",
+      "dimensions": "960x479",
+      "tags": [
+        "spring",
+        "autumn",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_108694936",
+      "title": "Landscape with Pavilion and Willows, attributed to Shen Zhou",
+      "creator": "Shen Zhou (attributed)",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "108694936",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Landscape_with_Pavilion_and_Willows,_attributed_to_Shen_Zhou.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "572a9fdd8b464e51c6e7437d90826c41be22697f60e95dda23491d37677d0556",
+      "dimensions": "960x535",
+      "tags": [
+        "spring",
+        "autumn",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_112146259",
+      "title": "'Solitary walker in autumn' by Wen Zhengming (OM-1989-0069)",
+      "creator": "Public Domain",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "112146259",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%27Solitary_walker_in_autumn%27_by_Wen_Zhengming_(OM-1989-0069).jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "85e9ae39559beaae3ffc892f8e0abd44db3b716fb393cc586af1ecdef3a09029",
+      "dimensions": "960x3404",
+      "tags": [
+        "spring",
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_112218897",
+      "title": "'A Thousand Cliffs Contend in Splendor' by Wen Zhengming",
+      "creator": "Public Domain",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "112218897",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%27A_Thousand_Cliffs_Contend_in_Splendor%27_by_Wen_Zhengming.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "137941e51e6800bdb98bc60dc5ba930dee7c5ebdc07baa6912b4277612ad0aef",
+      "dimensions": "780x2984",
+      "tags": [
+        "spring",
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_13318800",
+      "title": "Bada Shanren - Lotus and Ducks - Google Art Project",
+      "creator": "Public Domain",
+      "dynasty": "Qing dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "13318800",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bada_Shanren_-_Lotus_and_Ducks_-_Google_Art_Project.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "63d856d6c53fb7b9b5098448f5b877e8770259090677d8d35ddbeb69a1f852c8",
+      "dimensions": "960x1760",
+      "tags": [
+        "autumn",
+        "winter",
+        "flower_bird"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_156761676",
+      "title": "Daoji (also known as Shitao) - Landscape - 1968.27 - Arthur M. Sackler Museum",
+      "creator": "Public Domain",
+      "dynasty": "Qing dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "156761676",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Daoji_(also_known_as_Shitao)_-_Landscape_-_1968.27_-_Arthur_M._Sackler_Museum.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "73787a64f7060cc50c311a755cdace1a17f6a00e26fab947d330bf10ca69e4c8",
+      "dimensions": "960x1496",
+      "tags": [
+        "spring",
+        "autumn",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_15709327",
+      "title": "21 11 3",
+      "creator": "Public Domain",
+      "dynasty": "Qing dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "15709327",
+      "source_url": "https://commons.wikimedia.org/wiki/File:21_11_3.JPG",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "d7cc0e327fc08be5ddc3d2962d9e51af873226a21e7717c01526ed085f126947",
+      "dimensions": "650x793",
+      "tags": [
+        "autumn",
+        "winter",
+        "flower_bird"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_174422599",
+      "title": "HK TST Tsim Sha Tsui 香港藝術館 Hong Kong Museum of Art 靜觀樓藏品館 JingGuanLou Gallery 香港收藏家 HK Pride September 2025 R1",
+      "creator": "Public Domain",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "174422599",
+      "source_url": "https://commons.wikimedia.org/wiki/File:HK_TST_Tsim_Sha_Tsui_%E9%A6%99%E6%B8%AF%E8%97%9D%E8%A1%93%E9%A4%A8_Hong_Kong_Museum_of_Art_%E9%9D%9C%E8%A7%80%E6%A8%93%E8%97%8F%E5%93%81%E9%A4%A8_JingGuanLou_Gallery_%E9%A6%99%E6%B8%AF%E6%94%B6%E8%97%8F%E5%AE%B6_HK_Pride_September_2025_R12S_110.jpg",
+      "rights_status": "public_domain",
+      "license": "CC0",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "a69bd8ecb7da855f3b105e284ef86cd5bc3f65c744fd62b0cf964cc89de9b5ce",
+      "dimensions": "960x1280",
+      "tags": [
+        "spring",
+        "autumn",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_22490492",
+      "title": "Daoji - Landscape - Google Art Project",
+      "creator": "Public Domain",
+      "dynasty": "Qing dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "22490492",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Daoji_-_Landscape_-_Google_Art_Project.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "04f41717bca3ee31ffaecb4218be911fd6659fdad2edad37707f3d23fa2297a0",
+      "dimensions": "960x2252",
+      "tags": [
+        "spring",
+        "autumn",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_2254030",
+      "title": "Lofty Mt.Lu by Shen Zhou",
+      "creator": "Public Domain",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "2254030",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lofty_Mt.Lu_by_Shen_Zhou.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "8bd68dcf6abf683f8e53b0af386cabb6c6ba8cf0d52666a0e134293b757d49d1",
+      "dimensions": "960x1894",
+      "tags": [
+        "spring",
+        "autumn",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_23281326",
+      "title": "Bada Shanren - Landscape in the style of Huang Gongwang, (1269-1354) - Google Art Project",
+      "creator": "Public Domain",
+      "dynasty": "Qing dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "23281326",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bada_Shanren_-_Landscape_in_the_style_of_Huang_Gongwang,_(1269-1354)_-_Google_Art_Project.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "3e8cbc7ffc96a19eb723735cd0dae293904d7d5bfe4ac1027a0401351996c369",
+      "dimensions": "960x3808",
+      "tags": [
+        "autumn",
+        "winter",
+        "flower_bird"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_23281719",
+      "title": "Bada Shanren - Landscape in the style of Ni Zan, (1301-1374) - Google Art Project",
+      "creator": "Public Domain",
+      "dynasty": "Qing dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "23281719",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bada_Shanren_-_Landscape_in_the_style_of_Ni_Zan,_(1301-1374)_-_Google_Art_Project.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "e8e3cc28e4fcb3492da1250363a2c21dd0080c6d0373f4310f4f994fa2999b05",
+      "dimensions": "960x3806",
+      "tags": [
+        "autumn",
+        "winter",
+        "flower_bird"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_23281727",
+      "title": "Bada Shanren - Landscape in the style of Wu Zhen, (1280-1354) - Google Art Project",
+      "creator": "Public Domain",
+      "dynasty": "Qing dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "23281727",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bada_Shanren_-_Landscape_in_the_style_of_Wu_Zhen,_(1280-1354)_-_Google_Art_Project.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "7d0fad883da5a874386fcc19a2cd64bef301ab425328f39388c7529de2d752c1",
+      "dimensions": "960x3619",
+      "tags": [
+        "autumn",
+        "winter",
+        "flower_bird"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_23281809",
+      "title": "Bada Shanren - Landscape in the style of Wang Meng, (c. 1309-1385) - Google Art Project",
+      "creator": "Public Domain",
+      "dynasty": "Qing dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "23281809",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bada_Shanren_-_Landscape_in_the_style_of_Wang_Meng,_(c._1309-1385)_-_Google_Art_Project.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "ba3ef2b82c9a9a8a53a606083e32cdd8dde2defd0b9a7c0dfc3467fb90696f30",
+      "dimensions": "960x3791",
+      "tags": [
+        "autumn",
+        "winter",
+        "flower_bird"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_24565829",
+      "title": "'Reading on a Boat' by Wen Zhengming, Ming dynasty, c. 1525, HMA",
+      "creator": "Public Domain",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "24565829",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%27Reading_on_a_Boat%27_by_Wen_Zhengming,_Ming_dynasty,_c._1525,_HMA.JPG",
+      "rights_status": "public_domain",
+      "license": "CC0",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "a6e7828427bd6e01af8f27752d62af785bea1a68ae3ad7e578b80ac7201c171b",
+      "dimensions": "960x448",
+      "tags": [
+        "spring",
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_26449987",
+      "title": "Bada Shanren Travellers on donkeys",
+      "creator": "Public Domain",
+      "dynasty": "Qing dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "26449987",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bada_Shanren_Travellers_on_donkeys.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "803460e73d7b7e047365551e11b2ab2e6817d271a43247041ec013636b8ea87c",
+      "dimensions": "960x1074",
+      "tags": [
+        "autumn",
+        "winter",
+        "flower_bird"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_27336417",
+      "title": "Landscapes LACMA 60.29.1a-h (1 of 2)",
+      "creator": "Public Domain",
+      "dynasty": "Qing dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "27336417",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Landscapes_LACMA_60.29.1a-h_(1_of_2).jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "d14d371abca7239d7550bb0df7b923fc8a6963c04c36de3e64b772c11f5d70c9",
+      "dimensions": "505x640",
+      "tags": [
+        "spring",
+        "autumn",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_28563297",
+      "title": "'Moonlit Landscape' by Wen Zhengming, Honolulu Museum of Art, 2304.1",
+      "creator": "Wen Zhengming (Wen Cheng-Ming)",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "28563297",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%27Moonlit_Landscape%27_by_Wen_Zhengming,_Honolulu_Museum_of_Art,_2304.1.JPG",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "698056347c4a0294411e26b243e930887ec596e588b7159fb1130550bacc9523",
+      "dimensions": "960x455",
+      "tags": [
+        "spring",
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_29343537",
+      "title": "21 11-Bada Shanren",
+      "creator": "Public Domain",
+      "dynasty": "Qing dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "29343537",
+      "source_url": "https://commons.wikimedia.org/wiki/File:21_11-Bada_Shanren.JPG",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "09c51bf3953834acef53e6a5d1dfbca24f7daf503e3f30d420780d4d319b1d8c",
+      "dimensions": "650x441",
+      "tags": [
+        "autumn",
+        "winter",
+        "flower_bird"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_29343769",
+      "title": "21 11 1-Bada Shanren",
+      "creator": "Public Domain",
+      "dynasty": "Qing dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "29343769",
+      "source_url": "https://commons.wikimedia.org/wiki/File:21_11_1-Bada_Shanren.JPG",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "21195a0ecc0645beb26808b48648278fb35a5a8a1ee4fc68579a6cddfa0e5cbd",
+      "dimensions": "650x438",
+      "tags": [
+        "autumn",
+        "winter",
+        "flower_bird"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_32599538",
+      "title": "Poet on a Mountaintop",
+      "creator": "Shen Zhou (沈周, 1427-1509), Ming Dynasty (1368-1644)",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "32599538",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Poet_on_a_Mountaintop.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "2401d9d7efc4c4fdaf8b0671321302cf9990298006bef3a165a61ec5818b1b6b",
+      "dimensions": "900x583",
+      "tags": [
+        "spring",
+        "autumn",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_42096273",
+      "title": "Landscape painting",
+      "creator": "Shen Zhou",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "42096273",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Landscape_painting.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "409412c4948c99386a560ee4ffd3709a7f77c184602ff5a97a15f13c67cb32d3",
+      "dimensions": "508x300",
+      "tags": [
+        "spring",
+        "autumn",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_47631446",
+      "title": "Garden of the Inept Administrator - leaf aa",
+      "creator": "Public Domain",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "47631446",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Garden_of_the_Inept_Administrator_-_leaf_aa.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "10ef84a75c70c9a8c5ed09d032f55065999217fd8d650044934814305cf5e6a7",
+      "dimensions": "960x842",
+      "tags": [
+        "spring",
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_47631448",
+      "title": "Garden of the Inept Administrator - leaf bb",
+      "creator": "Public Domain",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "47631448",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Garden_of_the_Inept_Administrator_-_leaf_bb.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "8ff41a8c365f33b335d8df620fb8c4270ce63db45bfe55231d6540e55dbef586",
+      "dimensions": "960x844",
+      "tags": [
+        "spring",
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_47632350",
+      "title": "Garden of the Inept Administrator - leaf cc",
+      "creator": "Public Domain",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "47632350",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Garden_of_the_Inept_Administrator_-_leaf_cc.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "d335b71586d6efd92fb3d54ab23ba2742ab0f7c20486dd1373f6d6173e3dcbf4",
+      "dimensions": "960x851",
+      "tags": [
+        "spring",
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_47632352",
+      "title": "Garden of the Inept Administrator - leaf dd",
+      "creator": "Public Domain",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "47632352",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Garden_of_the_Inept_Administrator_-_leaf_dd.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "dc16e3d90a466940427bd9b699a5950cf74f5ac9b0bcf17093337b35c9e8d902",
+      "dimensions": "960x843",
+      "tags": [
+        "spring",
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_47632354",
+      "title": "Garden of the Inept Administrator - leaf ee",
+      "creator": "Public Domain",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "47632354",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Garden_of_the_Inept_Administrator_-_leaf_ee.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "92fc70bf621aafc3469a81055eed49d1868ac215da740aa0644dccba382ac129",
+      "dimensions": "960x844",
+      "tags": [
+        "spring",
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_47632355",
+      "title": "Garden of the Inept Administrator - leaf ff",
+      "creator": "Public Domain",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "47632355",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Garden_of_the_Inept_Administrator_-_leaf_ff.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "fc5106627b69d934b2bdd04156607233ba5925c5722efc5dcd0160fc478216da",
+      "dimensions": "960x850",
+      "tags": [
+        "spring",
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_47632358",
+      "title": "Garden of the Inept Administrator - leaf gg",
+      "creator": "Public Domain",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "47632358",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Garden_of_the_Inept_Administrator_-_leaf_gg.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "7b050008c4d93b2591f54777a6c968f7d0e498812bd917bdd48a479b0a1f44c4",
+      "dimensions": "960x841",
+      "tags": [
+        "spring",
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_47632360",
+      "title": "Garden of the Inept Administrator - leaf hh",
+      "creator": "Public Domain",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "47632360",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Garden_of_the_Inept_Administrator_-_leaf_hh.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "b20bfbc6c9d7cfc2b2b7db826de3c015d12813dd8c1b0fb07edb63174f0689b4",
+      "dimensions": "960x844",
+      "tags": [
+        "spring",
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_51833445",
+      "title": "Magnolia, Shen Zhou",
+      "creator": "Public Domain",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "51833445",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Magnolia,_Shen_Zhou.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "98ecc1ee6f7276cd3d1e8185797b0b75d2c9d07c73703fae3511907108d816f3",
+      "dimensions": "960x602",
+      "tags": [
+        "spring",
+        "autumn",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_51869939",
+      "title": "Cockscom, Shen Zhou",
+      "creator": "Public Domain",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "51869939",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cockscom,_Shen_Zhou.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "2377b060371fa524e3603872fa3a8fbcf0906600e3b343ae655dfa0d57f43bea",
+      "dimensions": "960x595",
+      "tags": [
+        "spring",
+        "autumn",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_52480077",
+      "title": "Landscape painting 2, Shen Zhou",
+      "creator": "Public Domain",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "52480077",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Landscape_painting_2,_Shen_Zhou.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "c2afc742b13acc8c768a7a1572707c7fa71d27f4b63fee49281209f24b2df1dd",
+      "dimensions": "960x571",
+      "tags": [
+        "spring",
+        "autumn",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_68851092",
+      "title": "Bada Shanren NelsonAtkins",
+      "creator": "Public Domain",
+      "dynasty": "Qing dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "68851092",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bada_Shanren_NelsonAtkins.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "a050f4c3e2e4c906946583709436b1dcf0c4a33321a71bd8c869ebbd4a7f09ac",
+      "dimensions": "480x745",
+      "tags": [
+        "autumn",
+        "winter",
+        "flower_bird"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_68884036",
+      "title": "Anban Album Bird Bada shanren",
+      "creator": "Public Domain",
+      "dynasty": "Qing dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "68884036",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Anban_Album_Bird_Bada_shanren.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "f540b2f08612200f128fef2dd34d3074783cfcc94c613424ab5a628735af890c",
+      "dimensions": "844x978",
+      "tags": [
+        "autumn",
+        "winter",
+        "flower_bird"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_75092701",
+      "title": "Landscape of Suzhou Sceneries by Shen Zhou, 1484-1504",
+      "creator": "Shen Zhou",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "75092701",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Landscape_of_Suzhou_Sceneries_by_Shen_Zhou,_1484-1504.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "b514cbc7aaa0daed77a7bf81e12ac4af6d188bfde93d89b55009d0496052c44f",
+      "dimensions": "960x545",
+      "tags": [
+        "spring",
+        "autumn",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "commons_eastern_almanac_81043145",
+      "title": "Boating on an Autumn River by Shen Zhou, 1471, Honolulu Museum of Art",
+      "creator": "Shen Zhou",
+      "dynasty": "Ming dynasty",
+      "collection": "Wikimedia Commons",
+      "medium": "",
+      "source_id": "81043145",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Boating_on_an_Autumn_River_by_Shen_Zhou,_1471,_Honolulu_Museum_of_Art.jpg",
+      "rights_status": "public_domain",
+      "license": "Public domain",
+      "credit_line": "Wikimedia Commons (Verified PD/CC0)",
+      "sha256": "57a79799f28c0506742c36767b39614149eb44759a6acf9032ac51197d820ba3",
+      "dimensions": "960x3445",
+      "tags": [
+        "spring",
+        "autumn",
+        "landscape"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_36432",
+      "title": "Plum blossoms",
+      "creator": "Jin Nong",
+      "dynasty": "Qing dynasty (1644–1911)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Album of twelve leaves; ink on paper",
+      "source_id": "36432",
+      "source_url": "https://www.metmuseum.org/art/collection/search/36432",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Edward Elliott Family Collection, Gift of Douglas Dillon, 1986",
+      "sha256": "125d657cfb21b561ed20e3b2e43b60133a0fd6f638dd38ae4022a182157143e3",
+      "dimensions": "600x505",
+      "tags": [
+        "winter",
+        "spring",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "小寒",
+        "大寒",
+        "立春"
+      ],
+      "festivals": [
+        "春節",
+        "除夕"
+      ]
+    },
+    {
+      "asset_id": "met_ea_39549",
+      "title": "Traveling through Snow-Covered Mountains",
+      "creator": "Yao Yanqing (Tingmei)",
+      "dynasty": "Yuan dynasty (1271–1368)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink on silk",
+      "source_id": "39549",
+      "source_url": "https://www.metmuseum.org/art/collection/search/39549",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Ex coll.: C. C. Wang Family, Gift of Oscar L. Tang Family, 2011",
+      "sha256": "74cc41184cfbe3d59a025be2500dbbfc96926436b64f85966e15543f86b3d29b",
+      "dimensions": "424x624",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_39556",
+      "title": "Joint Landscape",
+      "creator": "Shen Zhou",
+      "dynasty": "Ming dynasty (1368–1644)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Handscroll; ink on paper",
+      "source_id": "39556",
+      "source_url": "https://www.metmuseum.org/art/collection/search/39556",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Purchase, The Dillon Fund Gift, 1990",
+      "sha256": "127aee1dd42b8c6106b94a1b1f6f8b50c1fca796ad8666c65a0ad808b446f8b5",
+      "dimensions": "600x334",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "立冬",
+        "小雪",
+        "大雪",
+        "冬至"
+      ],
+      "festivals": []
+    },
     {
       "asset_id": "met_ea_40021",
       "title": "Snow Clearing: Landscape after Li Cheng",
       "creator": "Wang Hui",
       "dynasty": "Qing dynasty (1644–1911)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on paper",
       "source_id": "40021",
       "source_url": "https://www.metmuseum.org/art/collection/search/40021",
       "rights_status": "cc0",
@@ -33,6 +973,7 @@
       "creator": "Wang Mian",
       "dynasty": "Yuan dynasty (1271–1368)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink on silk",
       "source_id": "40080",
       "source_url": "https://www.metmuseum.org/art/collection/search/40080",
       "rights_status": "cc0",
@@ -58,6 +999,7 @@
       "creator": "Empress Yang Meizi",
       "dynasty": "Southern Song dynasty (1127–1279)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Round fan mounted as an album leaf; ink on silk",
       "source_id": "40104",
       "source_url": "https://www.metmuseum.org/art/collection/search/40104",
       "rights_status": "cc0",
@@ -78,6 +1020,7 @@
       "creator": "Emperor Lizong",
       "dynasty": "Song dynasty (960–1279)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Round fan mounted as an album leaf; ink on silk",
       "source_id": "40107",
       "source_url": "https://www.metmuseum.org/art/collection/search/40107",
       "rights_status": "cc0",
@@ -103,6 +1046,7 @@
       "creator": "Emperor Lizong",
       "dynasty": "Song dynasty (960–1279)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Fan mounted as an album leaf; ink on silk",
       "source_id": "40180",
       "source_url": "https://www.metmuseum.org/art/collection/search/40180",
       "rights_status": "cc0",
@@ -123,6 +1067,7 @@
       "creator": "Emperor Lizong",
       "dynasty": "Song dynasty (960–1279)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Fan mounted as an album leaf; ink on silk",
       "source_id": "40188",
       "source_url": "https://www.metmuseum.org/art/collection/search/40188",
       "rights_status": "cc0",
@@ -139,39 +1084,12 @@
       "festivals": []
     },
     {
-      "asset_id": "met_ea_40223",
-      "title": "Dish with the Three Friends of Winter",
-      "creator": "Anonymous",
-      "dynasty": "Ming dynasty (1368–1644)",
-      "collection": "The Metropolitan Museum of Art",
-      "source_id": "40223",
-      "source_url": "https://www.metmuseum.org/art/collection/search/40223",
-      "rights_status": "cc0",
-      "license": "CC0 1.0 Public Domain",
-      "credit_line": "Gift of Florence and Herbert Irving, 2015",
-      "sha256": "b78330e45a81b9a7aae5cf4a1985b1b92bd960b3920e051f5a6b6186ec76e351",
-      "dimensions": "600x450",
-      "tags": [
-        "winter",
-        "spring",
-        "flower_bird"
-      ],
-      "solar_terms": [
-        "立春",
-        "小寒",
-        "大寒"
-      ],
-      "festivals": [
-        "春節",
-        "除夕"
-      ]
-    },
-    {
       "asset_id": "met_ea_40451",
       "title": "Rainy Landscape with Travelers",
       "creator": "Unidentified artist",
       "dynasty": "Joseon dynasty (1392–1910)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on silk",
       "source_id": "40451",
       "source_url": "https://www.metmuseum.org/art/collection/search/40451",
       "rights_status": "cc0",
@@ -200,6 +1118,7 @@
       "creator": "Unidentified artist",
       "dynasty": "Yuan dynasty (1271–1368)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Fan mounted as an album leaf; ink and color on silk",
       "source_id": "41192",
       "source_url": "https://www.metmuseum.org/art/collection/search/41192",
       "rights_status": "cc0",
@@ -220,57 +1139,28 @@
       "festivals": []
     },
     {
-      "asset_id": "met_ea_42221",
-      "title": "Vase with flowers and birds of the four seasons",
-      "creator": "Anonymous",
-      "dynasty": "Qing dynasty (1644–1911), Kangxi period (1662–1722)",
+      "asset_id": "met_ea_41462",
+      "title": "Crooked Pine",
+      "creator": "Wu Zhen",
+      "dynasty": "Yuan dynasty (1271–1368)",
       "collection": "The Metropolitan Museum of Art",
-      "source_id": "42221",
-      "source_url": "https://www.metmuseum.org/art/collection/search/42221",
+      "medium": "Hanging scroll; ink on silk",
+      "source_id": "41462",
+      "source_url": "https://www.metmuseum.org/art/collection/search/41462",
       "rights_status": "cc0",
       "license": "CC0 1.0 Public Domain",
-      "credit_line": "Bequest of Benjamin Altman, 1913",
-      "sha256": "d1843cd4ec70422654f91b8390948c74ed7041eca0b5378412fc8336715f6d5a",
-      "dimensions": "468x624",
+      "credit_line": "Purchase, The Dillon Fund Gift, 1985",
+      "sha256": "ac0dbc6c2dc7fc52c79bfa8a21a07bf186738a80e3c583e2f15eaef6a3f6aab2",
+      "dimensions": "301x624",
       "tags": [
-        "summer",
+        "winter",
+        "spring",
         "flower_bird"
       ],
       "solar_terms": [
-        "立夏",
-        "小滿",
-        "芒種",
-        "夏至",
-        "小暑",
-        "大暑"
-      ],
-      "festivals": [
-        "端午"
-      ]
-    },
-    {
-      "asset_id": "met_ea_42291",
-      "title": "Covered ewer with pine, bamboo, and plum blossom",
-      "creator": "Anonymous",
-      "dynasty": "Qing dynasty (1644–1911), Kangxi period (1662–1722)",
-      "collection": "The Metropolitan Museum of Art",
-      "source_id": "42291",
-      "source_url": "https://www.metmuseum.org/art/collection/search/42291",
-      "rights_status": "cc0",
-      "license": "CC0 1.0 Public Domain",
-      "credit_line": "Gift of Edwin C. Vogel, 1964",
-      "sha256": "f049ff0a21d54546fc959f429bcf515c972ad96c97a921702a4cc9af9c8baa60",
-      "dimensions": "600x468",
-      "tags": [
-        "winter",
-        "spring",
-        "flower_bird",
-        "summer"
-      ],
-      "solar_terms": [
-        "立春",
         "小寒",
-        "大寒"
+        "大寒",
+        "立春"
       ],
       "festivals": [
         "春節",
@@ -278,33 +1168,30 @@
       ]
     },
     {
-      "asset_id": "met_ea_42512",
-      "title": "Stem cup with pine tree, bamboo, and plum blossom",
-      "creator": "Anonymous",
-      "dynasty": "Ming dynasty (1368–1644), Chenghua period (1465–87)",
+      "asset_id": "met_ea_42346",
+      "title": "Landscape with Pavilion",
+      "creator": "Kenkō Shōkei 賢江祥啓",
+      "dynasty": "Muromachi period (1392–1573)",
       "collection": "The Metropolitan Museum of Art",
-      "source_id": "42512",
-      "source_url": "https://www.metmuseum.org/art/collection/search/42512",
+      "medium": "Hanging scroll; ink and color on paper",
+      "source_id": "42346",
+      "source_url": "https://www.metmuseum.org/art/collection/search/42346",
       "rights_status": "cc0",
       "license": "CC0 1.0 Public Domain",
-      "credit_line": "Gift of Mr. and Mrs. Stanley Herzman, 1990",
-      "sha256": "f36084c981767bd75941f395533e2cfdf2eae54a78865ce86ac3bdbae1cb3c0b",
-      "dimensions": "499x625",
+      "credit_line": "Purchase, Bequest of Stephen Whitney Phoenix, by exchange, 1985",
+      "sha256": "2dcae14b98de6a41ea10e1d14e884d73da99c1ab389ce6d5da2d91e766e8901b",
+      "dimensions": "468x624",
       "tags": [
         "winter",
-        "spring",
-        "flower_bird",
-        "summer"
+        "landscape"
       ],
       "solar_terms": [
-        "立春",
+        "大雪",
+        "冬至",
         "小寒",
         "大寒"
       ],
-      "festivals": [
-        "春節",
-        "除夕"
-      ]
+      "festivals": []
     },
     {
       "asset_id": "met_ea_45042",
@@ -312,6 +1199,7 @@
       "creator": "Kano Tsunenobu",
       "dynasty": "Edo period (1615–1868)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on silk",
       "source_id": "45042",
       "source_url": "https://www.metmuseum.org/art/collection/search/45042",
       "rights_status": "cc0",
@@ -338,11 +1226,38 @@
       ]
     },
     {
+      "asset_id": "met_ea_45070",
+      "title": "Landscape",
+      "creator": "Kano Motonobu",
+      "dynasty": "Muromachi period (1392–1573)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink on paper",
+      "source_id": "45070",
+      "source_url": "https://www.metmuseum.org/art/collection/search/45070",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Fletcher Fund,1951",
+      "sha256": "28b26b754bd81290b2f5b72f59ef23edd964f328e174b1412c7bf196e6e43ea8",
+      "dimensions": "600x500",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
       "asset_id": "met_ea_45072",
       "title": "Landscape",
       "creator": "Sesson Shūkei",
       "dynasty": "Muromachi period (1392–1573)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Six-panel folding screen; ink on paper",
       "source_id": "45072",
       "source_url": "https://www.metmuseum.org/art/collection/search/45072",
       "rights_status": "cc0",
@@ -371,6 +1286,7 @@
       "creator": "Genga",
       "dynasty": "Muromachi period (1392–1573)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on paper",
       "source_id": "45326",
       "source_url": "https://www.metmuseum.org/art/collection/search/45326",
       "rights_status": "cc0",
@@ -395,11 +1311,119 @@
       ]
     },
     {
+      "asset_id": "met_ea_45389",
+      "title": "Chinese Woman in a Boat and Figures in Landscapes",
+      "creator": "Kano Kōi",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Triptych of hanging scrolls; ink and color on paper",
+      "source_id": "45389",
+      "source_url": "https://www.metmuseum.org/art/collection/search/45389",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Gift of Mr. and Mrs. Benjamin J. Levy, 1963",
+      "sha256": "10f4c428d3a5f2fb9355f2667d04a0297cc8016d785a49e7eab1b8771bb01672",
+      "dimensions": "588x625",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "立冬",
+        "小雪",
+        "大雪",
+        "冬至"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_45418",
+      "title": "Landscape in Moonlight",
+      "creator": "Kano Tan'yū",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "One of a triptych of hanging scrolls; ink on silk",
+      "source_id": "45418",
+      "source_url": "https://www.metmuseum.org/art/collection/search/45418",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "The Harry G. C. Packard Collection of Asian Art, Gift of Harry G. C. Packard, and Purchase, Fletcher, Rogers, Harris Bri",
+      "sha256": "8128402d5c7607631e4261e17a8133e51c8f4f94cc9eb98a4ef8f01889a1fd03",
+      "dimensions": "335x625",
+      "tags": [
+        "winter",
+        "landscape",
+        "autumn"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_45419",
+      "title": "Landscape in Moonlight",
+      "creator": "Kano Tan'yū",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "One of a triptych of hanging scrolls; ink on silk",
+      "source_id": "45419",
+      "source_url": "https://www.metmuseum.org/art/collection/search/45419",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "The Harry G. C. Packard Collection of Asian Art, Gift of Harry G. C. Packard, and Purchase, Fletcher, Rogers, Harris Bri",
+      "sha256": "35b18358fe9a82bab6e2e982261e8fffc0505416208f6ac34ff95354bbd2de76",
+      "dimensions": "329x625",
+      "tags": [
+        "winter",
+        "landscape",
+        "autumn"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_45420",
+      "title": "Landscape in Moonlight",
+      "creator": "Kano Tan'yū",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "One of a triptych of hanging scrolls; ink on silk",
+      "source_id": "45420",
+      "source_url": "https://www.metmuseum.org/art/collection/search/45420",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "The Harry G. C. Packard Collection of Asian Art, Gift of Harry G. C. Packard, and Purchase, Fletcher, Rogers, Harris Bri",
+      "sha256": "757ea69cff0a51541e3237440002ffd5e1ec13cc94c5bc509e4b2bbffe6e5b7d",
+      "dimensions": "333x624",
+      "tags": [
+        "winter",
+        "landscape",
+        "autumn"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
       "asset_id": "met_ea_45673",
       "title": "Landscape of the four seasons",
       "creator": "Unidentified artist",
       "dynasty": "Ming dynasty (1368–1644)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Handscroll; ink and color on silk",
       "source_id": "45673",
       "source_url": "https://www.metmuseum.org/art/collection/search/45673",
       "rights_status": "cc0",
@@ -420,11 +1444,38 @@
       "festivals": []
     },
     {
+      "asset_id": "met_ea_45737",
+      "title": "Mount Penglai with Eight Views of Xiao and Xiang",
+      "creator": "Kano Tansui Moritsune",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "One from a triptych of hanging scrolls; ink and color on silk",
+      "source_id": "45737",
+      "source_url": "https://www.metmuseum.org/art/collection/search/45737",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Charles Stewart Smith Collection, Gift of Mrs. Charles Stewart Smith, Charles Stewart Smith Jr., and Howard Caswell Smit",
+      "sha256": "482c82ba6d9e218452dc1c31b488901aec384bd33bde1156cba4628a78f60943",
+      "dimensions": "314x624",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "立冬",
+        "小雪",
+        "大雪",
+        "冬至"
+      ],
+      "festivals": []
+    },
+    {
       "asset_id": "met_ea_45738",
       "title": "Mount Penglai with Eight Views of Xiao and Xiang",
       "creator": "Kano Tansui Moritsune",
       "dynasty": "Edo period (1615–1868)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "One from a triptych of hanging scrolls; ink and color on silk",
       "source_id": "45738",
       "source_url": "https://www.metmuseum.org/art/collection/search/45738",
       "rights_status": "cc0",
@@ -445,57 +1496,28 @@
       "festivals": []
     },
     {
-      "asset_id": "met_ea_46457",
-      "title": "Bowl with pine tree, bamboo, and plum blossom",
-      "creator": "Anonymous",
-      "dynasty": "Qing dynasty (1644–1911), Qianlong period (1736–95)",
+      "asset_id": "met_ea_45775",
+      "title": "Letter to the artist’s father-in-law, Wu Yu",
+      "creator": "Wen Zhengming",
+      "dynasty": "Ming dynasty (1368–1644)",
       "collection": "The Metropolitan Museum of Art",
-      "source_id": "46457",
-      "source_url": "https://www.metmuseum.org/art/collection/search/46457",
+      "medium": "Album leaf; ink on patterned paper",
+      "source_id": "45775",
+      "source_url": "https://www.metmuseum.org/art/collection/search/45775",
       "rights_status": "cc0",
       "license": "CC0 1.0 Public Domain",
-      "credit_line": "Purchase by subscription, 1879",
-      "sha256": "fb06a3d1ff3f1fcf6637266622a42c0afe0e07b8191f3a5966a77d4dcdb79a0b",
-      "dimensions": "599x355",
+      "credit_line": "Bequest of John M. Crawford Jr., 1988",
+      "sha256": "4b74d84dfb5d89889f0327beace406658eab0e6229eb0e5d367817ae84db2c88",
+      "dimensions": "599x447",
       "tags": [
         "winter",
         "spring",
-        "flower_bird",
-        "summer"
+        "flower_bird"
       ],
       "solar_terms": [
-        "立春",
         "小寒",
-        "大寒"
-      ],
-      "festivals": [
-        "春節",
-        "除夕"
-      ]
-    },
-    {
-      "asset_id": "met_ea_47631",
-      "title": "Dish with pine, plum blossom, and bamboo in planters",
-      "creator": "Anonymous",
-      "dynasty": "Qing dynasty (1644–1911), Kangxi period (1662–1722)",
-      "collection": "The Metropolitan Museum of Art",
-      "source_id": "47631",
-      "source_url": "https://www.metmuseum.org/art/collection/search/47631",
-      "rights_status": "cc0",
-      "license": "CC0 1.0 Public Domain",
-      "credit_line": "Purchase by subscription, 1879",
-      "sha256": "80d36192d882c7c3c9667013fd9ff6914074a6070660ce5c7b83b2f8f777438f",
-      "dimensions": "600x608",
-      "tags": [
-        "winter",
-        "spring",
-        "flower_bird",
-        "summer"
-      ],
-      "solar_terms": [
-        "立春",
-        "小寒",
-        "大寒"
+        "大寒",
+        "立春"
       ],
       "festivals": [
         "春節",
@@ -508,6 +1530,7 @@
       "creator": "Utagawa Hiroshige",
       "dynasty": "Edo period (1615–1868)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on silk",
       "source_id": "48893",
       "source_url": "https://www.metmuseum.org/art/collection/search/48893",
       "rights_status": "cc0",
@@ -528,11 +1551,198 @@
       "festivals": []
     },
     {
+      "asset_id": "met_ea_49005",
+      "title": "Palace Landscape",
+      "creator": "Tani Bunchō",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on silk",
+      "source_id": "49005",
+      "source_url": "https://www.metmuseum.org/art/collection/search/49005",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Gift of Mr. and Mrs. Theodore R. Conant, 1977",
+      "sha256": "49bd481924bd43ebde002333df7e8631360c086483ce779ce00b2b9357f8157c",
+      "dimensions": "416x625",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_49024",
+      "title": "Landscape with Waterfall",
+      "creator": "Nakabayashi Chikutō",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink on paper",
+      "source_id": "49024",
+      "source_url": "https://www.metmuseum.org/art/collection/search/49024",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "The Harry G. C. Packard Collection of Asian Art, Gift of Harry G. C. Packard, and Purchase, Fletcher, Rogers, Harris Bri",
+      "sha256": "e3d4e746f5e46f921942e00343007e6040652772e662502d7a882c7ee59c9f63",
+      "dimensions": "436x624",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_49049",
+      "title": "Cherry Blossoms",
+      "creator": "Matsumura Goshun",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on paper",
+      "source_id": "49049",
+      "source_url": "https://www.metmuseum.org/art/collection/search/49049",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "The Harry G. C. Packard Collection of Asian Art, Gift of Harry G. C. Packard, and Purchase, Fletcher, Rogers, Harris Bri",
+      "sha256": "a1acfa99a9f0e312db50db0a20af681e9108e19fa53f848e17b6660758a7a22f",
+      "dimensions": "399x624",
+      "tags": [
+        "winter",
+        "spring",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "小寒",
+        "大寒",
+        "立春"
+      ],
+      "festivals": [
+        "春節",
+        "除夕"
+      ]
+    },
+    {
+      "asset_id": "met_ea_49068",
+      "title": "Bamboo in Snow",
+      "creator": "Dapeng Zhengkun (Taihō Shōkon)",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Pair of hanging scrolls; ink on silk",
+      "source_id": "49068",
+      "source_url": "https://www.metmuseum.org/art/collection/search/49068",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "The Harry G. C. Packard Collection of Asian Art, Gift of Harry G. C. Packard, and Purchase, Fletcher, Rogers, Harris Bri",
+      "sha256": "4a63e1c1e258b0423e6f64adfbcae49033ef37d1880f641b82792f0f18bbdf64",
+      "dimensions": "322x624",
+      "tags": [
+        "winter",
+        "landscape",
+        "summer"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_49071",
+      "title": "Landscape",
+      "creator": "Fei Hanyuan (Hi Kangen)",
+      "dynasty": "Qing dynasty (1644–1911), Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on paper",
+      "source_id": "49071",
+      "source_url": "https://www.metmuseum.org/art/collection/search/49071",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "The Harry G. C. Packard Collection of Asian Art, Gift of Harry G. C. Packard, and Purchase, Fletcher, Rogers, Harris Bri",
+      "sha256": "47c4e7571f34cd69c20d3aef961386c9461b177d270a0e6fe3155eb956fcc073",
+      "dimensions": "320x625",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_49079",
+      "title": "Mountain Landscape",
+      "creator": "Soga Shōhaku",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on silk",
+      "source_id": "49079",
+      "source_url": "https://www.metmuseum.org/art/collection/search/49079",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "The Howard Mansfield Collection, Purchase, Rogers Fund, 1936",
+      "sha256": "782c50848c70c46715d0e9ffc26917817c8a71d4d514fceeebebc58438fc0d9f",
+      "dimensions": "599x493",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_49185",
+      "title": "Landscape after Wu Zhen",
+      "creator": "Wang Yuanqi",
+      "dynasty": "Qing dynasty (1644–1911)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink on paper",
+      "source_id": "49185",
+      "source_url": "https://www.metmuseum.org/art/collection/search/49185",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Bequest of John M. Crawford Jr., 1988",
+      "sha256": "4ea11eb3d46ec7caa1bd2d98422e7eb01e63379045266887561687f0255b2978",
+      "dimensions": "386x625",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
       "asset_id": "met_ea_49247",
       "title": "Bamboo, plum, and rock",
       "creator": "Li Fangying",
       "dynasty": "Qing dynasty (1644–1911)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on paper",
       "source_id": "49247",
       "source_url": "https://www.metmuseum.org/art/collection/search/49247",
       "rights_status": "cc0",
@@ -562,6 +1772,7 @@
       "creator": "Hu Yuan",
       "dynasty": "Qing dynasty (1644–1911)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Folding fan mounted as an album leaf; ink and color on alum paper",
       "source_id": "49454",
       "source_url": "https://www.metmuseum.org/art/collection/search/49454",
       "rights_status": "cc0",
@@ -585,32 +1796,32 @@
       ]
     },
     {
-      "asset_id": "met_ea_51249",
-      "title": "Service with Decoration of Flowers and Birds",
-      "creator": "Anonymous",
-      "dynasty": "Southern Song (1127–1278)–Yuan (1271–1368) dynasty",
+      "asset_id": "met_ea_49475",
+      "title": "Plum",
+      "creator": "Jin Lan",
+      "dynasty": "Qing dynasty (1644–1911)",
       "collection": "The Metropolitan Museum of Art",
-      "source_id": "51249",
-      "source_url": "https://www.metmuseum.org/art/collection/search/51249",
+      "medium": "Folding fan mounted as an album leaf; ink and color on alum paper",
+      "source_id": "49475",
+      "source_url": "https://www.metmuseum.org/art/collection/search/49475",
       "rights_status": "cc0",
       "license": "CC0 1.0 Public Domain",
-      "credit_line": "Purchase, The Vincent Astor Foundation Gift, 1997",
-      "sha256": "5f9023b63f39f6716d3e16f5d5b955f1581be9bfe81e90dd3c08ce91c5036272",
-      "dimensions": "600x420",
+      "credit_line": "Gift of Robert Hatfield Ellsworth, in memory of La Ferne Hatfield Ellsworth, 1986",
+      "sha256": "459effc1194621c01d1998b60e8b8e6685721a92f2410cc86e724417c6fce240",
+      "dimensions": "599x308",
       "tags": [
-        "summer",
+        "winter",
+        "spring",
         "flower_bird"
       ],
       "solar_terms": [
-        "立夏",
-        "小滿",
-        "芒種",
-        "夏至",
-        "小暑",
-        "大暑"
+        "小寒",
+        "大寒",
+        "立春"
       ],
       "festivals": [
-        "端午"
+        "春節",
+        "除夕"
       ]
     },
     {
@@ -619,6 +1830,7 @@
       "creator": "Anonymous",
       "dynasty": "Muromachi period (1392–1573)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink on paper",
       "source_id": "53207",
       "source_url": "https://www.metmuseum.org/art/collection/search/53207",
       "rights_status": "cc0",
@@ -650,6 +1862,7 @@
       "creator": "Tenshō Shūbun",
       "dynasty": "Muromachi period (1392–1573)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Pair of six-panel folding screens; ink and color on paper",
       "source_id": "53223",
       "source_url": "https://www.metmuseum.org/art/collection/search/53223",
       "rights_status": "cc0",
@@ -673,11 +1886,38 @@
       ]
     },
     {
+      "asset_id": "met_ea_53228",
+      "title": "Splashed-Ink Landscape",
+      "creator": "Bokushō Shūshō",
+      "dynasty": "Muromachi period (1392–1573)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink on paper",
+      "source_id": "53228",
+      "source_url": "https://www.metmuseum.org/art/collection/search/53228",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary Griggs Burke Collection, Gift of the Mary and Jackson Burke Foundation, 2015",
+      "sha256": "4a9d644168f618ba2ea8eb7031a4aada164f5283c101e0ce0f75e9b7845a366f",
+      "dimensions": "468x624",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "立冬",
+        "小雪",
+        "大雪",
+        "冬至"
+      ],
+      "festivals": []
+    },
+    {
       "asset_id": "met_ea_53230",
       "title": "Landscape with Rocky Precipice",
       "creator": "Sesson Shūkei",
       "dynasty": "Muromachi period (1392–1573)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on paper",
       "source_id": "53230",
       "source_url": "https://www.metmuseum.org/art/collection/search/53230",
       "rights_status": "cc0",
@@ -701,11 +1941,42 @@
       ]
     },
     {
+      "asset_id": "met_ea_53421",
+      "title": "Flowers of Spring and Autumn",
+      "creator": "Ogata Kōrin",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Pair of panels; ink and color on cryptomeria wood",
+      "source_id": "53421",
+      "source_url": "https://www.metmuseum.org/art/collection/search/53421",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary Griggs Burke Collection, Gift of the Mary and Jackson Burke Foundation, 2015",
+      "sha256": "0b2e3a52d071ccb73f36dd5cc34e4a2774d8527edc59645ec39c94adce0229af",
+      "dimensions": "468x624",
+      "tags": [
+        "winter",
+        "spring",
+        "flower_bird",
+        "autumn"
+      ],
+      "solar_terms": [
+        "小寒",
+        "大寒",
+        "立春"
+      ],
+      "festivals": [
+        "春節",
+        "除夕"
+      ]
+    },
+    {
       "asset_id": "met_ea_53448",
       "title": "Snow, Moon, and Cherry Blossoms (Yoshiwara in Three Seasons)",
       "creator": "Chōbunsai Eishi",
       "dynasty": "Edo period (1615–1868)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Triptych of  hanging scrolls; ink, color, and gold on silk",
       "source_id": "53448",
       "source_url": "https://www.metmuseum.org/art/collection/search/53448",
       "rights_status": "cc0",
@@ -727,33 +1998,30 @@
       "festivals": []
     },
     {
-      "asset_id": "met_ea_57889",
-      "title": "Letter Box with Pine, Bamboo, Plum Blossom, and Family Crests",
-      "creator": "Anonymous",
+      "asset_id": "met_ea_53451",
+      "title": "Snowy Landscape",
+      "creator": "Sakaki Hyakusen",
       "dynasty": "Edo period (1615–1868)",
       "collection": "The Metropolitan Museum of Art",
-      "source_id": "57889",
-      "source_url": "https://www.metmuseum.org/art/collection/search/57889",
+      "medium": "Hanging scroll; ink and color on paper",
+      "source_id": "53451",
+      "source_url": "https://www.metmuseum.org/art/collection/search/53451",
       "rights_status": "cc0",
       "license": "CC0 1.0 Public Domain",
-      "credit_line": "Frederick C. Hewitt Fund, 1910",
-      "sha256": "c8390ffb30c04a849dc8c2fa324c1d004b2aba8574eb876271c61dd933b0b1c2",
-      "dimensions": "600x450",
+      "credit_line": "Mary Griggs Burke Collection, Gift of the Mary and Jackson Burke Foundation, 2015",
+      "sha256": "720f8e8f2a4bb1f5c26ae6b2885f31af0a0395d7aff8cf2bd354e22c6a4575c4",
+      "dimensions": "468x624",
       "tags": [
         "winter",
-        "spring",
-        "flower_bird",
-        "summer"
+        "landscape"
       ],
       "solar_terms": [
-        "立春",
+        "大雪",
+        "冬至",
         "小寒",
         "大寒"
       ],
-      "festivals": [
-        "春節",
-        "除夕"
-      ]
+      "festivals": []
     },
     {
       "asset_id": "met_ea_60467",
@@ -761,6 +2029,7 @@
       "creator": "Musō Soseki",
       "dynasty": "Nanbokuchō period (1336–92)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink on paper",
       "source_id": "60467",
       "source_url": "https://www.metmuseum.org/art/collection/search/60467",
       "rights_status": "cc0",
@@ -781,42 +2050,12 @@
       "festivals": []
     },
     {
-      "asset_id": "met_ea_60922",
-      "title": "Box with a scholar and chrysanthemums",
-      "creator": "Anonymous",
-      "dynasty": "Qing dynasty (1644–1911)",
-      "collection": "The Metropolitan Museum of Art",
-      "source_id": "60922",
-      "source_url": "https://www.metmuseum.org/art/collection/search/60922",
-      "rights_status": "cc0",
-      "license": "CC0 1.0 Public Domain",
-      "credit_line": "John Stewart Kennedy Fund, 1913",
-      "sha256": "46ddd17584d42a14d314eead29221bd4e097b1c84f8035849e11c6d8c7b64272",
-      "dimensions": "599x457",
-      "tags": [
-        "autumn",
-        "landscape",
-        "flower_bird"
-      ],
-      "solar_terms": [
-        "立秋",
-        "處暑",
-        "白露",
-        "秋分",
-        "寒露",
-        "霜降"
-      ],
-      "festivals": [
-        "中秋",
-        "重陽"
-      ]
-    },
-    {
       "asset_id": "met_ea_63387",
       "title": "Page from Shi Zhu Zhai",
       "creator": "Anonymous",
       "dynasty": "Ming dynasty (1368–1644)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Polychrome woodblock print; ink and color on paper",
       "source_id": "63387",
       "source_url": "https://www.metmuseum.org/art/collection/search/63387",
       "rights_status": "cc0",
@@ -846,6 +2085,7 @@
       "creator": "Yuan Yao",
       "dynasty": "Qing dynasty (1644–1911)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on silk",
       "source_id": "65640",
       "source_url": "https://www.metmuseum.org/art/collection/search/65640",
       "rights_status": "cc0",
@@ -866,17 +2106,18 @@
       "festivals": []
     },
     {
-      "asset_id": "met_ea_736262",
-      "title": "Outer Robe (Uchikake) with Mount Penglai",
-      "creator": "Anonymous",
-      "dynasty": "Meiji period (1868–1912)",
+      "asset_id": "met_ea_667297",
+      "title": "Poem in Chinese on the Theme of Plum Blossoms Reflected in Water",
+      "creator": "Matsumura Keibun",
+      "dynasty": "Edo period (1615–1868)",
       "collection": "The Metropolitan Museum of Art",
-      "source_id": "736262",
-      "source_url": "https://www.metmuseum.org/art/collection/search/736262",
+      "medium": "Freestanding screen (tsuitate); ink on paper",
+      "source_id": "667297",
+      "source_url": "https://www.metmuseum.org/art/collection/search/667297",
       "rights_status": "cc0",
       "license": "CC0 1.0 Public Domain",
-      "credit_line": "Purchase, Gift of I. N. Phelps Stokes, by exchange, 2017",
-      "sha256": "bd0fc4818124fc4516f0b2547f7877791fb695963b877152b3bb954ac3ec350a",
+      "credit_line": "Gift of Florence and Herbert Irving, 2015",
+      "sha256": "056a49de78a2916bab71a15038432021e0f9902ad7b246c8c4ef4218207df7f1",
       "dimensions": "468x624",
       "tags": [
         "winter",
@@ -884,9 +2125,145 @@
         "flower_bird"
       ],
       "solar_terms": [
-        "立春",
+        "小寒",
+        "大寒",
+        "立春"
+      ],
+      "festivals": [
+        "春節",
+        "除夕"
+      ]
+    },
+    {
+      "asset_id": "met_ea_670896",
+      "title": "Plum Blossoms",
+      "creator": "Motsurin Jōtō (Bokusai)",
+      "dynasty": "Muromachi period (1392–1573)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink on paper",
+      "source_id": "670896",
+      "source_url": "https://www.metmuseum.org/art/collection/search/670896",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary Griggs Burke Collection, Gift of the Mary and Jackson Burke Foundation, 2015",
+      "sha256": "c4953f077172b96ff2dd11a551edd700c7f1e6c67d54e4e3ad50676212f32375",
+      "dimensions": "600x450",
+      "tags": [
+        "winter",
+        "spring",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "小寒",
+        "大寒",
+        "立春"
+      ],
+      "festivals": [
+        "春節",
+        "除夕"
+      ]
+    },
+    {
+      "asset_id": "met_ea_671012",
+      "title": "Snowy Landscape",
+      "creator": "Takahashi Sōhei",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on paper",
+      "source_id": "671012",
+      "source_url": "https://www.metmuseum.org/art/collection/search/671012",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary Griggs Burke Collection, Gift of the Mary and Jackson Burke Foundation, 2015",
+      "sha256": "06109aa030b2452a782a2d17c60da1ac736ce187383b4970e9d39d38e8a995bb",
+      "dimensions": "468x624",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
         "小寒",
         "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_671046",
+      "title": "Wintry Landscape, in the Style of Guo Zhongshu",
+      "creator": "Ike no Taiga",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on paper",
+      "source_id": "671046",
+      "source_url": "https://www.metmuseum.org/art/collection/search/671046",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary Griggs Burke Collection, Gift of the Mary and Jackson Burke Foundation, 2015",
+      "sha256": "74bc63f86a3485926416064534bad92ec565e1072491913237d7501e66f5e2d2",
+      "dimensions": "468x624",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_72600",
+      "title": "One Hundred Chinese Boys",
+      "creator": "Anonymous",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Six-panel folding screen; ink, color, and gold on gilded paper",
+      "source_id": "72600",
+      "source_url": "https://www.metmuseum.org/art/collection/search/72600",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Gift of Susan Dillon, 2004",
+      "sha256": "7e94c962b3ca275a3398b0c1f81dbfe6907795a421043aa88d4f18b907b12ec4",
+      "dimensions": "600x324",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "立冬",
+        "小雪",
+        "大雪",
+        "冬至"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_72711",
+      "title": "Blossoming Plum",
+      "creator": "Tang Yifen",
+      "dynasty": "Dated 1840",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Four album leaves; ink on gold-flecked paper",
+      "source_id": "72711",
+      "source_url": "https://www.metmuseum.org/art/collection/search/72711",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Gift of Mark Shrum Pratt, 2004",
+      "sha256": "6b9b5ade395b42c80ae1f62574b9bb30057378e93e54f067a50c75be66933c34",
+      "dimensions": "579x625",
+      "tags": [
+        "winter",
+        "spring",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "小寒",
+        "大寒",
+        "立春"
       ],
       "festivals": [
         "春節",
@@ -899,6 +2276,7 @@
       "creator": "Tang Guang",
       "dynasty": "Qing dynasty (1644–1911)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on paper",
       "source_id": "754013",
       "source_url": "https://www.metmuseum.org/art/collection/search/754013",
       "rights_status": "cc0",
@@ -928,6 +2306,7 @@
       "creator": "Tosa Mitsuoki",
       "dynasty": "Edo period (1615–1868)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on silk",
       "source_id": "77184",
       "source_url": "https://www.metmuseum.org/art/collection/search/77184",
       "rights_status": "cc0",
@@ -957,6 +2336,7 @@
       "creator": "Kano Shōei",
       "dynasty": "Muromachi (1392–1573)–Momoyama (1573–1615) period",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on paper",
       "source_id": "77188",
       "source_url": "https://www.metmuseum.org/art/collection/search/77188",
       "rights_status": "cc0",
@@ -987,6 +2367,7 @@
       "creator": "Urakami (Uragami) Gyokudō",
       "dynasty": "Edo period (1615–1868)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink on paper",
       "source_id": "77191",
       "source_url": "https://www.metmuseum.org/art/collection/search/77191",
       "rights_status": "cc0",
@@ -1007,67 +2388,82 @@
       "festivals": []
     },
     {
-      "asset_id": "met_ea_785512",
-      "title": "Summer Robe (Katabira) with Seasonal Landscapes and Scenes from The Tale of Genji",
-      "creator": "Anonymous",
-      "dynasty": "Edo period (1615–1868)",
+      "asset_id": "met_ea_816192",
+      "title": "Ink Plum",
+      "creator": "Byōsen Myōshitsu",
+      "dynasty": "Muromachi period (1392–1573)",
       "collection": "The Metropolitan Museum of Art",
-      "source_id": "785512",
-      "source_url": "https://www.metmuseum.org/art/collection/search/785512",
+      "medium": "Pair of hanging scrolls; ink on paper",
+      "source_id": "816192",
+      "source_url": "https://www.metmuseum.org/art/collection/search/816192",
       "rights_status": "cc0",
       "license": "CC0 1.0 Public Domain",
-      "credit_line": "Purchase, Friends of Asian Art Gifts, 2018",
-      "sha256": "8e2f048fca496bee411ba919e130b8510d27ac61e47889aa28969c9161f0fd54",
-      "dimensions": "482x624",
+      "credit_line": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2018",
+      "sha256": "fdb445b1fe897bd748292dacb4e1beb0ec33788e8f742656a7830085f4d453e0",
+      "dimensions": "599x541",
       "tags": [
-        "autumn",
-        "landscape",
-        "flower_bird",
-        "summer"
+        "winter",
+        "landscape"
       ],
       "solar_terms": [
-        "立秋",
-        "處暑",
-        "白露",
-        "秋分",
-        "寒露",
-        "霜降"
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
       ],
-      "festivals": [
-        "中秋",
-        "重陽"
-      ]
+      "festivals": []
     },
     {
-      "asset_id": "met_ea_785522",
-      "title": "Robe (kosode) with landscape and seasonal flowers",
-      "creator": "Anonymous",
-      "dynasty": "Meiji period (1868–1912",
+      "asset_id": "met_ea_816194",
+      "title": "Landscape",
+      "creator": "Sōami",
+      "dynasty": "Muromachi period (1392–1573)",
       "collection": "The Metropolitan Museum of Art",
-      "source_id": "785522",
-      "source_url": "https://www.metmuseum.org/art/collection/search/785522",
+      "medium": "Hanging scroll; ink on paper",
+      "source_id": "816194",
+      "source_url": "https://www.metmuseum.org/art/collection/search/816194",
       "rights_status": "cc0",
       "license": "CC0 1.0 Public Domain",
-      "credit_line": "Mary Livingston Griggs and Mary Griggs Burke Foundation Fund, 2018",
-      "sha256": "4528b411d1f2ccace2fbeae88ca3208d060068b111525635e77e9f307ef90dc6",
-      "dimensions": "468x624",
+      "credit_line": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2018",
+      "sha256": "64532fa928de1c4ec9ed5046dddd8aa856220501a237a3c4dbb113905d87efd8",
+      "dimensions": "600x450",
       "tags": [
-        "autumn",
-        "landscape",
-        "flower_bird"
+        "winter",
+        "landscape"
       ],
       "solar_terms": [
-        "立秋",
-        "處暑",
-        "白露",
-        "秋分",
-        "寒露",
-        "霜降"
+        "立冬",
+        "小雪",
+        "大雪",
+        "冬至"
       ],
-      "festivals": [
-        "中秋",
-        "重陽"
-      ]
+      "festivals": []
+    },
+    {
+      "asset_id": "met_ea_816196",
+      "title": "Snowy Landscape",
+      "creator": "Toki Tōbun",
+      "dynasty": "Muromachi period (1392–1573)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Fan mounted as a hanging scroll; ink, gold wash, and mica on paper",
+      "source_id": "816196",
+      "source_url": "https://www.metmuseum.org/art/collection/search/816196",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2018",
+      "sha256": "480323f2e9188d441c2cc5be9d62fe37427b60d578cd8b417dcf127e1d688009",
+      "dimensions": "599x450",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "立冬",
+        "小雪",
+        "大雪",
+        "冬至"
+      ],
+      "festivals": []
     },
     {
       "asset_id": "met_ea_829383",
@@ -1075,6 +2471,7 @@
       "creator": "Unidentified",
       "dynasty": "Muromachi period (1392–1573)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on paper",
       "source_id": "829383",
       "source_url": "https://www.metmuseum.org/art/collection/search/829383",
       "rights_status": "cc0",
@@ -1103,6 +2500,7 @@
       "creator": "Kano Sansetsu",
       "dynasty": "Edo period (1615–1868)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Two-panel folding screen; ink and gold on paper",
       "source_id": "829392",
       "source_url": "https://www.metmuseum.org/art/collection/search/829392",
       "rights_status": "cc0",
@@ -1128,6 +2526,7 @@
       "creator": "Tosa Mitsuoki",
       "dynasty": "Edo period (1615–1868)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on silk",
       "source_id": "829396",
       "source_url": "https://www.metmuseum.org/art/collection/search/829396",
       "rights_status": "cc0",
@@ -1152,11 +2551,38 @@
       ]
     },
     {
+      "asset_id": "met_ea_829402",
+      "title": "Landscape in Light Colors",
+      "creator": "Yosa Buson",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on silk",
+      "source_id": "829402",
+      "source_url": "https://www.metmuseum.org/art/collection/search/829402",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2019",
+      "sha256": "68223e38d847f44ffe44c4fd61f3cf211b7c4d7a787374bdece32442ad3a2c2f",
+      "dimensions": "600x450",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
       "asset_id": "met_ea_829411",
       "title": "Spring Sunrise at Mount Penglai",
       "creator": "Tanomura Chokunyū",
       "dynasty": "Meiji period (1868–1912)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on silk",
       "source_id": "829411",
       "source_url": "https://www.metmuseum.org/art/collection/search/829411",
       "rights_status": "cc0",
@@ -1180,11 +2606,41 @@
       ]
     },
     {
+      "asset_id": "met_ea_845133",
+      "title": "Plum Tree and Waterfowl",
+      "creator": "Kano Masanobu 狩野正信",
+      "dynasty": "Muromachi period (1392–1573)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on paper",
+      "source_id": "845133",
+      "source_url": "https://www.metmuseum.org/art/collection/search/845133",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2020",
+      "sha256": "afd6c195350bb17b179621c00cbe94915a85bfa898e10d531167a061dcd5367b",
+      "dimensions": "398x624",
+      "tags": [
+        "winter",
+        "spring",
+        "flower_bird"
+      ],
+      "solar_terms": [
+        "小寒",
+        "大寒",
+        "立春"
+      ],
+      "festivals": [
+        "春節",
+        "除夕"
+      ]
+    },
+    {
       "asset_id": "met_ea_845134",
       "title": "Plantain and Bird in Snow",
       "creator": "Kano Sōshū 狩野宗秀",
       "dynasty": "Muromachi (1392–1573) or Momoyama (1573–1615) period",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Fan-shaped painting mounted on a hanging scroll; ink, color, and gold leaf on pa",
       "source_id": "845134",
       "source_url": "https://www.metmuseum.org/art/collection/search/845134",
       "rights_status": "cc0",
@@ -1205,11 +2661,38 @@
       "festivals": []
     },
     {
+      "asset_id": "met_ea_845163",
+      "title": "Wintry Landscape with Trees",
+      "creator": "Urakami Shunkin (ASA)",
+      "dynasty": "Edo period (1615–1868)",
+      "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on silk",
+      "source_id": "845163",
+      "source_url": "https://www.metmuseum.org/art/collection/search/845163",
+      "rights_status": "cc0",
+      "license": "CC0 1.0 Public Domain",
+      "credit_line": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2020",
+      "sha256": "9c3a1a713474b3df56cc74561e7ef733d0aa6210fe176a1735f059d0ede65ed7",
+      "dimensions": "468x624",
+      "tags": [
+        "winter",
+        "landscape"
+      ],
+      "solar_terms": [
+        "立冬",
+        "小雪",
+        "大雪",
+        "冬至"
+      ],
+      "festivals": []
+    },
+    {
       "asset_id": "met_ea_853200",
       "title": "Monk Zhaozhou and Dog, with Geese and Mynah",
       "creator": "Unkoku Tōeki",
       "dynasty": "Edo period (1615–1868)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Set of three hanging scrolls; ink on paper",
       "source_id": "853200",
       "source_url": "https://www.metmuseum.org/art/collection/search/853200",
       "rights_status": "cc0",
@@ -1241,6 +2724,7 @@
       "creator": "Iwasa Matabei (Iwasa Matabē) 岩佐又兵衛",
       "dynasty": "Edo period (1615–1868)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Diptych of hanging scrolls; ink and color on paper",
       "source_id": "853201",
       "source_url": "https://www.metmuseum.org/art/collection/search/853201",
       "rights_status": "cc0",
@@ -1272,6 +2756,7 @@
       "creator": "Okuhara Seiko",
       "dynasty": "Meiji period (1868–1912)",
       "collection": "The Metropolitan Museum of Art",
+      "medium": "Hanging scroll; ink and color on silk",
       "source_id": "897148",
       "source_url": "https://www.metmuseum.org/art/collection/search/897148",
       "rights_status": "cc0",
@@ -1295,29 +2780,33 @@
       ]
     },
     {
-      "asset_id": "met_ea_968899",
-      "title": "Wall panel with poetic scenery of winter",
-      "creator": "Anonymous",
-      "dynasty": "Qing dynasty (1644–1911), Qianlong period (1736–95)",
+      "asset_id": "met_ea_929172",
+      "title": "Crane under a Branch of Plum",
+      "creator": "Itō Jakuchū",
+      "dynasty": "Edo period (1615–1868)",
       "collection": "The Metropolitan Museum of Art",
-      "source_id": "968899",
-      "source_url": "https://www.metmuseum.org/art/collection/search/968899",
+      "medium": "Hanging scroll; ink on paper",
+      "source_id": "929172",
+      "source_url": "https://www.metmuseum.org/art/collection/search/929172",
       "rights_status": "cc0",
       "license": "CC0 1.0 Public Domain",
-      "credit_line": "The Metropolitan Museum of Art",
-      "sha256": "1b31a7149c3a454b978ddfda5378472998cba017745f6ef2f7cf9de877944923",
+      "credit_line": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2025",
+      "sha256": "872912af13ad414bf5f19e8ebf35325964fd655a5b85733ee421929aec483d77",
       "dimensions": "384x624",
       "tags": [
         "winter",
-        "landscape"
+        "spring",
+        "flower_bird"
       ],
       "solar_terms": [
-        "大雪",
-        "冬至",
         "小寒",
-        "大寒"
+        "大寒",
+        "立春"
       ],
-      "festivals": []
+      "festivals": [
+        "春節",
+        "除夕"
+      ]
     }
   ],
   "quotes": [
@@ -1491,6 +2980,24 @@
       ],
       "solar_terms": [
         "穀雨"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_100",
+      "creator": "沈復",
+      "work_chapter": "浮生六記·閑情記趣",
+      "locator": "清代",
+      "exact_text": "夏蚊成雷，私擬作群鶴舞空，心之所向，則或千或百，果然鶴也。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "summer",
+        "general"
+      ],
+      "solar_terms": [
+        "小暑",
+        "大暑"
       ],
       "festivals": []
     },
@@ -2388,6 +3895,644 @@
       "work_chapter": "登鸛雀樓",
       "locator": "唐代",
       "exact_text": "白日依山盡，黃河入海流。欲窮千里目，更上一層樓。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "general"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_63",
+      "creator": "詩經",
+      "work_chapter": "小雅·采薇",
+      "locator": "先秦",
+      "exact_text": "昔我往矣，楊柳依依。今我來思，雨雪霏霏。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring",
+        "winter"
+      ],
+      "solar_terms": [
+        "立春",
+        "小雪",
+        "大雪"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_64",
+      "creator": "詩經",
+      "work_chapter": "周南·桃夭",
+      "locator": "先秦",
+      "exact_text": "桃之夭夭，灼灼其華。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "雨水",
+        "驚蟄",
+        "春分"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_65",
+      "creator": "屈原",
+      "work_chapter": "楚辭·九歌·湘夫人",
+      "locator": "先秦",
+      "exact_text": "嫋嫋兮秋風，洞庭波兮木葉下。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn"
+      ],
+      "solar_terms": [
+        "立秋",
+        "處暑",
+        "白露"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_66",
+      "creator": "陶淵明",
+      "work_chapter": "歸去來兮辭",
+      "locator": "東晉義熙元年",
+      "exact_text": "木欣欣以向榮，泉涓涓而始流。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "立春",
+        "雨水",
+        "驚蟄"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_67",
+      "creator": "陶淵明",
+      "work_chapter": "飲酒·其五",
+      "locator": "東晉",
+      "exact_text": "結廬在人境，而無車馬喧。問君何能爾？心遠地自偏。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "general",
+        "autumn"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_68",
+      "creator": "陶淵明",
+      "work_chapter": "歸園田居·其一",
+      "locator": "東晉",
+      "exact_text": "羈鳥戀舊林，池魚思故淵。開荒南野際，守拙歸園田。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring",
+        "general"
+      ],
+      "solar_terms": [
+        "春分",
+        "穀雨"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_69",
+      "creator": "漢樂府",
+      "work_chapter": "江南",
+      "locator": "漢代",
+      "exact_text": "江南可采蓮，蓮葉何田田。魚戲蓮葉間。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "summer"
+      ],
+      "solar_terms": [
+        "夏至",
+        "小暑",
+        "大暑"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_70",
+      "creator": "劉義慶",
+      "work_chapter": "世說新語·德行",
+      "locator": "南朝宋",
+      "exact_text": "王獻之夜臥齋中，而有偷人入其室，盜物都盡。獻之徐曰：「偷兒，青氈我家舊物，可特置之。」",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "general",
+        "winter"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_71",
+      "creator": "劉義慶",
+      "work_chapter": "世說新語·任誕",
+      "locator": "南朝宋",
+      "exact_text": "王子猷居山陰，夜大雪，眠覺，開室命酌酒。四望皎然，因起彷徨，詠左思《招隱詩》。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "winter"
+      ],
+      "solar_terms": [
+        "大雪",
+        "冬至",
+        "小寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_72",
+      "creator": "王維",
+      "work_chapter": "使至塞上",
+      "locator": "唐代",
+      "exact_text": "大漠孤煙直，長河落日圓。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn",
+        "general"
+      ],
+      "solar_terms": [
+        "秋分",
+        "寒露"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_73",
+      "creator": "王維",
+      "work_chapter": "辛夷塢",
+      "locator": "輞川集",
+      "exact_text": "木末芙蓉花，山中發紅萼。澗戶寂無人，紛紛開且落。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring",
+        "general"
+      ],
+      "solar_terms": [
+        "驚蟄",
+        "春分"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_74",
+      "creator": "王維",
+      "work_chapter": "終南別業",
+      "locator": "唐代",
+      "exact_text": "中歲頗好道，晚家南山陲。興來每獨往，勝事空自知。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "general"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_75",
+      "creator": "孟浩然",
+      "work_chapter": "過故人莊",
+      "locator": "唐代",
+      "exact_text": "故人具雞黍，邀我至田家。綠樹村邊合，青山郭外斜。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn",
+        "summer"
+      ],
+      "solar_terms": [
+        "芒種",
+        "秋分"
+      ],
+      "festivals": [
+        "重陽"
+      ]
+    },
+    {
+      "asset_id": "ea_q_76",
+      "creator": "孟浩然",
+      "work_chapter": "宿建德江",
+      "locator": "唐代",
+      "exact_text": "移舟泊煙渚，日暮客愁新。野曠天低樹，江清月近人。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn",
+        "general"
+      ],
+      "solar_terms": [
+        "白露",
+        "秋分"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_77",
+      "creator": "李白",
+      "work_chapter": "早發白帝城",
+      "locator": "唐代",
+      "exact_text": "朝辭白帝彩雲間，千里江陵一日還。兩岸猿聲啼不住，輕舟已過萬重山。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring",
+        "general"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_78",
+      "creator": "李白",
+      "work_chapter": "靜夜思",
+      "locator": "唐代",
+      "exact_text": "床前明月光，疑是地上霜。舉頭望明月，低頭思故鄉。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn",
+        "general"
+      ],
+      "solar_terms": [
+        "白露",
+        "霜降"
+      ],
+      "festivals": [
+        "中秋"
+      ]
+    },
+    {
+      "asset_id": "ea_q_79",
+      "creator": "李白",
+      "work_chapter": "憶舊遊寄譙郡元參軍",
+      "locator": "唐代",
+      "exact_text": "白雲還自散，明月落誰家。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn",
+        "general"
+      ],
+      "solar_terms": [
+        "秋分"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_80",
+      "creator": "杜甫",
+      "work_chapter": "旅夜書懷",
+      "locator": "唐代",
+      "exact_text": "細草微風岸，危檣獨夜舟。星垂平野闊，月湧大江流。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn",
+        "general"
+      ],
+      "solar_terms": [
+        "處暑",
+        "白露"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_81",
+      "creator": "杜甫",
+      "work_chapter": "絕句二首",
+      "locator": "其二",
+      "exact_text": "江碧鳥逾白，山青花欲燃。今春看又過，何日是歸年。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "穀雨"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_82",
+      "creator": "杜甫",
+      "work_chapter": "望岳",
+      "locator": "唐代",
+      "exact_text": "會當凌絕頂，一覽眾山小。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "general"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_83",
+      "creator": "柳宗元",
+      "work_chapter": "漁翁",
+      "locator": "唐代",
+      "exact_text": "漁翁夜傍西巖宿，曉汲清湘燃楚竹。煙銷日出不見人，欸乃一聲山水綠。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring",
+        "summer"
+      ],
+      "solar_terms": [
+        "立夏",
+        "小滿"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_84",
+      "creator": "白居易",
+      "work_chapter": "賦得古原草送別",
+      "locator": "唐代",
+      "exact_text": "離離原上草，一歲一枯榮。野火燒不盡，春風吹又生。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "立春",
+        "雨水",
+        "驚蟄"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_85",
+      "creator": "白居易",
+      "work_chapter": "憶江南",
+      "locator": "其一",
+      "exact_text": "日出江花紅勝火，春來江水綠如藍。能不憶江南？",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "春分",
+        "清明",
+        "穀雨"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_86",
+      "creator": "劉禹錫",
+      "work_chapter": "陋室銘",
+      "locator": "唐代",
+      "exact_text": "山不在高，有仙則名。水不在深，有龍則靈。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "general"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_87",
+      "creator": "杜牧",
+      "work_chapter": "江南春",
+      "locator": "唐代",
+      "exact_text": "千里鶯啼綠映紅，水村山郭酒旗風。南朝四百八十寺，多少樓臺煙雨中。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "雨水",
+        "清明",
+        "穀雨"
+      ],
+      "festivals": [
+        "清明"
+      ]
+    },
+    {
+      "asset_id": "ea_q_88",
+      "creator": "李商隱",
+      "work_chapter": "宿駱氏亭寄懷崔雍崔袞",
+      "locator": "唐代",
+      "exact_text": "秋陰不散霜飛晚，留得枯荷聽雨聲。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn",
+        "winter"
+      ],
+      "solar_terms": [
+        "霜降",
+        "立冬"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_89",
+      "creator": "溫庭筠",
+      "work_chapter": "商山早行",
+      "locator": "唐代",
+      "exact_text": "雞聲茅店月，人跡板橋霜。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "autumn",
+        "winter"
+      ],
+      "solar_terms": [
+        "霜降",
+        "立冬",
+        "小寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_90",
+      "creator": "歐陽脩",
+      "work_chapter": "醉翁亭記",
+      "locator": "北宋慶曆六年",
+      "exact_text": "若夫日出而林霏開，雲歸而巖穴暝，晦明變化者，山間之朝暮也。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "general",
+        "spring"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_91",
+      "creator": "王安石",
+      "work_chapter": "泊船瓜洲",
+      "locator": "北宋",
+      "exact_text": "京口瓜洲一水間，鍾山只隔數重山。春風又綠江南岸，明月何時照我還？",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "立春",
+        "春分"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_92",
+      "creator": "王羲之",
+      "work_chapter": "快雪時晴帖",
+      "locator": "東晉",
+      "exact_text": "快雪時晴，佳想安善。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "winter"
+      ],
+      "solar_terms": [
+        "小雪",
+        "大雪",
+        "小寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_93",
+      "creator": "黃庭堅",
+      "work_chapter": "寄黃幾復",
+      "locator": "北宋",
+      "exact_text": "春風桃李一杯酒，江湖夜雨十年燈。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring",
+        "autumn"
+      ],
+      "solar_terms": [],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_94",
+      "creator": "李清照",
+      "work_chapter": "如夢令",
+      "locator": "北宋",
+      "exact_text": "常記溪亭日暮，沉醉不知歸路。興盡晚回舟，誤入藕花深處。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "summer"
+      ],
+      "solar_terms": [
+        "小暑",
+        "大暑"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_95",
+      "creator": "陸游",
+      "work_chapter": "臨安春雨初霽",
+      "locator": "南宋",
+      "exact_text": "小樓一夜聽春雨，深巷明朝賣杏花。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "雨水",
+        "驚蟄",
+        "清明"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_96",
+      "creator": "姜夔",
+      "work_chapter": "揚州慢",
+      "locator": "南宋淳熙三年",
+      "exact_text": "二十四橋仍在，波心蕩、冷月無聲。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "winter",
+        "general"
+      ],
+      "solar_terms": [
+        "冬至",
+        "小寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_97",
+      "creator": "鄭燮",
+      "work_chapter": "竹石",
+      "locator": "清代",
+      "exact_text": "咬定青山不放鬆，立根原在破巖中。千磨萬擊還堅勁，任爾東西南北風。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "general",
+        "winter"
+      ],
+      "solar_terms": [
+        "立冬",
+        "小寒",
+        "大寒"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_98",
+      "creator": "龔自珍",
+      "work_chapter": "己亥雜詩",
+      "locator": "其五",
+      "exact_text": "落紅不是無情物，化作春泥更護花。",
+      "source_url": "https://zh.wikisource.org/",
+      "rights_status": "public_domain",
+      "tags": [
+        "spring"
+      ],
+      "solar_terms": [
+        "穀雨",
+        "立夏"
+      ],
+      "festivals": []
+    },
+    {
+      "asset_id": "ea_q_99",
+      "creator": "歸有光",
+      "work_chapter": "項脊軒志",
+      "locator": "明代",
+      "exact_text": "庭有枇杷樹，吾妻死之年所手植也，今已亭亭如蓋矣。",
       "source_url": "https://zh.wikisource.org/",
       "rights_status": "public_domain",
       "tags": [
