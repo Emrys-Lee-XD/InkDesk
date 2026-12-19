@@ -3,6 +3,7 @@
 > **A Private Gallery & Almanac.** 将闲置的电子墨水屏 Kindle（如 Kindle Basic 8 / SY69JL）改造为一台安静、经过策展的 600×800 桌面私人美术馆与生活年鉴。
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)
+[![CI](https://github.com/Emrys-Lee-XD/InkDesk/actions/workflows/ci.yml/badge.svg)](https://github.com/Emrys-Lee-XD/InkDesk/actions/workflows/ci.yml)
 
 ---
 
@@ -50,6 +51,9 @@ InkDesk 将 **计算与策展** 留在局域网主机（Mac / Linux / Raspberry 
 要求：Python `>= 3.11`（macOS 或 Linux）。获取源码后在项目根目录执行：
 
 ```bash
+# 0. 获取源码
+git clone https://github.com/Emrys-Lee-XD/InkDesk.git && cd InkDesk
+
 # 1. 创建虚拟环境并安装依赖
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
@@ -69,14 +73,13 @@ cp config/config.example.json config/config.json
 .venv/bin/inkdesk serve
 ```
 
-> 发布到你自己的 GitHub 仓库后，可在本文件顶部补充对应仓库的 CI 徽章和 `git clone` 地址。
-
 启动后在浏览器打开 `http://127.0.0.1:8787/preview` 即可实时预览、切图或锁定作品。
 
 ### 网络可见性与访问鉴权
 
 * **默认仅本机可见**：`config/config.example.json` 默认 `server.host` 为 `127.0.0.1`，同一局域网下的其他设备无法访问。
 * **开放局域网给 Kindle**：将 `config/config.json` 中的 `server.host` 改为 `0.0.0.0`（或主机局域网 IP），并在 `lan_ips` 中填入该 IP；建议配合防火墙仅放行 Kindle 所在内网网段。
+* **HTTPS / 反向代理入口（可选）**：如需通过公网隧道或反向代理访问，可在 `server.public_urls` 中填写 HTTPS 地址；运行 `./scripts/deploy_kindle.sh` 部署时会自动将 macOS 系统 CA 证书（`/etc/ssl/cert.pem`）打包到 Kindle 端 `certs/cacert.pem`，兼容较老固件的 HTTPS 校验证书链。
 * **受限读取与控制鉴权（强烈建议在导入私人照片或启用日程后开启）**：
   * 设置 `server.require_read_auth: true` 与 `server.read_token`，未携带 `X-InkDesk-Read-Token`（或 `Authorization: Bearer ...`）的客户端请求 `/v1/display/current.json`、`/v1/frames/*`、`/dash.png`、`/preview/theme/*` 均会返回 `401`。
   * 设置 `server.control_token`，未携带 `X-InkDesk-Token` 的 `POST /v1/control/*` 请求返回 `401`。
@@ -94,7 +97,7 @@ cp config/config.example.json config/config.json
 ## Kindle 端部署（已越狱 + KUAL + FBInk）
 
 1. 确认 Kindle 已安装 **KUAL** 与 **FBInk**（位于 `/mnt/us/libkh/bin/fbink` 或 `/mnt/us/koreader/fbink`）。
-2. 通过 USB 连接 Kindle 后一键部署（参数为 Kindle 挂载根目录，默认 `/Volumes/Kindle`；会安全校验目标目录、保留已有缓存/日志及设备端自定义参数 `WIFI_TIMEOUT` / `BATTERY_DEFAULT_SLEEP` 等，仅由主机同步 `SERVER_BASES`、`READ_TOKEN`、`CONTROL_TOKEN`）：
+2. 通过 USB 连接 Kindle 后一键部署（参数为 Kindle 挂载根目录，默认 `/Volumes/Kindle`；会安全校验目标目录、保留已有缓存/日志及设备端自定义参数 `WIFI_TIMEOUT` / `BATTERY_DEFAULT_SLEEP` / `TOUCH_EXIT_TAPS` 等，仅由主机同步 `SERVER_BASES`、`READ_TOKEN`、`CONTROL_TOKEN`）：
    ```sh
    ./scripts/deploy_kindle.sh /Volumes/Kindle
    ```
@@ -102,8 +105,8 @@ cp config/config.example.json config/config.json
 3. 安全弹出 Kindle，打开 **KUAL → InkDesk**：
    * `Test Sync Once (Keep UI)`：不关闭原系统界面，单次测试网络与刷屏
    * `Next Artwork (Keep UI)`：触发服务端切换下一幅并单次刷新
-   * `Start: Plugged-in (Manifest Poll)`：插电轮询模式，短按一下电源键（或 5 秒内连续点击屏幕 3 次作为备用）退出回主页
-   * `Start: Battery RTC (Deep Sleep)`：RTC 深度休眠模式，唤醒设备退出回主页
+   * `Start: Plugged-in (Manifest Poll)`：插电轮询模式，短按电源键或 5 秒内连续点击屏幕 3 次（`TOUCH_EXIT_TAPS`，设为 `0` 可禁用）可立即中断 Wi-Fi/HTTP 等待并退出回主页
+   * `Start: Battery RTC (Deep Sleep)`：RTC 深度休眠模式，自动卸载原生锁屏遮罩（`com.lab126.blanket`）并在进入休眠（`goingToScreenSaver`）时补刷缓存画作，保持屏幕停留在 InkDesk 作品上（不开启触摸设备省电）；唤醒或按电源键退出时自动恢复原生锁屏与主页
 
 ---
 
