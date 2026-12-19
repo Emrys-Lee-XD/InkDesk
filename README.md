@@ -24,7 +24,7 @@ InkDesk 将 **计算与策展** 留在局域网主机（Mac / Linux / Raspberry 
 ```
 
 * **画廊优先**：艺术与文学页面保持纯白底、宽留白，不显示时钟、天气条或设备状态。
-* **版权可追溯**：仅允许经过核实的 `public_domain`、`cc0`、`cc_by` 或用户私有导入 `user_private` 素材进入轮播，内置 SHA-256 去重与独立池管理。
+* **版权可追溯**：轮播只选择已批准且标有 `public_domain`、`cc0`、`cc_by` 或 `user_private` 的素材，内置 SHA-256 去重与独立池管理。参见[引言来源表](docs/QUOTATIONS.md)与下方第三方声明。
 * **省电与幂等**：Kindle 端先查询 `/v1/display/current.json`，`frame_id` 未变化时不下载也不刷屏；下载后校验完整 PNG 头、600×800 灰阶 IHDR、IEND 尾块与 SHA-256，先从临时文件刷屏成功后再原子提交缓存。
 * **安全默认**：默认仅绑定 `127.0.0.1`，支持对读取接口与控制接口分别配置鉴权令牌。
 
@@ -72,6 +72,8 @@ cp config/config.example.json config/config.json
 .venv/bin/pytest -v
 .venv/bin/inkdesk serve
 ```
+
+> 从旧版升级时，运行 `.venv/bin/inkdesk init` 更新现有数据库中的内置引言。若自行修改过这些条目，请先备份 `data/catalog.sqlite`。
 
 启动后在浏览器打开 `http://127.0.0.1:8787/preview` 即可实时预览、切图或锁定作品。
 
@@ -128,9 +130,16 @@ cp config/config.example.json config/config.json
 
 ## 开源协议与第三方声明
 
-* InkDesk 源代码采用 [MIT License](LICENSE)。
-* **FBInk** 采用 GPLv3+ 协议，本仓库**不包含也不再分发** FBInk 二进制文件，需由用户在设备端自行安装。
-* 馆藏图像与经典引言均在运行期通过公开博物馆 API（The Met、Art Institute of Chicago、Wikimedia Commons）及公共领域文本按需获取，不随代码仓库打包分发。
+InkDesk 自有源代码采用 [MIT 许可证](LICENSE)。可以使用、修改、再分发和商用。分发软件副本或实质性部分时，请保留版权声明和许可声明。第三方内容与服务各有自己的使用条件。
+
+| 内容 | 来源与使用说明 |
+| --- | --- |
+| 内置引言 | 源码内置 `VERIFIED_QUOTES`（90 条，其中 3 条附但丁作品英译）与 `eastern_quotes.py`（100 条歲時清賞古典摘錄），可离线使用。前 30 条核心引言的作品位置、译本与原文链接见[逐条来源表](docs/QUOTATIONS.md)（扩充条目尚未逐条建表）。转载前请按使用地区核对具体版本。 |
+| 公農曆對照表 | 仓库离线内置 `src/inkdesk/data/hko_calendar_2026_2028.json`，整理自[香港天文台](https://www.weather.gov.hk/tc/gts/time/calendar/text/files/T2026c.txt) 2025–2028 年公农历对照文本（完整源链接见该 JSON 的 `source_urls`）。再分发或使用时请遵守其网站条款与署名要求。 |
+| 馆藏图像 | 仓库不附带馆藏原图。运行 `inkdesk ingest` / `inkdesk ingest-eastern` 时按需获取。再分发前请核对 [The Met](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access)、[Art Institute of Chicago](https://aggregator-data.artic.edu/docs/) 或 [Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia) 的单件记录及署名要求。 |
+| Kindle 显示工具 | [FBInk](https://github.com/NiLuJe/FBInk) 由上游按 GPL-3.0-or-later 发布，需单独安装。仓库及 Kindle 安装包不含 FBInk 二进制文件。 |
+
+本地导入的照片、简报和令牌应留在自己的设备上。分享截图或自行制作安装包前，请检查画面和设备端的 `config.sh` 是否含有个人内容或凭据。
 
 ---
 
