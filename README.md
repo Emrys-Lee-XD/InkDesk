@@ -102,7 +102,7 @@ cp config/config.example.json config/config.json
 3. 安全弹出 Kindle，打开 **KUAL → InkDesk**：
    * `Test Sync Once (Keep UI)`：不关闭原系统界面，单次测试网络与刷屏
    * `Next Artwork (Keep UI)`：触发服务端切换下一幅并单次刷新
-   * `Start: Plugged-in (Manifest Poll)`：插电轮询模式，按一下电源键退出回主页
+   * `Start: Plugged-in (Manifest Poll)`：插电轮询模式，短按一下电源键（或 5 秒内连续点击屏幕 3 次作为备用）退出回主页
    * `Start: Battery RTC (Deep Sleep)`：RTC 深度休眠模式，唤醒设备退出回主页
 
 ---

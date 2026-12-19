@@ -41,6 +41,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "read_token": "",
         "control_token": "",
         "lan_ips": ["192.168.1.100"],
+        "public_urls": [],
     },
     "schedule": {
         "mode": "random",

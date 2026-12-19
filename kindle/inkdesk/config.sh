@@ -17,3 +17,6 @@ WIFI_TIMEOUT=25
 
 # Max allowed frame size in bytes (2 MiB safety cap)
 MAX_IMAGE_BYTES=2097152
+
+# Plugged-in mode backup exit: rapid screen taps within 5s (0 to disable)
+TOUCH_EXIT_TAPS=3

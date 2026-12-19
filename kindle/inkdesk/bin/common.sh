@@ -12,6 +12,10 @@ MANIFEST_TMP="${MANIFEST_TMP:-$WORK_DIR/manifest.json.tmp}"
 FRAME_TMP="${FRAME_TMP:-$WORK_DIR/frame.png.tmp}"
 DESYNC_FLAG="${DESYNC_FLAG:-$WORK_DIR/screen_desync}"
 PID_FILE="${PID_FILE:-$WORK_DIR/worker.pid}"
+EXIT_FLAG="${EXIT_FLAG:-$WORK_DIR/exit_requested}"
+ACTIVE_CHILD_PID_FILE="${ACTIVE_CHILD_PID_FILE:-}"
+INPUT_DEV_DIR="${INPUT_DEV_DIR:-/dev/input}"
+SYS_INPUT_DIR="${SYS_INPUT_DIR:-/sys/class/input}"
 FBINK="${FBINK:-$WORK_DIR/fbink}"
 
 ACTIVE_POLL_SECONDS="${FALLBACK_POLL_SECONDS:-300}"
@@ -41,6 +45,9 @@ log() {
 }
 
 ensure_wifi() {
+    if [ -n "${EXIT_FLAG:-}" ] && [ -f "$EXIT_FLAG" ]; then
+        return 1
+    fi
     STATE=$(lipc-get-prop com.lab126.wifid cmState 2>/dev/null)
     if [ "$STATE" = "CONNECTED" ]; then
         return 0
@@ -50,7 +57,13 @@ ensure_wifi() {
     ELAPSED=0
     LIMIT=${WIFI_TIMEOUT:-25}
     while [ "$ELAPSED" -lt "$LIMIT" ]; do
+        if [ -n "${EXIT_FLAG:-}" ] && [ -f "$EXIT_FLAG" ]; then
+            return 1
+        fi
         sleep 1
+        if [ -n "${EXIT_FLAG:-}" ] && [ -f "$EXIT_FLAG" ]; then
+            return 1
+        fi
         ELAPSED=$((ELAPSED + 1))
         STATE=$(lipc-get-prop com.lab126.wifid cmState 2>/dev/null)
         if [ "$STATE" = "CONNECTED" ]; then
@@ -66,14 +79,64 @@ http_get() {
     TARGET_URL="$1"
     OUT_FILE="$2"
     TOKEN="${READ_TOKEN:-${CONTROL_TOKEN:-}}"
+    if [ -n "${EXIT_FLAG:-}" ] && [ -f "$EXIT_FLAG" ]; then
+        return 1
+    fi
+    CA_FILE="${CA_BUNDLE:-$EXT_DIR/certs/cacert.pem}"
+    USE_CA=0
+    case "$TARGET_URL" in
+        https://*) [ -r "$CA_FILE" ] && USE_CA=1 ;;
+    esac
     if command -v curl >/dev/null 2>&1; then
-        if [ -n "$TOKEN" ]; then
-            curl -fsS --connect-timeout 8 --max-time 20 -H "X-InkDesk-Read-Token: $TOKEN" -o "$OUT_FILE" "$TARGET_URL" 2>/dev/null
+        if [ -n "${ACTIVE_CHILD_PID_FILE:-}" ]; then
+            if [ "$USE_CA" -eq 1 ]; then
+                if [ -n "$TOKEN" ]; then
+                    curl -fsS --cacert "$CA_FILE" --connect-timeout 8 --max-time 20 -H "X-InkDesk-Read-Token: $TOKEN" -o "$OUT_FILE" "$TARGET_URL" 2>/dev/null &
+                else
+                    curl -fsS --cacert "$CA_FILE" --connect-timeout 8 --max-time 20 -o "$OUT_FILE" "$TARGET_URL" 2>/dev/null &
+                fi
+            else
+                if [ -n "$TOKEN" ]; then
+                    curl -fsS --connect-timeout 8 --max-time 20 -H "X-InkDesk-Read-Token: $TOKEN" -o "$OUT_FILE" "$TARGET_URL" 2>/dev/null &
+                else
+                    curl -fsS --connect-timeout 8 --max-time 20 -o "$OUT_FILE" "$TARGET_URL" 2>/dev/null &
+                fi
+            fi
+            HTTP_PID=$!
+            echo "$HTTP_PID" > "$ACTIVE_CHILD_PID_FILE" 2>/dev/null || true
+            wait "$HTTP_PID" 2>/dev/null
+            RC=$?
+            rm -f "$ACTIVE_CHILD_PID_FILE" 2>/dev/null || true
+            return $RC
+        fi
+        if [ "$USE_CA" -eq 1 ]; then
+            if [ -n "$TOKEN" ]; then
+                curl -fsS --cacert "$CA_FILE" --connect-timeout 8 --max-time 20 -H "X-InkDesk-Read-Token: $TOKEN" -o "$OUT_FILE" "$TARGET_URL" 2>/dev/null
+            else
+                curl -fsS --cacert "$CA_FILE" --connect-timeout 8 --max-time 20 -o "$OUT_FILE" "$TARGET_URL" 2>/dev/null
+            fi
         else
-            curl -fsS --connect-timeout 8 --max-time 20 -o "$OUT_FILE" "$TARGET_URL" 2>/dev/null
+            if [ -n "$TOKEN" ]; then
+                curl -fsS --connect-timeout 8 --max-time 20 -H "X-InkDesk-Read-Token: $TOKEN" -o "$OUT_FILE" "$TARGET_URL" 2>/dev/null
+            else
+                curl -fsS --connect-timeout 8 --max-time 20 -o "$OUT_FILE" "$TARGET_URL" 2>/dev/null
+            fi
         fi
         return $?
     elif command -v wget >/dev/null 2>&1; then
+        if [ -n "${ACTIVE_CHILD_PID_FILE:-}" ]; then
+            if [ -n "$TOKEN" ]; then
+                wget -q -T 15 --header="X-InkDesk-Read-Token: $TOKEN" -O "$OUT_FILE" "$TARGET_URL" 2>/dev/null &
+            else
+                wget -q -T 15 -O "$OUT_FILE" "$TARGET_URL" 2>/dev/null &
+            fi
+            HTTP_PID=$!
+            echo "$HTTP_PID" > "$ACTIVE_CHILD_PID_FILE" 2>/dev/null || true
+            wait "$HTTP_PID" 2>/dev/null
+            RC=$?
+            rm -f "$ACTIVE_CHILD_PID_FILE" 2>/dev/null || true
+            return $RC
+        fi
         if [ -n "$TOKEN" ]; then
             wget -q -T 15 --header="X-InkDesk-Read-Token: $TOKEN" -O "$OUT_FILE" "$TARGET_URL" 2>/dev/null
         else
@@ -87,11 +150,24 @@ http_get() {
 http_post() {
     TARGET_URL="$1"
     TOKEN="${CONTROL_TOKEN:-}"
+    CA_FILE="${CA_BUNDLE:-$EXT_DIR/certs/cacert.pem}"
+    USE_CA=0
+    case "$TARGET_URL" in
+        https://*) [ -r "$CA_FILE" ] && USE_CA=1 ;;
+    esac
     if command -v curl >/dev/null 2>&1; then
-        if [ -n "$TOKEN" ]; then
-            curl -fsS --connect-timeout 8 --max-time 15 -H "X-InkDesk-Token: $TOKEN" -X POST -o /dev/null "$TARGET_URL" 2>/dev/null
+        if [ "$USE_CA" -eq 1 ]; then
+            if [ -n "$TOKEN" ]; then
+                curl -fsS --cacert "$CA_FILE" --connect-timeout 8 --max-time 15 -H "X-InkDesk-Token: $TOKEN" -X POST -o /dev/null "$TARGET_URL" 2>/dev/null
+            else
+                curl -fsS --cacert "$CA_FILE" --connect-timeout 8 --max-time 15 -X POST -o /dev/null "$TARGET_URL" 2>/dev/null
+            fi
         else
-            curl -fsS --connect-timeout 8 --max-time 15 -X POST -o /dev/null "$TARGET_URL" 2>/dev/null
+            if [ -n "$TOKEN" ]; then
+                curl -fsS --connect-timeout 8 --max-time 15 -H "X-InkDesk-Token: $TOKEN" -X POST -o /dev/null "$TARGET_URL" 2>/dev/null
+            else
+                curl -fsS --connect-timeout 8 --max-time 15 -X POST -o /dev/null "$TARGET_URL" 2>/dev/null
+            fi
         fi
         return $?
     elif command -v wget >/dev/null 2>&1; then
@@ -251,6 +327,139 @@ render_cached_frame() {
     render_file_with_fbink "$CACHED_PATH"
 }
 
+detect_input_bits() {
+    if [ "${INPUT_BITS:-}" = "64" ]; then
+        printf '%s\n' "64"
+        return 0
+    fi
+    if [ "${INPUT_BITS:-}" = "32" ]; then
+        printf '%s\n' "32"
+        return 0
+    fi
+    case "$(uname -m 2>/dev/null)" in
+        *64*) printf '%s\n' "64" ;;
+        *) printf '%s\n' "32" ;;
+    esac
+}
+
+detect_input_event_size() {
+    if [ -n "${INPUT_EVENT_SIZE:-}" ]; then
+        printf '%s\n' "$INPUT_EVENT_SIZE"
+        return 0
+    fi
+    if [ "$(detect_input_bits)" = "64" ]; then
+        printf '%s\n' "24"
+    else
+        printf '%s\n' "16"
+    fi
+}
+
+has_key_power_capability() {
+    CAPS="$1"
+    BITS="${2:-$(detect_input_bits)}"
+    [ -n "$CAPS" ] || return 1
+    printf '%s\n' "$CAPS" | awk -v bits="$BITS" '
+    {
+        if (bits == 64) {
+            idx = NF - 1
+            pos_from_right = 14
+        } else {
+            idx = NF - 3
+            pos_from_right = 6
+        }
+        if (idx < 1) {
+            exit 1
+        }
+        w = tolower($idx)
+        len = length(w)
+        if (len < pos_from_right) {
+            exit 1
+        }
+        ch = substr(w, len - pos_from_right + 1, 1)
+        if (ch ~ /^[13579bdf]$/) {
+            exit 0
+        }
+        exit 1
+    }'
+}
+
+detect_power_input_devices() {
+    BITS=$(detect_input_bits)
+    FOUND=""
+    for DEV in "$INPUT_DEV_DIR"/event*; do
+        [ -e "$DEV" ] && [ -r "$DEV" ] || continue
+        BASE=$(basename "$DEV")
+        NAME=""
+        if [ -r "$SYS_INPUT_DIR/$BASE/device/name" ]; then
+            NAME=$(tr 'A-Z' 'a-z' < "$SYS_INPUT_DIR/$BASE/device/name" 2>/dev/null | tr -d '\r\n')
+        fi
+        KEY_CAPS=""
+        if [ -r "$SYS_INPUT_DIR/$BASE/device/capabilities/key" ]; then
+            KEY_CAPS=$(cat "$SYS_INPUT_DIR/$BASE/device/capabilities/key" 2>/dev/null)
+        fi
+        MATCH=0
+        if has_key_power_capability "$KEY_CAPS" "$BITS"; then
+            MATCH=1
+        else
+            case "$NAME" in
+                *touch*|*hall*|*mouse*) ;;
+                *pwr*|*power*|*onkey*|*gpio-key*|*button*|*keypad*|*mxckpd*)
+                    MATCH=1
+                    ;;
+            esac
+        fi
+        if [ "$MATCH" = "1" ]; then
+            if [ -z "$FOUND" ]; then
+                FOUND="$DEV"
+            else
+                FOUND="$FOUND $DEV"
+            fi
+        fi
+    done
+    [ -n "$FOUND" ] && printf '%s\n' "$FOUND"
+    return 0
+}
+
+detect_touch_input_devices() {
+    FOUND=""
+    for DEV in "$INPUT_DEV_DIR"/event*; do
+        [ -e "$DEV" ] && [ -r "$DEV" ] || continue
+        BASE=$(basename "$DEV")
+        NAME=""
+        if [ -r "$SYS_INPUT_DIR/$BASE/device/name" ]; then
+            NAME=$(tr 'A-Z' 'a-z' < "$SYS_INPUT_DIR/$BASE/device/name" 2>/dev/null | tr -d '\r\n')
+        fi
+        ABS_CAPS=""
+        if [ -r "$SYS_INPUT_DIR/$BASE/device/capabilities/abs" ]; then
+            ABS_CAPS=$(cat "$SYS_INPUT_DIR/$BASE/device/capabilities/abs" 2>/dev/null | tr -d ' \t\r\n')
+        fi
+        MATCH=0
+        case "$NAME" in
+            *power*|*pwr*|*hall*) ;;
+            *touch*|*zforce*|*cyttsp*|*mxt*|*elan*|*synaptics*|*goodix*|*focal*|*ts*)
+                MATCH=1
+                ;;
+            *)
+                if [ -n "$ABS_CAPS" ] && [ "$ABS_CAPS" != "0" ]; then
+                    case "$NAME" in
+                        *accel*|*gyro*) ;;
+                        *) MATCH=1 ;;
+                    esac
+                fi
+                ;;
+        esac
+        if [ "$MATCH" = "1" ]; then
+            if [ -z "$FOUND" ]; then
+                FOUND="$DEV"
+            else
+                FOUND="$FOUND $DEV"
+            fi
+        fi
+    done
+    [ -n "$FOUND" ] && printf '%s\n' "$FOUND"
+    return 0
+}
+
 sync_once() {
     FORCE_RENDER="${1:-0}"
     LAST_ID=""
@@ -259,6 +468,10 @@ sync_once() {
     fi
 
     for BASE in $SERVER_BASES; do
+        if [ -n "${EXIT_FLAG:-}" ] && [ -f "$EXIT_FLAG" ]; then
+            rm -f "$FRAME_TMP" "$MANIFEST_TMP"
+            return 1
+        fi
         rm -f "$MANIFEST_TMP"
         if ! http_get "${BASE}/v1/display/current.json" "$MANIFEST_TMP"; then
             continue
@@ -299,6 +512,11 @@ sync_once() {
 
         if ! verify_png_file "$FRAME_TMP" "$SHA256"; then
             log "Frame verification failed for $FRAME_ID; preserving cached frame"
+            rm -f "$FRAME_TMP" "$MANIFEST_TMP"
+            return 1
+        fi
+
+        if [ -n "${EXIT_FLAG:-}" ] && [ -f "$EXIT_FLAG" ]; then
             rm -f "$FRAME_TMP" "$MANIFEST_TMP"
             return 1
         fi
@@ -348,6 +566,9 @@ sync_once() {
     done
 
     log "Server unreachable or auth rejected; preserving last cached frame"
+    if [ -n "${EXIT_FLAG:-}" ] && [ -f "$EXIT_FLAG" ]; then
+        return 1
+    fi
     if [ "$FORCE_RENDER" = "1" ] && get_cached_image_path >/dev/null 2>&1; then
         render_cached_frame || true
     fi

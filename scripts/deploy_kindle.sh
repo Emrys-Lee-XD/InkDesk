@@ -44,6 +44,12 @@ trap cleanup EXIT INT TERM
 rm -rf "$STAGING_DIR" "$BACKUP_DIR"
 COPYFILE_DISABLE=1 cp -R "$PROJECT_DIR/kindle/inkdesk" "$STAGING_DIR"
 
+# Bundle macOS CA certificates for HTTPS endpoints on older Kindle firmware
+if [ -r "/etc/ssl/cert.pem" ]; then
+    mkdir -p "$STAGING_DIR/certs"
+    COPYFILE_DISABLE=1 cp -f "/etc/ssl/cert.pem" "$STAGING_DIR/certs/cacert.pem"
+fi
+
 # Preserve existing cache & log on upgrades
 if [ -d "$TARGET_DIR/cache" ]; then
     COPYFILE_DISABLE=1 cp -R "$TARGET_DIR/cache" "$STAGING_DIR/cache"
@@ -73,8 +79,15 @@ from pathlib import Path
 cfg = json.load(open(sys.argv[1], encoding="utf-8"))
 srv = cfg.get("server", {})
 port = int(srv.get("port", 8787))
+public_urls = [str(u).strip().rstrip("/") for u in (srv.get("public_urls") or []) if str(u).strip()]
 ips = srv.get("lan_ips") or ["192.168.1.100"]
-bases = " ".join(f"http://{ip}:{port}" for ip in ips)
+lan_bases = [
+    str(ip).strip().rstrip("/") if str(ip).strip().startswith(("http://", "https://"))
+    else f"http://{str(ip).strip()}:{port}"
+    for ip in ips
+    if str(ip).strip()
+]
+bases = " ".join(dict.fromkeys(public_urls + lan_bases))
 read_tok = str(srv.get("read_token") or "")
 ctrl_tok = str(srv.get("control_token") or "")
 
