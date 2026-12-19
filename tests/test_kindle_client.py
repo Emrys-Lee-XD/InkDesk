@@ -538,8 +538,7 @@ def _setup_worker_env(
         ),
         "lipc-wait-event": lipc_wait_script or (
             f'echo "$@" >> "{srv_dir}/lipc_wait.log"\n'
-            "sleep 30\n"
-            "exit 0\n"
+            "exec sleep 30\n"
         ),
     }.items():
         p = bin_dir / cmd_name
@@ -822,6 +821,7 @@ def test_worker_battery_exits_once_on_lipc_and_on_raw_power_key(tmp_path: Path) 
     try:
         _wait_for_log_substr(log_b, "Exit watchers armed")
         _wait_for_log_substr(log_b, "Displayed frame=worker_frame")
+        _wait_for_log_substr(srv_b / "lipc_wait.log", "com.lab126.powerd")
         os.write(pwr_fd_b, _pack_input_event(1, 116, 1, bits=32))
         rc = proc_b.wait(timeout=5)
         assert rc == 0

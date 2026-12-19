@@ -354,43 +354,49 @@ if [ "$MODE" = "battery" ]; then
     ) &
     register_watcher_pid "$!"
 
-    {
-        lipc-wait-event -m com.lab126.powerd goingToScreenSaver,readyToSuspend,wakeupFromSuspend,outOfScreenSaver,exitingScreenSaver 2>/dev/null &
-        echo "$!" > "$LIPC_PID_FILE" 2>/dev/null || true
-        wait "$!" 2>/dev/null || true
-    } | while read -r EVENT; do
-        [ -f "$EXIT_FLAG" ] && break
-        case "$EVENT" in
-            goingToScreenSaver*)
-                lipc-set-prop -i com.lab126.powerd deferSuspend 10 2>/dev/null || true
-                disable_blanket_screensaver
-                sleep_interruptible "$SCREENSAVER_REPAINT_DELAY"
-                if [ ! -f "$EXIT_FLAG" ] && get_cached_image_path >/dev/null 2>&1; then
-                    render_cached_frame || true
-                fi
-                log "Entered screensaver; kept InkDesk artwork on display"
-                lipc-set-prop -i com.lab126.powerd deferSuspend 0 2>/dev/null || true
-                ;;
-            readyToSuspend*)
-                SLEEP_SEC=$(compute_battery_sleep_seconds)
-                lipc-set-prop -i com.lab126.powerd rtcWakeup "$SLEEP_SEC" 2>/dev/null || true
-                log "Scheduled RTC wakeup in ${SLEEP_SEC}s (night=${ACTIVE_NIGHT_PAUSED:-false})"
-                ;;
-            wakeupFromSuspend*)
-                lipc-set-prop -i com.lab126.powerd deferSuspend 60 2>/dev/null || true
-                log "Woke from suspend; checking manifest..."
-                ensure_wifi || true
-                if [ ! -f "$EXIT_FLAG" ]; then
-                    sync_once 0 || true
-                fi
-                lipc-set-prop -i com.lab126.powerd deferSuspend 0 2>/dev/null || true
-                ;;
-            outOfScreenSaver*|exitingScreenSaver*)
-                trigger_exit "lipc:$EVENT"
-                break
-                ;;
-        esac
-    done
+    (
+        trap 'exit 0' USR1 INT TERM HUP
+        {
+            lipc-wait-event -m com.lab126.powerd goingToScreenSaver,readyToSuspend,wakeupFromSuspend,outOfScreenSaver,exitingScreenSaver 2>/dev/null &
+            echo "$!" > "$LIPC_PID_FILE" 2>/dev/null || true
+            wait "$!" 2>/dev/null || true
+        } | while read -r EVENT; do
+            [ -f "$EXIT_FLAG" ] && break
+            case "$EVENT" in
+                goingToScreenSaver*)
+                    lipc-set-prop -i com.lab126.powerd deferSuspend 10 2>/dev/null || true
+                    disable_blanket_screensaver
+                    sleep_interruptible "$SCREENSAVER_REPAINT_DELAY"
+                    if [ ! -f "$EXIT_FLAG" ] && get_cached_image_path >/dev/null 2>&1; then
+                        render_cached_frame || true
+                    fi
+                    log "Entered screensaver; kept InkDesk artwork on display"
+                    lipc-set-prop -i com.lab126.powerd deferSuspend 0 2>/dev/null || true
+                    ;;
+                readyToSuspend*)
+                    SLEEP_SEC=$(compute_battery_sleep_seconds)
+                    lipc-set-prop -i com.lab126.powerd rtcWakeup "$SLEEP_SEC" 2>/dev/null || true
+                    log "Scheduled RTC wakeup in ${SLEEP_SEC}s (night=${ACTIVE_NIGHT_PAUSED:-false})"
+                    ;;
+                wakeupFromSuspend*)
+                    lipc-set-prop -i com.lab126.powerd deferSuspend 60 2>/dev/null || true
+                    log "Woke from suspend; checking manifest..."
+                    ensure_wifi || true
+                    if [ ! -f "$EXIT_FLAG" ]; then
+                        sync_once 0 || true
+                    fi
+                    lipc-set-prop -i com.lab126.powerd deferSuspend 0 2>/dev/null || true
+                    ;;
+                outOfScreenSaver*|exitingScreenSaver*)
+                    trigger_exit "lipc:$EVENT"
+                    break
+                    ;;
+            esac
+        done
+    ) &
+    LIPC_LOOP_PID=$!
+    register_watcher_pid "$LIPC_LOOP_PID"
+    [ -f "$EXIT_FLAG" ] || wait "$LIPC_LOOP_PID" 2>/dev/null || true
 
     restore_kindle
 else
